@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#080c14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rota Thiago">
+    <title>Rota Técnica Thiago - Alares | Taboão da Serra</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Cpath d='M32 12c-8.8 0-16 7.2-16 16 0 11.2 16 24 16 24s16-12.8 16-24c0-8.8-7.2-16-16-16zm0 21.5a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z' fill='%23facc15'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#080c14] text-slate-100 font-sans antialiased min-h-screen pb-24 selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Container de Notificações Toast -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-40 bg-[#080c14]/95 backdrop-blur-md border-b border-[#1f2937] shadow-2xl">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <!-- Identificação -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-cyan-500/25 shrink-0">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-base sm:text-xl font-black tracking-tight text-white flex flex-wrap items-center gap-2">
+                                ROTA THIAGO <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">ALARES • TABOÃO</span>
+                            </h1>
+                            <p id="route-status-text" class="text-xs text-slate-400 font-medium">
+                                <i class="fa-solid fa-location-crosshairs text-amber-400 mr-1"></i> Partida: Centro / Parque Pinheiros
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Badge Progresso Mobile -->
+                    <div class="lg:hidden flex items-center gap-2 shrink-0">
+                        <span id="progress-badge-mobile" class="text-xs font-black px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                            0 / 45
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Botões Principais -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="hidden xl:flex flex-col items-end mr-1">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Progresso</span>
+                        <span id="progress-badge-desktop" class="text-sm font-black text-emerald-400">0 / 45 Concluídos</span>
+                    </div>
+
+                    <button type="button" onclick="abrirModalNovoCliente()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>+ Nova OS</span>
+                    </button>
+
+                    <button type="button" id="btn-gps" onclick="ativarGPS()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl shadow-lg shadow-amber-500/25 transition-all cursor-pointer">
+                        <span id="gps-icon">📍</span>
+                        <span id="gps-btn-text">GPS Tempo Real</span>
+                    </button>
+
+                    <button type="button" onclick="abrirModalBackup()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 bg-[#111827] hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Progresso</span>
+                    </button>
+
+                    <button type="button" onclick="abrirRotaMultiParadasMaps()" class="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-lg shadow-blue-600/25 transition-all cursor-pointer">
+                        <i class="fa-solid fa-route"></i>
+                        <span>Maps (9 Paradas)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Ponto de Partida (CEP / Rua / Bairro) -->
+            <div class="mt-3 pt-2.5 border-t border-[#1f2937] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-2 flex-1">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400 flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot text-amber-400"></i> Ponto de Partida:
+                    </span>
+                    <select id="preset-location" onchange="selecionarPontoPredefinido()" class="bg-[#111827] border border-[#1f2937] focus:border-amber-400 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none cursor-pointer">
+                        <option value="GPS_AUTO" disabled>📡 GPS em Tempo Real Ativo</option>
+                        <option value="CUSTOM_GEO" disabled>📌 Localização por CEP / Rua Ativa</option>
+                        <option value="-23.6122,-46.7665" selected>Centro / Parque Pinheiros (Padrão)</option>
+                        <option value="-23.6382,-46.7945">Jardim Saint Moritz / Salete</option>
+                        <option value="-23.6062,-46.7621">Cidade Intercap / Ouro Preto</option>
+                        <option value="-23.6118,-46.7745">Jardim Oliveiras / Pq. Marabá</option>
+                        <option value="-23.6215,-46.7832">Jardim Trianon / Record / Panorama</option>
+                        <option value="-23.6425,-46.8042">Jardim Mirna / Margaridas / Iolanda</option>
+                    </select>
+
+                    <div class="flex items-center gap-1.5 flex-1 min-w-[220px] max-w-md">
+                        <input type="text" id="custom-origin-input" placeholder="Digite seu CEP (ex: 06765-370) ou Rua..." onkeydown="if(event.key==='Enter') definirPartidaManual()" class="w-full bg-[#111827] border border-[#1f2937] focus:border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-400 outline-none">
+                        <button type="button" id="btn-definir-origem" onclick="definirPartidaManual()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0 flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-location"></i>
+                            <span>Localizar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 justify-between lg:justify-end">
+                    <button type="button" id="btn-refinar-coords" onclick="refinarTodasCoordenadasMapa()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#111827] hover:bg-slate-800 border border-amber-500/40 text-amber-300 flex items-center gap-1.5 transition-colors cursor-pointer" title="Consulta coordenadas exatas de cada rua no mapa">
+                        <i class="fa-solid fa-satellite"></i>
+                        <span id="refinar-coords-text">Atualizar Coordenadas Reais</span>
+                    </button>
+
+                    <div id="coords-display" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#111827] border border-[#1f2937] text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-crosshairs text-amber-400"></i>
+                        <span>-23.6122, -46.7665</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-3">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtros e Busca -->
+    <section class="max-w-5xl mx-auto px-4 pt-5 pb-2">
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-3 sm:p-4 shadow-xl flex flex-col gap-3">
+            <!-- Busca Instantânea -->
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    oninput="aplicarFiltros()" 
+                    placeholder="Buscar por OS, nome do cliente, rua, CEP, telefone ou bairro..." 
+                    class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 rounded-xl pl-10 pr-9 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-all"
+                >
+                <button type="button" id="clear-search" onclick="limparBusca()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Botões de Filtro -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="setFiltroTipo('TODOS')" id="filter-TODOS" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-cyan-400 text-slate-950 shadow-md">
+                    Todos (<span id="count-todos">45</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('NAO_CONTATADOS')" id="filter-NAO_CONTATADOS" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-[#080c14] text-amber-300 border border-amber-500/30 hover:bg-amber-500/10">
+                    <i class="fa-regular fa-clock mr-1"></i> Não Contatados (<span id="count-nao-contatados">45</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('CONTATADOS')" id="filter-CONTATADOS" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-[#080c14] text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/10">
+                    <i class="fa-brands fa-whatsapp mr-1"></i> Contatados (<span id="count-contatados">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('INSTALACAO')" id="filter-INSTALACAO" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-[#080c14] text-indigo-400 border border-indigo-500/30 hover:bg-indigo-500/10">
+                    <i class="fa-solid fa-plug-circle-plus mr-1"></i> Instalação (<span id="count-inst">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('VT')" id="filter-VT" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-[#080c14] text-rose-400 border border-rose-500/30 hover:bg-rose-500/10">
+                    <i class="fa-solid fa-screwdriver-wrench mr-1"></i> V.T / Manut. (<span id="count-vt">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('CONCLUIDOS')" id="filter-CONCLUIDOS" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all cursor-pointer bg-[#080c14] text-teal-300 border border-teal-500/30 hover:bg-teal-500/10">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Concluídos (<span id="count-concluidos">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Ações Secundárias -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3 px-1 text-xs text-slate-400">
+            <span id="showing-count" class="font-semibold">Exibindo 45 atendimentos (do mais próximo ao mais distante)</span>
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" id="btn-reset-route" onclick="resetarRotaPadrao()" class="hidden text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 cursor-pointer">
+                    Voltar ao padrão (Centro)
+                </button>
+                <button type="button" onclick="removerConcluidosDaLista()" class="text-slate-400 hover:text-amber-400 font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-broom mr-1"></i> Remover concluídos da lista
+                </button>
+                <button type="button" onclick="desmarcarTodosConcluidos()" class="text-slate-400 hover:text-rose-400 font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Desmarcar concluídos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lista de Cards de Atendimento -->
+    <main class="max-w-5xl mx-auto px-4 mt-2">
+        <div id="cards-container" class="space-y-4"></div>
+
+        <!-- Estado Vazio -->
+        <div id="empty-state" class="hidden bg-[#111827] border border-[#1f2937] rounded-2xl p-10 text-center mt-4">
+            <div class="w-14 h-14 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Nenhuma OS encontrada neste filtro</h3>
+            <p class="text-sm text-slate-400 mt-1">Limpe os filtros ou restaure as 45 ordens iniciais.</p>
+            <div class="flex flex-wrap justify-center gap-2 mt-4">
+                <button type="button" onclick="limparBusca(); setFiltroTipo('TODOS');" class="px-4 py-2 bg-cyan-400 text-slate-950 font-extrabold text-xs rounded-xl hover:bg-cyan-300 transition-colors cursor-pointer">
+                    Mostrar Todas as OS
+                </button>
+                <button type="button" onclick="restaurarListaOriginal45()" class="px-4 py-2 bg-slate-800 text-amber-300 border border-amber-500/40 font-extrabold text-xs rounded-xl hover:bg-slate-700 transition-colors cursor-pointer">
+                    Restaurar 45 OS Originais
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Adicionar Novos Clientes / Importar OS -->
+    <div id="modal-novo-cliente" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-[#080c14] border-b border-[#1f2937] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">Adicionar Clientes / Importar OS</h3>
+                        <p class="text-xs text-slate-400">Localiza o endereço via CEP/Mapa e encaixa na ordem mais próxima da rota</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalNovoCliente()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex border-b border-[#1f2937] bg-[#080c14]/50 px-5 pt-3 gap-2">
+                <button type="button" id="tab-colar" onclick="alternarAbaModal('colar')" class="px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl bg-[#111827] text-emerald-400 border-t border-x border-[#1f2937] cursor-pointer">
+                    <i class="fa-solid fa-paste mr-1.5"></i> Colar Linhas da Planilha
+                </button>
+                <button type="button" id="tab-manual" onclick="alternarAbaModal('manual')" class="px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl text-slate-400 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i> Cadastro Manual
+                </button>
+            </div>
+
+            <!-- Aba Colar em Lote -->
+            <div id="painel-colar" class="p-5 space-y-4">
+                <div class="bg-[#080c14] border border-[#1f2937] rounded-xl p-3 text-xs text-slate-300">
+                    <strong class="text-cyan-400 block mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Formato aceito:</strong>
+                    Cole uma ou mais linhas copiadas direto do sistema (separadas por TAB ou espaços):
+                    <code class="block mt-1.5 p-2 rounded bg-slate-900 text-emerald-300 font-mono text-[11px] overflow-x-auto whitespace-nowrap">
+                        44930123	PRIMEIRA INSTALAÇÃO (4185001)	João da Silva	11999998888 | 11988887777	RUA EXEMPLO, 100 - TABOAO DA SERRA - SP - CENTRO (06754000)
+                    </code>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Cole as OS abaixo (1 por linha):</label>
+                    <textarea id="bulk-os-textarea" rows="6" placeholder="Cole aqui as ordens de serviço..." class="w-full bg-[#080c14] border border-[#1f2937] focus:border-emerald-400 rounded-xl p-3 text-xs font-mono text-white placeholder-slate-500 outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="fecharModalNovoCliente()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="button" id="btn-importar-lote" onclick="importarOSemLote()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Importar e Ordenar na Rota</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aba Cadastro Manual -->
+            <div id="painel-manual" class="hidden p-5 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Número da OS *</label>
+                        <input type="text" id="manual-os" placeholder="Ex: 44930555" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tipo de Serviço *</label>
+                        <input type="text" id="manual-servico" value="PRIMEIRA INSTALAÇÃO" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Nome do Cliente *</label>
+                    <input type="text" id="manual-cliente" placeholder="Nome completo do cliente" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Telefones / WhatsApp (separe com | se houver mais de 1) *</label>
+                    <input type="text" id="manual-telefones" placeholder="Ex: 11999998888 | 11988887777" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Endereço Completo com Bairro e CEP *</label>
+                    <input type="text" id="manual-endereco" placeholder="Ex: RUA JOSE MIELLI, 500 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783240)" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="fecharModalNovoCliente()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition-colors cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="button" id="btn-salvar-manual" onclick="salvarClienteManual()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-400/20 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Salvar e Encaixar na Rota</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Backup / Restauração de Progresso -->
+    <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-[#080c14] border-b border-[#1f2937] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Salvar / Restaurar Progresso</h3>
+                        <p class="text-xs text-slate-400">Salvo automaticamente no Chrome • Copie o código se quiser backup externo</p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalBackup()" class="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Código do seu progresso atual (Contatados, Concluídos e Novas OS):</label>
+                    <textarea id="backup-code-textarea" rows="4" class="w-full bg-[#080c14] border border-[#1f2937] focus:border-cyan-400 rounded-xl p-3 text-xs font-mono text-cyan-200 outline-none"></textarea>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="copiarCodigoBackup()" class="flex-1 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-copy"></i> Copiar Código Atual
+                    </button>
+                    <button type="button" onclick="restaurarCodigoBackup()" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Restaurar Código Colado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var STORAGE_KEY = 'rota_thiago_alares_taboao_github_v1';
+
+        var STREET_COORDS = {
+            'ALBERTO JOSE': [-23.6288, -46.7942],
+            'MOISES LAJE PRIMO': [-23.6205, -46.7862],
+            'OLIMPIA THOMAZ DE AQUINO': [-23.6078, -46.7592],
+            'ENUS ARAUJO': [-23.6192, -46.7745],
+            'ANGELO FERREIRA FAGUNDES': [-23.6152, -46.7832],
+            'IRACEMA SENNA CERQUEIRA DOS SANTOS': [-23.6058, -46.7748],
+            'LUIZ ANTONIO DE ANDRADE VIEIRA': [-23.6165, -46.7825],
+            'JOSE DUARTE SOUZA': [-23.6272, -46.7968],
+            'CRICIUMA': [-23.6228, -46.7885],
+            'GIUSEPPINA COMINO': [-23.6215, -46.7895],
+            'JOSEFA GONCALVES': [-23.6265, -46.7955],
+            'ANTONIO MOURA DA SILVA': [-23.6218, -46.7902],
+            'UBIRAJARA OTAVIO DE OLIVEIRA': [-23.6305, -46.8025],
+            'CHICO MENDES': [-23.6242, -46.7815],
+            'GONCALVES DIAS': [-23.6255, -46.7830],
+            'ANTONIO CELESTINO DE DEUS': [-23.6268, -46.7962],
+            'SERGIO CARDOSO': [-23.6182, -46.7768],
+            'JOSE BUENO': [-23.6262, -46.7958],
+            'LAURITA ORTEGA MARI': [-23.6125, -46.7675],
+            'BERNARDO JOAQUIM DE MORAES': [-23.6278, -46.7932],
+            'LAURO DA SILVA': [-23.6115, -46.7652],
+            'RONALDO JESUS LENTISCO': [-23.6258, -46.7845],
+            'JOSE MIELLI': [-23.6172, -46.7842],
+            'HENRIQUE DE MORAES CAMARGO': [-23.6142, -46.7712],
+            'PEDRO PAREJO ROJAS': [-23.6132, -46.7685],
+            'ALAMEDA JUPITER': [-23.6318, -46.8055],
+            'ALAMO': [-23.6178, -46.7725],
+            'GRACILIANO RAMOS': [-23.6252, -46.7948],
+            'PASCHOAL ANTONIO POLITANO': [-23.6118, -46.7662],
+            'TEREZA TREVIZAO BAZOLLI': [-23.6042, -46.7765],
+            'BENEDITO CEZARIO DE OLIVEIRA': [-23.6162, -46.7785],
+            'MARIA ABADIA DOS SANTOS': [-23.6095, -46.7575],
+            'VIRGINIA POLZATO PEREIRA': [-23.6120, -46.7668],
+            'AROEIRA': [-23.6235, -46.7918],
+            'TAMEKISHI SHIRASAWA': [-23.6148, -46.7755],
+            'MARIA IRENE DE OLIVEIRA SILVA': [-23.6275, -46.7975],
+            'EPITACIO PESSOA': [-23.6158, -46.7815],
+            'JOSE PAULINO ALMEIDA': [-23.6298, -46.8018],
+            'SHIGUEKI KADUMOTO': [-23.6105, -46.7615]
+        };
+
+        var BAIRRO_COORDS = {
+            'JARDIM SALETE': [-23.6282, -46.7938],
+            'JARDIM VITORIA': [-23.6205, -46.7862],
+            'JARDIM OLIVEIRAS': [-23.6078, -46.7592],
+            'JARDIM PANORAMA': [-23.6192, -46.7745],
+            'JARDIM TRIANON': [-23.6162, -46.7832],
+            'CIDADE INTERCAP': [-23.6058, -46.7748],
+            'JARDIM SAINT MORITZ': [-23.6268, -46.7960],
+            'JARDIM RECORD': [-23.6220, -46.7892],
+            'JARDIM MIRNA': [-23.6302, -46.8022],
+            'JARDIM DAS MARGARIDA': [-23.6248, -46.7822],
+            'JARDIM SANTO ONOFRE': [-23.6182, -46.7768],
+            'PARQUE PINHEIROS': [-23.6122, -46.7668],
+            'PARQUE MARABA': [-23.6115, -46.7652],
+            'JARDIM ELIZABETE': [-23.6258, -46.7845],
+            'JARDIM SANTA CECILIA': [-23.6142, -46.7712],
+            'CONDOMINIO IOLANDA': [-23.6318, -46.8055],
+            'JARDIM FLORIDA': [-23.6178, -46.7725],
+            'JARDIM OURO PRETO': [-23.6042, -46.7765],
+            'VILA IASI': [-23.6152, -46.7765],
+            'JARDIM MARIA ROSA': [-23.6095, -46.7575],
+            'JARDIM NOVO RECORD': [-23.6235, -46.7918],
+            'JARDIM CLEMENTINO': [-23.6148, -46.7755],
+            'VILA MAFALDA': [-23.6158, -46.7815],
+            'PARQUE ALBINA': [-23.6105, -46.7615]
+        };
+
+        var INITIAL_DATA = [
+            ["44929858", "PRIMEIRA INSTALAÇÃO (4184325)", "Maria Do Carmo Honorato", ["11988915438", "11991628336"], "RUA ALBERTO JOSE, 380 - TABOAO DA SERRA - SP - JARDIM SALETE (06787370)"],
+            ["44929146", "PRIMEIRA INSTALAÇÃO (4184262)", "Patrícia Gonzaga De Oliveira", ["11949868129"], "RUA MOISES LAJE PRIMO, 142 - TABOAO DA SERRA - SP - JARDIM VITORIA (06784434)"],
+            ["44925919", "V.T ONT DOWN LOS (3630299)", "CARLA MICHELLE PEREIRA DE OLIVEIRA", ["11988620782"], "RUA OLIMPIA THOMAZ DE AQUINO, 316 - TABOAO DA SERRA - SP - JARDIM OLIVEIRAS (06765370)"],
+            ["44925421", "V.T ONT DOWN LOS (3884811)", "PRISCILA HELENA FERREIRA", ["11985394159", "11948618752"], "RUA ENUS ARAUJO, 59 - TABOAO DA SERRA - SP - JARDIM PANORAMA (06785160)"],
+            ["44914780", "PRIMEIRA INSTALAÇÃO (4183838)", "FLAVIA ALVES DE SOUZA", ["11982531248", "11981543394"], "RUA ANGELO FERREIRA FAGUNDES, 90 Cs 01 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783320)"],
+            ["44913820", "V.T ONT DOWN LOS (3799194)", "BARBARA AMERICO", ["11945261108", "11951305525"], "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 699 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)"],
+            ["44913094", "V.T ONT DOWN LOS (4071039)", "DANIEL ALVES DOS SANTOS", ["11940061639"], "AVENIDA LUIZ ANTONIO DE ANDRADE VIEIRA, 197 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783280)"],
+            ["44911918", "PRIMEIRA INSTALAÇÃO (4183624)", "FERNANDA GUIMARAES PEREIRA", ["11988442061", "11985954847"], "RUA JOSE DUARTE SOUZA, 50 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787520)"],
+            ["44911482", "V.T MANUTENÇÃO INTERNET FTTH (3599892)", "NATASHA APARECIDA DE OLIVEIRA SANTOS", ["11930362864"], "RUA CRICIUMA, 65 - TABOAO DA SERRA - SP - JARDIM RECORD (06784140)"],
+            ["44910272", "PRIMEIRA INSTALAÇÃO (4183468)", "JULIA KAROLINNE ALVES DOS SANTOS", ["11970651851"], "RUA OLIMPIA THOMAZ DE AQUINO, 502 - TABOAO DA SERRA - SP - JARDIM OLIVEIRAS (06765370)"],
+            ["44909928", "PRIMEIRA INSTALAÇÃO (4183433)", "Rodrigo Dos Santos Silva", ["11940215439", "11948086866"], "RUA GIUSEPPINA COMINO, 453 - TABOAO DA SERRA - SP - JARDIM RECORD (06783090)"],
+            ["44907975", "PRIMEIRA INSTALAÇÃO (4183288)", "PAROQUIA SANTA MARGARIDA MARIA ALACOQUE", ["11941375037", "11956495417"], "RUA JOSEFA GONCALVES, 19 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787550)"],
+            ["44894648", "PRIMEIRA INSTALAÇÃO (4182933)", "Mateus Soares Silva", ["85992574999", "11978564504"], "RUA ANTONIO MOURA DA SILVA, 144 - TABOAO DA SERRA - SP - JARDIM RECORD (06783150)"],
+            ["44888145", "V.T ONT DOWN LOS (4119873)", "AMANDA SANTOS MOURA", ["11986005066", "11978519120"], "RUA UBIRAJARA OTAVIO DE OLIVEIRA, 405 - TABOAO DA SERRA - SP - JARDIM MIRNA (06790180)"],
+            ["44885966", "V.T RETRABALHO 30 DIAS (4176737)", "Maria Lúcia de Assis", ["11987000010", "11999564608"], "RUA CHICO MENDES, 59 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786080)"],
+            ["44885260", "V.T ONT DOWN LOS (3612890)", "JOELMA PATRICIO DOS SANTOS", ["11913237321"], "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 709 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)"],
+            ["44880015", "V.T ONT DOWN LOS (3809528)", "TAINA DE MORAES SILVA", ["11961408980"], "RUA GONCALVES DIAS, 403 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786270)"],
+            ["44876932", "V.T ONT DOWN LOS (3854127)", "EDUARDO SOUZA DA CRUZ", ["11939066471"], "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 669 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)"],
+            ["44856929", "V.T ONT DOWN LOS (3627621)", "SILEIA MARIA DE OLIVEIRA", ["11982346084"], "RUA ANTONIO CELESTINO DE DEUS, 243 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787515)"],
+            ["44855879", "V.T ONT DOWN LOS (3542722)", "MAURICIO RAIMUNDO DA SILVA", ["11977843201", "11958167345"], "RUA SERGIO CARDOSO, 06 - TABOAO DA SERRA - SP - JARDIM SANTO ONOFRE (06785110)"],
+            ["44854467", "PRIMEIRA INSTALAÇÃO (4181910)", "RAFAELA TRUDE DA SILVA", ["11951175278", "11941384788"], "RUA JOSE BUENO, 185 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787510)"],
+            ["44854119", "V.T ONT DOWN LOS (3601790)", "DEUSDETE PEREIRA DA SILVA", ["11941314728"], "AVENIDA LAURITA ORTEGA MARI, 1942 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766361)"],
+            ["44853830", "V.T ONT DOWN LOS (3600560)", "RAFAELA FRANCA VALENTIM", ["11976919612"], "RUA BERNARDO JOAQUIM DE MORAES, 144 - TABOAO DA SERRA - SP - JARDIM SALETE (06787310)"],
+            ["44853308", "V.T ONT DOWN LOS (4071039)", "DANIEL ALVES DOS SANTOS", ["11940061639"], "AVENIDA LUIZ ANTONIO DE ANDRADE VIEIRA, 197 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783280)"],
+            ["44851639", "V.T ONT DOWN LOS (3706745)", "ROSEVALDO MANDU DOS SANTOS", ["1147011696", "11938031546"], "RUA LAURO DA SILVA, 246 - TABOAO DA SERRA - SP - PARQUE MARABA (06766100)"],
+            ["44849736", "V.T TROCA DE EQUIPAMENTO POR UPGRADE (3554513)", "DARCI FERRAZ ANTONIO", ["11992785653", "11961788890"], "RUA RONALDO JESUS LENTISCO, 18 - TABOAO DA SERRA - SP - JARDIM ELIZABETE (06786320)"],
+            ["44849573", "PRIMEIRA INSTALAÇÃO (4181604)", "VALDEMILDA PEREIRA DA SILVA", ["11991628336", "11984114066"], "RUA JOSE MIELLI, 1062 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783240)"],
+            ["44849198", "CONEXAO MUDANCA DE ENDERECO - ISENTA (4165656)", "Maria Sônia de lima", ["11994605687", "11934422380"], "RUA HENRIQUE DE MORAES CAMARGO, 122 - TABOAO DA SERRA - SP - JARDIM SANTA CECILIA - 06767320"],
+            ["44848850", "V.T ONT DOWN LOS (4074894)", "ADRIANA GOMES ZAMPIERI", ["11993363466"], "RUA PEDRO PAREJO ROJAS, 235 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06767050)"],
+            ["44835345", "V.T ONT DOWN LOS (3561365)", "SIDNEY YUTAKA HIROSHI", ["11999308335"], "ALAMEDA JUPITER, 21 - TABOAO DA SERRA - SP - CONDOMINIO IOLANDA (06794040)"],
+            ["44794766", "PRIMEIRA INSTALAÇÃO (4180927)", "MATHEUS ALVES DA SILVA", ["11951931048"], "RUA ALAMO, 42 - TABOAO DA SERRA - SP - JARDIM FLORIDA (06774315)"],
+            ["44789371", "V.T ONT DOWN LOS (3509216)", "PAULO HONORIO DE MELO", ["11974116917"], "RUA GRACILIANO RAMOS, 703 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787100)"],
+            ["44787304", "V.T ONT DOWN LOS (3982701)", "VITORIA PRIMO GONCALVES LESSA", ["11984381696"], "RUA PASCHOAL ANTONIO POLITANO, 649 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766120)"],
+            ["44787118", "V.T LENTIDAO (3926665)", "ALEXANDRE SANTANA", ["11978746948"], "RUA TEREZA TREVIZAO BAZOLLI, 194 - TABOAO DA SERRA - SP - JARDIM OURO PRETO (06755110)"],
+            ["44786750", "V.T ONT DOWN LOS (4074501)", "Renata ferreira Russi", ["11949431857"], "ESTRADA BENEDITO CEZARIO DE OLIVEIRA, 900 - TABOAO DA SERRA - SP - VILA IASI (06767280)"],
+            ["44785723", "V.T ONT DOWN LOS (4122273)", "FRANCISCO DANIEL DOS SANTOS", ["11979635499", "11961576746"], "RUA MARIA ABADIA DOS SANTOS, 29 - TABOAO DA SERRA - SP - JARDIM MARIA ROSA (06764030)"],
+            ["44764728", "V.T ONT DOWN LOS (3623567)", "ANTONIO CARLOS ALVES BEZERRA", ["11947115039"], "RUA VIRGINIA POLZATO PEREIRA, 29 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766140)"],
+            ["44764101", "V.T LENTIDAO (3558470)", "RAIMUNDA ALICE PEREIRA", ["11983007077"], "ESTRADA BENEDITO CEZARIO DE OLIVEIRA, 1435 - TABOAO DA SERRA - SP - JARDIM RECORD (06767281)"],
+            ["44762300", "V.T ONT DOWN LOS (3900677)", "SILVANIA TEMOTEO DA SILVA NUNES", ["11966735071", "11994673761"], "RUA AROEIRA, 876 - TABOAO DA SERRA - SP - JARDIM NOVO RECORD (06784530)"],
+            ["44761330", "V.T ONT DOWN LOS (4121681)", "RAFAELA RODRIGUES", ["11943299461"], "RUA TAMEKISHI SHIRASAWA, 10 - TABOAO DA SERRA - SP - JARDIM CLEMENTINO (06770070)"],
+            ["44756834", "V.T ONT DOWN LOS (3636829)", "KARINE DE JESUS SANTOS", ["11973271907"], "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 729 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)"],
+            ["44755287", "CONEXAO MUDANCA DE ENDERECO - ISENTA (3633008)", "JONAS DA SILVA", ["11999044776"], "RUA MARIA IRENE DE OLIVEIRA SILVA, 223 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ - 06787610"],
+            ["44686644", "PRIMEIRA INSTALAÇÃO (4177720)", "ISABELA SILVA RUDSSATO", ["11962244679", "11912114024", "11985702776", "11951692414"], "RUA EPITACIO PESSOA, 32 - TABOAO DA SERRA - SP - VILA MAFALDA (06783340)"],
+            ["44669487", "PRIMEIRA INSTALAÇÃO (4175672)", "LARISSA FERREIRA DE FREITAS", ["11960803362", "11984218761", "11983698761"], "RUA JOSE PAULINO ALMEIDA, 27 - TABOAO DA SERRA - SP - JARDIM MIRNA (06790200)"],
+            ["44572490", "PRIMEIRA INSTALAÇÃO (4171451)", "JOSE MANUEL DO NASCIMENTO FILHO", ["11944656496", "11947179381"], "RUA SHIGUEKI KADUMOTO, 84 - TABOAO DA SERRA - SP - PARQUE ALBINA (06764430)"]
+        ];
+
+        var state = {
+            orders: [],
+            origin: { lat: -23.6122, lng: -46.7665, label: 'Centro / Parque Pinheiros' },
+            filter: 'TODOS'
+        };
+
+        var gpsWatchId = null;
+
+        function showToast(msg, type) {
+            var container = document.getElementById('toast-container');
+            if (!container) return;
+            var el = document.createElement('div');
+            var bg = type === 'error' ? 'bg-rose-950/95 border-rose-500 text-rose-100' :
+                     type === 'warn' ? 'bg-amber-950/95 border-amber-500 text-amber-100' :
+                     'bg-emerald-950/95 border-emerald-500 text-emerald-100';
+            el.className = 'border rounded-xl px-4 py-3 text-xs font-bold shadow-2xl pointer-events-auto transition-all ' + bg;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(function() {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 4000);
+        }
+
+        function normalizeText(str) {
+            if (!str) return '';
+            var s = String(str).toUpperCase().trim();
+            if (s.normalize) {
+                s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+            }
+            return s;
+        }
+
+        function extractBairro(address) {
+            var norm = normalizeText(address);
+            var keys = Object.keys(BAIRRO_COORDS);
+            for (var i = 0; i < keys.length; i++) {
+                if (norm.indexOf(keys[i]) !== -1) return keys[i];
+            }
+            var parts = address.split('-');
+            if (parts.length >= 4) {
+                return parts[3].replace(/\(.*?\)/g, '').replace(/\d{8}/g, '').trim().toUpperCase() || 'TABOÃO DA SERRA';
+            }
+            return 'TABOÃO DA SERRA';
+        }
+
+        function extractStreetKey(address) {
+            var firstPart = normalizeText(address.split(',')[0]);
+            return firstPart.replace(/^(RUA|AVENIDA|AV|ESTRADA|ALAMEDA|TRAVESSA|PRACA)\s+/, '').trim();
+        }
+
+        function extractHouseNumber(address) {
+            var m = address.match(/,\s*(\d+)/);
+            return m ? parseInt(m[1], 10) : 0;
+        }
+
+        function guessCoords(address) {
+            var norm = normalizeText(address);
+            var num = extractHouseNumber(address);
+            var numOffset = (num % 1000) * 0.000003;
+
+            if (norm.indexOf('BENEDITO CEZARIO DE OLIVEIRA') !== -1 && num >= 1200) {
+                return [-23.6205 + numOffset, -46.7865 - numOffset];
+            }
+
+            var sKeys = Object.keys(STREET_COORDS);
+            for (var i = 0; i < sKeys.length; i++) {
+                if (norm.indexOf(sKeys[i]) !== -1) {
+                    return [STREET_COORDS[sKeys[i]][0] + numOffset, STREET_COORDS[sKeys[i]][1] + numOffset];
+                }
+            }
+            var bKeys = Object.keys(BAIRRO_COORDS);
+            for (var j = 0; j < bKeys.length; j++) {
+                if (norm.indexOf(bKeys[j]) !== -1) {
+                    return [BAIRRO_COORDS[bKeys[j]][0] + numOffset, BAIRRO_COORDS[bKeys[j]][1] + numOffset];
+                }
+            }
+            return [-23.6150, -46.7750];
+        }
+
+        function createOrderObj(os, service, client, phones, address, idx) {
+            var coords = guessCoords(address);
+            return {
+                id: os + '_' + idx + '_' + Math.floor(Math.random() * 99999),
+                os: os,
+                service: service,
+                client: client,
+                phones: phones,
+                address: address,
+                bairro: extractBairro(address),
+                streetKey: extractStreetKey(address),
+                houseNum: extractHouseNumber(address),
+                lat: coords[0],
+                lng: coords[1],
+                contacted: false,
+                completed: false
+            };
+        }
+
+        function buildInitialOrders() {
+            var list = [];
+            for (var i = 0; i < INITIAL_DATA.length; i++) {
+                var row = INITIAL_DATA[i];
+                list.push(createOrderObj(row[0], row[1], row[2], row[3], row[4], i));
+            }
+            return list;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    orders: state.orders,
+                    origin: state.origin
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            var loaded = null;
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) loaded = JSON.parse(raw);
+            } catch (e) {}
+
+            if (loaded && loaded.orders && loaded.orders.length > 0) {
+                state.orders = loaded.orders;
+                if (loaded.origin) state.origin = loaded.origin;
+            } else {
+                state.orders = buildInitialOrders();
+                saveState();
+            }
+        }
+
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            var R = 6371;
+            var dLat = (lat2 - lat1) * Math.PI / 180;
+            var dLon = (lon2 - lon1) * Math.PI / 180;
+            var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function formatDist(km) {
+            if (km < 1) return Math.round(km * 1000) + ' m';
+            return km.toFixed(1).replace('.', ',') + ' km';
+        }
+
+        function formatPhone(p) {
+            if (p.length === 11) return '(' + p.slice(0,2) + ') ' + p.slice(2,7) + '-' + p.slice(7);
+            if (p.length === 10) return '(' + p.slice(0,2) + ') ' + p.slice(2,6) + '-' + p.slice(6);
+            return p;
+        }
+
+        function computeOptimizedRoute(orders) {
+            var active = [];
+            var done = [];
+            for (var i = 0; i < orders.length; i++) {
+                if (orders[i].completed) done.push(orders[i]);
+                else active.push(orders[i]);
+            }
+
+            var remaining = active.slice();
+            var sequenced = [];
+            var curLat = state.origin.lat;
+            var curLng = state.origin.lng;
+            var lastStreet = '';
+
+            while (remaining.length > 0) {
+                var bestIdx = 0;
+                var bestScore = Infinity;
+
+                for (var j = 0; j < remaining.length; j++) {
+                    var item = remaining[j];
+                    var dist = haversineKm(curLat, curLng, item.lat, item.lng);
+                    if (lastStreet && item.streetKey === lastStreet) {
+                        dist = dist * 0.15;
+                    }
+                    if (dist < bestScore) {
+                        bestScore = dist;
+                        bestIdx = j;
+                    }
+                }
+
+                var chosen = remaining.splice(bestIdx, 1)[0];
+                var copy = Object.assign({}, chosen);
+                copy.distFromOrigin = haversineKm(state.origin.lat, state.origin.lng, chosen.lat, chosen.lng);
+                copy.distFromPrev = haversineKm(curLat, curLng, chosen.lat, chosen.lng);
+                sequenced.push(copy);
+
+                curLat = chosen.lat;
+                curLng = chosen.lng;
+                lastStreet = chosen.streetKey;
+            }
+
+            for (var k = 0; k < done.length; k++) {
+                var dCopy = Object.assign({}, done[k]);
+                dCopy.distFromOrigin = haversineKm(state.origin.lat, state.origin.lng, dCopy.lat, dCopy.lng);
+                dCopy.distFromPrev = 0;
+                sequenced.push(dCopy);
+            }
+
+            return sequenced;
+        }
+
+        function buildWhatsUrl(phone, order) {
+            var cleanPhone = phone.indexOf('55') === 0 ? phone : '55' + phone;
+            var firstName = order.client.split(' ')[0];
+            var msg = 'Olá, ' + firstName + '! Tudo bem? Aqui é o Thiago, técnico da Alares. Estou organizando minha rota de atendimentos de hoje em Taboão da Serra para o serviço da sua internet (OS ' + order.os + '). Ainda não estou deslocando para o seu endereço neste exato momento, mas entro em contato novamente assim que estiver indo aí, tudo bem?';
+            return 'https://api.whatsapp.com/send?phone=' + cleanPhone + '&text=' + encodeURIComponent(msg);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function aplicarFiltros() {
+            var searchVal = document.getElementById('search-input').value;
+            var clearBtn = document.getElementById('clear-search');
+            if (searchVal) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+
+            var query = normalizeText(searchVal);
+            var routed = computeOptimizedRoute(state.orders);
+            var activeSequenced = routed.filter(function(o) { return !o.completed; });
+
+            var totalCount = state.orders.length;
+            var doneCount = state.orders.filter(function(o) { return o.completed; }).length;
+            var contactedCount = state.orders.filter(function(o) { return o.contacted; }).length;
+            var uncontactedCount = state.orders.filter(function(o) { return !o.contacted && !o.completed; }).length;
+            var instCount = state.orders.filter(function(o) { return normalizeText(o.service).indexOf('INSTALACAO') !== -1; }).length;
+            var vtCount = totalCount - instCount;
+
+            document.getElementById('progress-badge-mobile').textContent = doneCount + ' / ' + totalCount;
+            document.getElementById('progress-badge-desktop').textContent = doneCount + ' / ' + totalCount + ' Concluídos';
+            var pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+            document.getElementById('progress-bar').style.width = pct + '%';
+
+            document.getElementById('count-todos').textContent = totalCount;
+            document.getElementById('count-nao-contatados').textContent = uncontactedCount;
+            document.getElementById('count-contatados').textContent = contactedCount;
+            document.getElementById('count-inst').textContent = instCount;
+            document.getElementById('count-vt').textContent = vtCount;
+            document.getElementById('count-concluidos').textContent = doneCount;
+
+            document.getElementById('route-status-text').innerHTML = '<i class="fa-solid fa-location-crosshairs text-amber-400 mr-1"></i> Partida: ' + escapeHtml(state.origin.label);
+            document.getElementById('coords-display').innerHTML = '<i class="fa-solid fa-crosshairs text-amber-400"></i> <span>' + state.origin.lat.toFixed(4) + ', ' + state.origin.lng.toFixed(4) + '</span>';
+
+            var filtered = routed.filter(function(item) {
+                if (state.filter === 'NAO_CONTATADOS' && (item.contacted || item.completed)) return false;
+                if (state.filter === 'CONTATADOS' && !item.contacted) return false;
+                if (state.filter === 'INSTALACAO' && normalizeText(item.service).indexOf('INSTALACAO') === -1) return false;
+                if (state.filter === 'VT' && normalizeText(item.service).indexOf('INSTALACAO') !== -1) return false;
+                if (state.filter === 'CONCLUIDOS' && !item.completed) return false;
+
+                if (query) {
+                    var hay = normalizeText(item.os + ' ' + item.client + ' ' + item.address + ' ' + item.bairro + ' ' + item.phones.join(' '));
+                    if (hay.indexOf(query) === -1) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('showing-count').textContent = 'Exibindo ' + filtered.length + ' de ' + totalCount + ' atendimentos (do mais próximo ao mais distante)';
+
+            var container = document.getElementById('cards-container');
+            var emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            var htmlParts = [];
+            for (var i = 0; i < filtered.length; i++) {
+                var item = filtered[i];
+                var routeIdx = -1;
+                for (var r = 0; r < activeSequenced.length; r++) {
+                    if (activeSequenced[r].id === item.id) { routeIdx = r; break; }
+                }
+                var rankLabel = item.completed ? 'OK' : '#' + (routeIdx + 1);
+                var isInst = normalizeText(item.service).indexOf('INSTALACAO') !== -1;
+                var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.address);
+                var wazeUrl = 'https://waze.com/ul?q=' + encodeURIComponent(item.address) + '&navigate=yes';
+
+                var phonesHtml = '';
+                for (var p = 0; p < item.phones.length; p++) {
+                    var ph = item.phones[p];
+                    phonesHtml += '<a href="' + buildWhatsUrl(ph, item) + '" target="_blank" onclick="marcarComoContatado('' + item.id + '')" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-md transition-all">' +
+                        '<i class="fa-brands fa-whatsapp text-base"></i>' +
+                        '<span>' + formatPhone(ph) + '</span>' +
+                    '</a>';
+                }
+
+                var borderClass = item.completed ? 'border-slate-700 opacity-60' :
+                                  item.contacted ? 'border-emerald-500/60' : 'border-amber-500/50';
+
+                htmlParts.push(
+                    '<article class="bg-[#111827] border ' + borderClass + ' rounded-2xl p-4 sm:p-5 shadow-xl transition-all">' +
+                        '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+                            '<div class="flex flex-wrap items-center gap-2">' +
+                                '<span class="bg-amber-400 text-slate-950 font-black text-sm sm:text-base px-3 py-1 rounded-xl shadow">' + rankLabel + '</span>' +
+                                '<span class="bg-[#080c14] border border-[#1f2937] text-slate-200 font-mono font-bold text-xs px-2.5 py-1 rounded-lg">OS ' + escapeHtml(item.os) + '</span>' +
+                                '<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase ' + (isInst ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40') + '">' + escapeHtml(item.service) + '</span>' +
+                            '</div>' +
+                            (!item.completed ? (
+                                '<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">' +
+                                    '<span class="px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"><i class="fa-solid fa-location-dot mr-1"></i>' + formatDist(item.distFromOrigin) + ' de você</span>' +
+                                    '<span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">+' + formatDist(item.distFromPrev) + ' da anterior</span>' +
+                                '</div>'
+                            ) : '') +
+                        '</div>' +
+
+                        '<div class="mb-3">' +
+                            '<span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 block">Cliente</span>' +
+                            '<h2 class="text-base sm:text-lg font-black text-cyan-300 tracking-tight break-words">' + escapeHtml(item.client) + '</h2>' +
+                        '</div>' +
+
+                        '<div class="bg-[#080c14] border border-[#1f2937] rounded-xl p-3 mb-3">' +
+                            '<div class="flex items-center justify-between gap-2 mb-1">' +
+                                '<span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400"><i class="fa-solid fa-map-pin text-lime-400 mr-1"></i>Endereço / Everest (Toque para abrir)</span>' +
+                                '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-slate-800 text-blue-300">' + escapeHtml(item.bairro) + '</span>' +
+                            '</div>' +
+                            '<a href="' + mapsUrl + '" target="_blank" class="block text-sm font-extrabold text-lime-400 hover:text-lime-300 underline decoration-lime-500/40 underline-offset-2 mb-2.5">' +
+                                escapeHtml(item.address) +
+                            '</a>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<a href="' + mapsUrl + '" target="_blank" class="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs py-2 px-3 rounded-lg transition-colors">' +
+                                    '<i class="fa-solid fa-map-location-dot"></i> Google Maps' +
+                                '</a>' +
+                                '<a href="' + wazeUrl + '" target="_blank" class="flex items-center justify-center gap-1.5 bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs py-2 px-3 rounded-lg transition-colors">' +
+                                    '<i class="fa-brands fa-waze"></i> Waze' +
+                                '</a>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="mb-3">' +
+                            '<span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400 block mb-1.5"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp Direto (Thiago • Alares)</span>' +
+                            '<div class="flex flex-wrap gap-2">' + phonesHtml + '</div>' +
+                        '</div>' +
+
+                        '<div class="pt-3 border-t border-[#1f2937] flex items-center gap-2">' +
+                            '<button type="button" onclick="alternarContatado('' + item.id + '')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ' + (item.contacted ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50' : 'bg-[#080c14] text-slate-300 border border-[#1f2937] hover:border-emerald-500/40') + '">' +
+                                (item.contacted ? '<i class="fa-solid fa-check-double mr-1"></i> Contatado' : '<i class="fa-regular fa-comment-dots mr-1"></i> Marcar Contato') +
+                            '</button>' +
+                            '<button type="button" onclick="alternarConcluido('' + item.id + '')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition-colors cursor-pointer ' + (item.completed ? 'bg-slate-700 text-white' : 'bg-[#080c14] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40') + '">' +
+                                (item.completed ? '<i class="fa-solid fa-rotate-left mr-1"></i> Reabrir OS' : '<i class="fa-solid fa-flag-checkered mr-1"></i> Concluir OS') +
+                            '</button>' +
+                            '<button type="button" onclick="excluirOS('' + item.id + '')" class="py-2 px-3 rounded-xl text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 cursor-pointer" title="Excluir OS">' +
+                                '<i class="fa-solid fa-trash"></i>' +
+                            '</button>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            container.innerHTML = htmlParts.join('');
+        }
+
+        function setFiltroTipo(tipo) {
+            state.filter = tipo;
+            var btns = document.querySelectorAll('.filter-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('bg-cyan-400', 'text-slate-950', 'shadow-md');
+                btns[i].classList.add('bg-[#080c14]');
+            }
+            var activeBtn = document.getElementById('filter-' + tipo);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-[#080c14]');
+                activeBtn.classList.add('bg-cyan-400', 'text-slate-950', 'shadow-md');
+            }
+            aplicarFiltros();
+        }
+
+        function limparBusca() {
+            document.getElementById('search-input').value = '';
+            aplicarFiltros();
+        }
+
+        function marcarComoContatado(id) {
+            for (var i = 0; i < state.orders.length; i++) {
+                if (state.orders[i].id === id) {
+                    state.orders[i].contacted = true;
+                    break;
+                }
+            }
+            saveState();
+            setTimeout(aplicarFiltros, 300);
+        }
+
+        function alternarContatado(id) {
+            for (var i = 0; i < state.orders.length; i++) {
+                if (state.orders[i].id === id) {
+                    state.orders[i].contacted = !state.orders[i].contacted;
+                    break;
+                }
+            }
+            saveState();
+            aplicarFiltros();
+        }
+
+        function alternarConcluido(id) {
+            for (var i = 0; i < state.orders.length; i++) {
+                if (state.orders[i].id === id) {
+                    state.orders[i].completed = !state.orders[i].completed;
+                    break;
+                }
+            }
+            saveState();
+            aplicarFiltros();
+        }
+
+        function excluirOS(id) {
+            if (!confirm('Remover esta OS da lista?')) return;
+            state.orders = state.orders.filter(function(o) { return o.id !== id; });
+            saveState();
+            aplicarFiltros();
+            showToast('OS removida da lista.', 'warn');
+        }
+
+        function desmarcarTodosConcluidos() {
+            for (var i = 0; i < state.orders.length; i++) {
+                state.orders[i].completed = false;
+            }
+            saveState();
+            aplicarFiltros();
+            showToast('Todos os atendimentos concluídos foram reabertos.');
+        }
+
+        function removerConcluidosDaLista() {
+            var before = state.orders.length;
+            state.orders = state.orders.filter(function(o) { return !o.completed; });
+            var removed = before - state.orders.length;
+            saveState();
+            aplicarFiltros();
+            showToast(removed + ' atendimento(s) concluído(s) removido(s).');
+        }
+
+        function restaurarListaOriginal45() {
+            if (!confirm('Restaurar todas as 45 ordens de serviço originais?')) return;
+            state.orders = buildInitialOrders();
+            saveState();
+            aplicarFiltros();
+            showToast('Lista original com 45 OS restaurada!');
+        }
+
+        function selecionarPontoPredefinido() {
+            var sel = document.getElementById('preset-location');
+            var val = sel.value;
+            if (val === 'GPS_AUTO' || val === 'CUSTOM_GEO') return;
+            var parts = val.split(',');
+            var label = sel.options[sel.selectedIndex].text;
+            state.origin = {
+                lat: parseFloat(parts[0]),
+                lng: parseFloat(parts[1]),
+                label: label
+            };
+            document.getElementById('btn-reset-route').classList.remove('hidden');
+            saveState();
+            aplicarFiltros();
+            showToast('Rota recalculada a partir de: ' + label);
+        }
+
+        function resetarRotaPadrao() {
+            var sel = document.getElementById('preset-location');
+            sel.value = '-23.6122,-46.7665';
+            selecionarPontoPredefinido();
+            document.getElementById('btn-reset-route').classList.add('hidden');
+        }
+
+        function definirPartidaManual() {
+            var raw = document.getElementById('custom-origin-input').value.trim();
+            if (!raw) return;
+            var digits = raw.replace(/\D/g, '');
+            var btn = document.getElementById('btn-definir-origem');
+            btn.disabled = true;
+
+            function finalizarPartida(lat, lng, label) {
+                state.origin = { lat: lat, lng: lng, label: label };
+                var sel = document.getElementById('preset-location');
+                sel.value = 'CUSTOM_GEO';
+                document.getElementById('btn-reset-route').classList.remove('hidden');
+                saveState();
+                aplicarFiltros();
+                btn.disabled = false;
+                showToast('Partida atualizada: ' + label);
+            }
+
+            if (digits.length === 8) {
+                fetch('https://brasilapi.com.br/api/cep/v2/' + digits)
+                    .then(function(r) { return r.ok ? r.json() : null; })
+                    .then(function(cepData) {
+                        if (cepData && cepData.location && cepData.location.coordinates && cepData.location.coordinates.latitude) {
+                            finalizarPartida(
+                                parseFloat(cepData.location.coordinates.latitude),
+                                parseFloat(cepData.location.coordinates.longitude),
+                                (cepData.street || 'CEP ' + digits) + ' - ' + (cepData.neighborhood || 'Taboão')
+                            );
+                            return;
+                        }
+                        var q = (cepData && cepData.street) ? (cepData.street + ', Taboão da Serra, SP, Brasil') : (raw + ', Taboão da Serra, SP, Brasil');
+                        var lbl = (cepData && cepData.street) ? (cepData.street + ' (' + digits + ')') : raw;
+                        buscarNominatim(q, lbl, raw, finalizarPartida);
+                    })
+                    .catch(function() {
+                        buscarNominatim(raw + ', Taboão da Serra, SP, Brasil', raw, raw, finalizarPartida);
+                    });
+            } else {
+                buscarNominatim(raw + ', Taboão da Serra, SP, Brasil', raw, raw, finalizarPartida);
+            }
+        }
+
+        function buscarNominatim(queryStr, displayLabel, fallbackRaw, callback) {
+            fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(queryStr))
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data && data.length > 0) {
+                        callback(parseFloat(data[0].lat), parseFloat(data[0].lon), displayLabel);
+                    } else {
+                        var g = guessCoords(fallbackRaw);
+                        callback(g[0], g[1], displayLabel);
+                    }
+                })
+                .catch(function() {
+                    var g = guessCoords(fallbackRaw);
+                    callback(g[0], g[1], displayLabel);
+                });
+        }
+
+        function ativarGPS() {
+            var btnText = document.getElementById('gps-btn-text');
+            var gpsIcon = document.getElementById('gps-icon');
+
+            if (!navigator.geolocation) {
+                showToast('GPS indisponível. Digite seu CEP ou rua na barra abaixo.', 'error');
+                return;
+            }
+
+            btnText.textContent = 'Buscando...';
+            if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
+
+            gpsWatchId = navigator.geolocation.watchPosition(
+                function(pos) {
+                    gpsIcon.textContent = '🟢';
+                    btnText.textContent = 'GPS Ativo';
+                    state.origin = {
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude,
+                        label: 'Sua Localização GPS em Tempo Real'
+                    };
+                    document.getElementById('preset-location').value = 'GPS_AUTO';
+                    document.getElementById('btn-reset-route').classList.remove('hidden');
+                    saveState();
+                    aplicarFiltros();
+                },
+                function() {
+                    gpsIcon.textContent = '📍';
+                    btnText.textContent = 'GPS Tempo Real';
+                    showToast('Permissão de GPS negada. Libere a Localização para o Chrome ou digite seu CEP abaixo.', 'error');
+                },
+                { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }
+            );
+        }
+
+        function refinarTodasCoordenadasMapa() {
+            var txt = document.getElementById('refinar-coords-text');
+            var idx = 0;
+            var updated = 0;
+            function next() {
+                if (idx >= state.orders.length) {
+                    txt.textContent = 'Atualizar Coordenadas Reais';
+                    saveState();
+                    aplicarFiltros();
+                    showToast(updated + ' endereços calibrados no mapa!');
+                    return;
+                }
+                var o = state.orders[idx];
+                txt.textContent = 'Calibrando ' + (idx + 1) + '/' + state.orders.length + '...';
+                var cleanAddr = o.address.replace(/\(.*?\)/g, '').split('-').slice(0, 2).join(',') + ', Taboão da Serra, SP, Brasil';
+                fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(cleanAddr))
+                    .then(function(r) { return r.json(); })
+                    .then(function(data) {
+                        if (data && data.length > 0) {
+                            o.lat = parseFloat(data[0].lat);
+                            o.lng = parseFloat(data[0].lon);
+                            updated++;
+                        }
+                        idx++;
+                        setTimeout(next, 350);
+                    })
+                    .catch(function() {
+                        idx++;
+                        setTimeout(next, 350);
+                    });
+            }
+            next();
+        }
+
+        function abrirRotaMultiParadasMaps() {
+            var routed = computeOptimizedRoute(state.orders).filter(function(o) { return !o.completed; });
+            var stops = routed.slice(0, 9);
+            if (stops.length === 0) {
+                showToast('Nenhuma OS pendente para traçar rota.', 'warn');
+                return;
+            }
+            var originStr = state.origin.lat + ',' + state.origin.lng;
+            var destStr = encodeURIComponent(stops[stops.length - 1].address);
+            var wp = [];
+            for (var i = 0; i < stops.length - 1; i++) {
+                wp.push(encodeURIComponent(stops[i].address));
+            }
+            var url = 'https://www.google.com/maps/dir/?api=1&origin=' + originStr + '&destination=' + destStr + '&waypoints=' + wp.join('|') + '&travelmode=driving';
+            window.open(url, '_blank');
+        }
+
+        function abrirModalNovoCliente() {
+            document.getElementById('modal-novo-cliente').classList.remove('hidden');
+        }
+
+        function fecharModalNovoCliente() {
+            document.getElementById('modal-novo-cliente').classList.add('hidden');
+        }
+
+        function alternarAbaModal(aba) {
+            var tabColar = document.getElementById('tab-colar');
+            var tabManual = document.getElementById('tab-manual');
+            var pColar = document.getElementById('painel-colar');
+            var pManual = document.getElementById('painel-manual');
+
+            if (aba === 'colar') {
+                pColar.classList.remove('hidden');
+                pManual.classList.add('hidden');
+                tabColar.className = 'px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl bg-[#111827] text-emerald-400 border-t border-x border-[#1f2937] cursor-pointer';
+                tabManual.className = 'px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl text-slate-400 hover:text-white cursor-pointer';
+            } else {
+                pManual.classList.remove('hidden');
+                pColar.classList.add('hidden');
+                tabManual.className = 'px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl bg-[#111827] text-cyan-400 border-t border-x border-[#1f2937] cursor-pointer';
+                tabColar.className = 'px-4 py-2 text-xs font-extrabold uppercase tracking-wide rounded-t-xl text-slate-400 hover:text-white cursor-pointer';
+            }
+        }
+
+        function importarOSemLote() {
+            var text = document.getElementById('bulk-os-textarea').value.trim();
+            if (!text) return;
+            var lines = text.split('\n');
+            var added = 0;
+            for (var i = 0; i < lines.length; i++) {
+                var cols = lines[i].split('\t').map(function(c) { return c.trim(); }).filter(Boolean);
+                if (cols.length >= 5) {
+                    var phones = cols[3].split('|').map(function(p) { return p.replace(/\D/g, ''); }).filter(Boolean);
+                    state.orders.unshift(createOrderObj(cols[0], cols[1], cols[2], phones, cols[4], i));
+                    added++;
+                }
+            }
+            if (added > 0) {
+                saveState();
+                aplicarFiltros();
+                document.getElementById('bulk-os-textarea').value = '';
+                fecharModalNovoCliente();
+                showToast(added + ' ordem(ns) importada(s) e ordenada(s) na rota!');
+            } else {
+                showToast('Formato inválido. Cole linhas separadas por TAB com OS, Serviço, Cliente, Telefone e Endereço.', 'error');
+            }
+        }
+
+        function salvarClienteManual() {
+            var os = document.getElementById('manual-os').value.trim();
+            var servico = document.getElementById('manual-servico').value.trim() || 'PRIMEIRA INSTALAÇÃO';
+            var cliente = document.getElementById('manual-cliente').value.trim();
+            var telefonesRaw = document.getElementById('manual-telefones').value.trim();
+            var endereco = document.getElementById('manual-endereco').value.trim();
+
+            if (!os || !cliente || !endereco) {
+                showToast('Preencha OS, Nome do Cliente e Endereço.', 'error');
+                return;
+            }
+            var phones = telefonesRaw.split('|').map(function(p) { return p.replace(/\D/g, ''); }).filter(Boolean);
+            state.orders.unshift(createOrderObj(os, servico, cliente, phones, endereco, 0));
+            saveState();
+            aplicarFiltros();
+            document.getElementById('manual-os').value = '';
+            document.getElementById('manual-cliente').value = '';
+            document.getElementById('manual-telefones').value = '';
+            document.getElementById('manual-endereco').value = '';
+            fecharModalNovoCliente();
+            showToast('Nova OS adicionada e encaixada na rota!');
+        }
+
+        function abrirModalBackup() {
+            document.getElementById('backup-code-textarea').value = JSON.stringify({
+                orders: state.orders,
+                origin: state.origin
+            });
+            document.getElementById('modal-backup').classList.remove('hidden');
+        }
+
+        function fecharModalBackup() {
+            document.getElementById('modal-backup').classList.add('hidden');
+        }
+
+        function copiarCodigoBackup() {
+            var box = document.getElementById('backup-code-textarea');
+            box.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            if (navigator.clipboard) navigator.clipboard.writeText(box.value);
+            showToast('Código do progresso copiado!');
+        }
+
+        function restaurarCodigoBackup() {
+            try {
+                var raw = document.getElementById('backup-code-textarea').value.trim();
+                var decoded = JSON.parse(raw);
+                if (decoded && Array.isArray(decoded.orders)) {
+                    state.orders = decoded.orders;
+                    if (decoded.origin) state.origin = decoded.origin;
+                    saveState();
+                    aplicarFiltros();
+                    fecharModalBackup();
+                    showToast('Progresso restaurado com sucesso!');
+                }
+            } catch (e) {
+                showToast('Código de backup inválido.', 'error');
+            }
+        }
+
+        loadState();
+        aplicarFiltros();
+    </script>
+</body>
+</html>
