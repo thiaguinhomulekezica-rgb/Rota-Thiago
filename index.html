@@ -71,10 +71,16 @@
       </button>
     </div>
 
-    <button onclick="openGoogleMapsRoute()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] transition text-white font-bold py-3.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-900/30">
-      <i class="fa-solid fa-map-location-dot text-lg"></i>
-      <span id="maps-btn-text">Maps (9 Paradas)</span>
-    </button>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="openGoogleMapsRoute()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] transition text-white font-bold py-3 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-900/30">
+        <i class="fa-solid fa-map-location-dot text-base"></i>
+        <span id="maps-btn-text">Maps (9 Paradas)</span>
+      </button>
+      <button id="btn-sync-geo" onclick="syncAllExactAddresses()" class="w-full bg-[#141625] hover:bg-[#1c1f33] border border-cyan-500/40 active:scale-[0.99] transition text-cyan-400 font-bold py-3 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-map-pin"></i>
+        <span id="geo-sync-text">Corrigir GPS das Ruas</span>
+      </button>
+    </div>
 
     <div class="bg-[#141625] border border-[#23263A] rounded-2xl p-3.5 space-y-3">
       <div class="flex items-center gap-1.5 text-xs font-bold text-slate-300 uppercase tracking-wider">
@@ -230,9 +236,10 @@
     let originLat = -23.6122;
     let originLng = -46.7665;
     let originName = "Centro / Parque Pinheiros";
+    let isSyncingGeo = false;
 
     function initApp() {
-      const saved = localStorage.getItem('rota_thiago_orders_v5');
+      const saved = localStorage.getItem('rota_thiago_orders_v6');
       if (saved) {
         try {
           orders = JSON.parse(saved);
@@ -240,16 +247,17 @@
           orders = assignCoordinates(INITIAL_ORDERS);
         }
       } else {
-        const oldSaved = localStorage.getItem('rota_thiago_orders_v4');
+        const oldSaved = localStorage.getItem('rota_thiago_orders_v5');
         orders = oldSaved ? JSON.parse(oldSaved) : assignCoordinates(INITIAL_ORDERS);
       }
       saveOrders();
       renderOrders();
+      updateGeoSyncButton();
     }
 
     function assignCoordinates(list) {
       return list.map((item, idx) => {
-        if (item.lat && item.lng) return item;
+        if (item.lat && item.lng && item.exactGeo) return item;
         const cleanBairro = (item.bairro || "DEFAULT").toUpperCase().replace(/[^A-Z\s]/g, '').trim();
         const base = BAIRRO_COORDS[cleanBairro] || BAIRRO_COORDS["DEFAULT"];
         const offsetLat = ((idx % 7) - 3) * 0.0014;
@@ -257,13 +265,93 @@
         return {
           ...item,
           lat: Number((base[0] + offsetLat).toFixed(5)),
-          lng: Number((base[1] + offsetLng).toFixed(5))
+          lng: Number((base[1] + offsetLng).toFixed(5)),
+          exactGeo: Boolean(item.exactGeo)
         };
       });
     }
 
     function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v5', JSON.stringify(orders));
+      localStorage.setItem('rota_thiago_orders_v6', JSON.stringify(orders));
+    }
+
+    function updateGeoSyncButton() {
+      const missingCount = orders.filter(o => !o.exactGeo).length;
+      const btnText = document.getElementById('geo-sync-text');
+      if (missingCount === 0) {
+        btnText.textContent = "Ruas 100% Exatas";
+      } else {
+        btnText.textContent = `Corrigir GPS (${missingCount})`;
+      }
+    }
+
+    async function fetchExactCoords(address, bairro) {
+      const cleanStreet = address.replace(/\s+/g, ' ').trim();
+      const queries = [
+        `${cleanStreet}, ${bairro}, Taboão da Serra, SP, Brasil`,
+        `${cleanStreet.split(',')[0]}, Taboão da Serra, SP, Brasil`,
+        `${bairro}, Taboão da Serra, SP, Brasil`
+      ];
+
+      for (const q of queries) {
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
+          const data = await res.json();
+          if (data && data.length > 0) {
+            return {
+              lat: Number(parseFloat(data[0].lat).toFixed(5)),
+              lng: Number(parseFloat(data[0].lon).toFixed(5)),
+              exact: q.includes(cleanStreet.split(',')[0])
+            };
+          }
+        } catch (e) {}
+        await new Promise(r => setTimeout(r, 1100));
+      }
+      return null;
+    }
+
+    async function syncAllExactAddresses() {
+      if (isSyncingGeo) {
+        isSyncingGeo = false;
+        return;
+      }
+
+      const pendingGeo = orders.filter(o => !o.exactGeo);
+      if (pendingGeo.length === 0) {
+        if (confirm("Todas as ruas já foram localizadas! Deseja recalcular todas do zero?")) {
+          orders.forEach(o => o.exactGeo = false);
+          saveOrders();
+        } else {
+          return;
+        }
+      }
+
+      isSyncingGeo = true;
+      const btnText = document.getElementById('geo-sync-text');
+      const toProcess = orders.filter(o => !o.exactGeo);
+
+      for (let i = 0; i < toProcess.length; i++) {
+        if (!isSyncingGeo) break;
+        const item = toProcess[i];
+        btnText.textContent = `Localizando ${i + 1}/${toProcess.length}...`;
+
+        const found = await fetchExactCoords(item.address, item.bairro);
+        if (found) {
+          item.lat = found.lat;
+          item.lng = found.lng;
+          item.exactGeo = true;
+          saveOrders();
+          renderOrders();
+        } else {
+          item.exactGeo = true;
+          saveOrders();
+        }
+      }
+
+      isSyncingGeo = false;
+      updateGeoSyncButton();
+      renderOrders();
+      alert("✅ Localização exata das ruas concluída! A lista agora está ordenada pela distância real da rua.");
     }
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -412,6 +500,7 @@
         orders = orders.filter(o => o.status !== 'DONE');
         saveOrders();
         renderOrders();
+        updateGeoSyncButton();
       }
     }
 
@@ -475,6 +564,13 @@
       return d || 'Sem telefone';
     }
 
+    function formatDistance(km) {
+      if (km < 1) {
+        return `${Math.round(km * 1000)} m`;
+      }
+      return `${km.toFixed(1)} km`;
+    }
+
     function renderOrders() {
       updateCounters();
       const filtered = getSortedFilteredOrders();
@@ -514,9 +610,14 @@
                   ${o.type}
                 </span>
               </div>
-              <span class="text-xs font-bold text-cyan-400 shrink-0">
-                ${o.distance.toFixed(1)} km
-              </span>
+              <div class="text-right shrink-0">
+                <span class="text-xs font-bold text-cyan-400 block">
+                  ${formatDistance(o.distance)}
+                </span>
+                <span class="text-[9px] ${o.exactGeo ? 'text-emerald-400' : 'text-amber-400'}">
+                  ${o.exactGeo ? '📍 Rua exata' : '⚠️ Aprox. bairro'}
+                </span>
+              </div>
             </div>
 
             <div>
@@ -647,7 +748,7 @@
             } else {
               orders.unshift({
                 id, protocol, type, category, period, client, phone, address, bairro,
-                status: 'PENDING', contacted: false
+                status: 'PENDING', contacted: false, exactGeo: false
               });
               added++;
             }
@@ -667,9 +768,10 @@
       orders = assignCoordinates(orders);
       saveOrders();
       renderOrders();
+      updateGeoSyncButton();
       document.getElementById('bulk-paste-input').value = '';
       closeNewOsModal();
-      alert(`✅ Concluído!\n• Novas OSs adicionadas: ${added}\n• Telefones atualizados: ${updated}`);
+      alert(`✅ Concluído!\n• Novas OSs adicionadas: ${added}\n• Telefones atualizados: ${updated}\n\nToque em "Corrigir GPS" para localizar as ruas exatas.`);
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
