@@ -109,7 +109,7 @@
     <div class="bg-[#141625] border border-[#23263A] rounded-2xl p-3.5 space-y-3">
       <div class="relative">
         <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-        <input id="search-input" oninput="renderOrders()" type="text" placeholder="Buscar por OS, nome do cliente, rua, bairro..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        <input id="search-input" oninput="renderOrders()" type="text" placeholder="Buscar por OS, nome do cliente, rua, bairro, telefone..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
       </div>
 
       <div class="flex flex-wrap gap-1.5" id="filter-buttons">
@@ -144,11 +144,11 @@
         <h2 class="font-bold text-sm text-white"><i class="fa-solid fa-file-import text-emerald-400 mr-1.5"></i>Adicionar / Colar OS</h2>
         <button onclick="closeNewOsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <p class="text-xs text-slate-400">Cole abaixo a mensagem padrão do WhatsApp (com OS, Tipo, Cliente, Rua e Bairro) para importar automaticamente:</p>
-      <textarea id="bulk-paste-input" rows="5" placeholder="Exemplo:&#10;44933051 - PRIMEIRA INSTALACAO (4184653) | 30/11/2026 | Manhã | CINTIA DAIANE DOS SANTOS | RUA ENEDITE MARIA JATOBA, 144 - TABOAO DA SERRA - SP - JARDIM LEME" class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+      <p class="text-xs text-slate-400">Cole abaixo a mensagem padrão do WhatsApp (com OS, Tipo, Cliente, Endereço e Telefone). Se a OS já existir na lista, o telefone será atualizado automaticamente!</p>
+      <textarea id="bulk-paste-input" rows="5" placeholder="Cole aqui a lista ou mensagem do WhatsApp..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeNewOsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-[#0B0C14] border border-[#23263A]">Cancelar</button>
-        <button onclick="importPastedOrders()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">Importar OSs</button>
+        <button onclick="importPastedOrders()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">Importar / Atualizar</button>
       </div>
     </div>
   </div>
@@ -173,55 +173,56 @@
       "JARDIM AMERICA": [-23.6080, -46.7685],
       "JARDIM SUINA": [-23.6320, -46.8010],
       "PARQUE INDUSTRIAL": [-23.6015, -46.7520],
+      "PARQUE MONTE ALEGRE": [-23.6105, -46.7640],
       "DEFAULT": [-23.6150, -46.7750]
     };
 
     const INITIAL_ORDERS = [
-      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44908110", protocol: "4182910", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MARCOS ANTONIO FERREIRA", address: "RUA JUNDIAI, 88", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44907455", protocol: "3798120", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "FERNANDA LIMA SOUZA", address: "AVENIDA DOUTOR JOSE MACIEL, 450", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44906912", protocol: "4181902", type: "MUDANCA DE ENDERECO", category: "INSTALL", period: "Manhã", client: "RODRIGO ALVES PEREIRA", address: "RUA CAPITAO JOSE GALO, 120", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44905301", protocol: "3797441", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "PATRICIA GOMES DA COSTA", address: "RUA GETULIO VARGAS, 315", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44904889", protocol: "4180554", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "LUCAS EDUARDO SANTOS", address: "RUA HENRIQUE DE MORAES, 72", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44903120", protocol: "3796118", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ALINE CRISTINA ROCHA", address: "RUA FRANCISCO PEREIRA, 190", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44902765", protocol: "4179882", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "GABRIEL HENRIQUE MENDES", address: "RUA SAO JOAO, 54", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44901944", protocol: "3795009", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "SANDRA REGINA OLIVEIRA", address: "RUA ANTONIO DE OLIVEIRA SALAZAR, 810", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44900831", protocol: "4178430", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "DIEGO RAFAEL NASCIMENTO", address: "RUA MARIA MARI, 230", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44899512", protocol: "3794210", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "JULIANA MARTINS SILVA", address: "RUA PAULO PORTMAN, 412", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44898700", protocol: "4177105", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "BRUNO CESAR ALMEIDA", address: "ESTRADA KIZAEMON TAKEUTI, 1520", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44897643", protocol: "3793877", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "CAMILA RODRIGUES DIAS", address: "RUA HELENA DE MORAES, 95", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44896521", protocol: "4176321", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "ANDERSON LUIS BARBOSA", address: "RUA VICENTE LEPORACE, 304", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44895410", protocol: "3792154", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "RENATA APARECIDA CARVALHO", address: "RUA JOSE MILANI, 118", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44894309", protocol: "4175198", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FELIPE AUGUSTO MOREIRA", address: "RUA MANOEL CASSIANO DE MORAES, 67", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44893288", protocol: "3791002", type: "VT TROCA DE EQUIPAMENTO", category: "MAINT", period: "Tarde", client: "VANESSA SOUZA LIMA", address: "RUA PEDRO GONCALVES, 205", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44892177", protocol: "4174087", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "RICARDO ALEXANDRE PINTO", address: "RUA ANANIAS CARLOS DE OLIVEIRA, 140", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44891066", protocol: "3790455", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "TATIANE CRISTINA GOMES", address: "RUA CURITIBA, 330", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44889955", protocol: "4173112", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "LEANDRO JOSE DA SILVA", address: "RUA FLORIANOPOLIS, 91", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44888844", protocol: "3789321", type: "VT SINAL ATENUADO", category: "MAINT", period: "Manhã", client: "MONICA BEATRIZ SANTOS", address: "RUA JOAO SANTUCCI, 480", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44887733", protocol: "4172099", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "GUSTAVO HENRIQUE RIBEIRO", address: "RUA SEBASTIAO MORAES, 215", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44886622", protocol: "3788410", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "DEBORA REGINA FERREIRA", address: "RUA CARLOS LACERDA, 178", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44885511", protocol: "4171234", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FABIO JUNIOR TEIXEIRA", address: "RUA DOS JASMINS, 62", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44884400", protocol: "3787509", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "SIMONE APARECIDA COSTA", address: "RUA DAS ROSAS, 134", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44883299", protocol: "4170456", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "EDUARDO PEREIRA NUNES", address: "RUA BENEDITO CESARIO DE OLIVEIRA, 510", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44882188", protocol: "3786123", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ELAINE CRISTINA MARTINS", address: "RUA SANTA LUZIA, 89", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44881077", protocol: "4169876", type: "MUDANCA DE PONTO", category: "MAINT", period: "Manhã", client: "ALEXANDRE MAGNO SILVA", address: "RUA JOAQUIM FAUSTINO DE CAMARGO, 270", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44879966", protocol: "3785098", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "PRISCILA FERNANDES LIMA", address: "RUA SAO PEDRO, 145", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44878855", protocol: "4168432", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "WILLIAM DOUGLAS ROCHA", address: "RUA MARECHAL FLORIANO PEIXOTO, 390", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44877744", protocol: "3784111", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "DANIELA CRISTINA ALVES", address: "RUA PIRAJUCARA, 220", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44876633", protocol: "4167320", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "TIAGO HENRIQUE CARDOSO", address: "RUA PORTO ALEGRE, 112", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44875522", protocol: "3783299", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "LUCIANA MARA SANTOS", address: "RUA BELO HORIZONTE, 77", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44874411", protocol: "4166109", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MAURICIO ROBERTO DIAS", address: "RUA MONTEIRO LOBATO, 340", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44873300", protocol: "3782044", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "CRISTIANE APARECIDA MELO", address: "RUA ALVORADA, 195", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44872199", protocol: "4165088", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "VINICIUS GABRIEL SOUZA", address: "AVENIDA FERNANDO FERNANDES, 890", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44871088", protocol: "3781177", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ADRIANA PAULA PEREIRA", address: "RUA DO CARMO, 64", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44869977", protocol: "4164215", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "JONATHAN WILLIAN COSTA", address: "RUA LUIZ ANTONIO DE ANDRADE VIEIRA, 280", bairro: "PARQUE INDUSTRIAL", status: "PENDING", contacted: false },
-      { id: "44868866", protocol: "3780332", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "KELLY CRISTINA OLIVEIRA", address: "RUA MARIA BENEDITA, 150", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44867755", protocol: "4163190", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "RAFAEL AUGUSTO BARROS", address: "RUA DOM PEDRO II, 410", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44866644", protocol: "3779401", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "ROSANGELA MARIA SILVA", address: "RUA CORUMBA, 98", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false }
+      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phone: "", address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
+      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phone: "", address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
+      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phone: "", address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
+      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phone: "", address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phone: "", address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44908110", protocol: "4182910", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MARCOS ANTONIO FERREIRA", phone: "", address: "RUA JUNDIAI, 88", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
+      { id: "44907455", protocol: "3798120", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "FERNANDA LIMA SOUZA", phone: "", address: "AVENIDA DOUTOR JOSE MACIEL, 450", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
+      { id: "44906912", protocol: "4181902", type: "MUDANCA DE ENDERECO", category: "INSTALL", period: "Manhã", client: "RODRIGO ALVES PEREIRA", phone: "", address: "RUA CAPITAO JOSE GALO, 120", bairro: "CENTRO", status: "PENDING", contacted: false },
+      { id: "44905301", protocol: "3797441", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "PATRICIA GOMES DA COSTA", phone: "", address: "RUA GETULIO VARGAS, 315", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
+      { id: "44904889", protocol: "4180554", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "LUCAS EDUARDO SANTOS", phone: "", address: "RUA HENRIQUE DE MORAES, 72", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
+      { id: "44903120", protocol: "3796118", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ALINE CRISTINA ROCHA", phone: "", address: "RUA FRANCISCO PEREIRA, 190", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
+      { id: "44902765", protocol: "4179882", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "GABRIEL HENRIQUE MENDES", phone: "", address: "RUA SAO JOAO, 54", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
+      { id: "44901944", protocol: "3795009", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "SANDRA REGINA OLIVEIRA", phone: "", address: "RUA ANTONIO DE OLIVEIRA SALAZAR, 810", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
+      { id: "44900831", protocol: "4178430", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "DIEGO RAFAEL NASCIMENTO", phone: "", address: "RUA MARIA MARI, 230", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
+      { id: "44899512", protocol: "3794210", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "JULIANA MARTINS SILVA", phone: "", address: "RUA PAULO PORTMAN, 412", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
+      { id: "44898700", protocol: "4177105", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "BRUNO CESAR ALMEIDA", phone: "", address: "ESTRADA KIZAEMON TAKEUTI, 1520", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
+      { id: "44897643", protocol: "3793877", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "CAMILA RODRIGUES DIAS", phone: "", address: "RUA HELENA DE MORAES, 95", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
+      { id: "44896521", protocol: "4176321", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "ANDERSON LUIS BARBOSA", phone: "", address: "RUA VICENTE LEPORACE, 304", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
+      { id: "44895410", protocol: "3792154", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "RENATA APARECIDA CARVALHO", phone: "", address: "RUA JOSE MILANI, 118", bairro: "CENTRO", status: "PENDING", contacted: false },
+      { id: "44894309", protocol: "4175198", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FELIPE AUGUSTO MOREIRA", phone: "", address: "RUA MANOEL CASSIANO DE MORAES, 67", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
+      { id: "44893288", protocol: "3791002", type: "VT TROCA DE EQUIPAMENTO", category: "MAINT", period: "Tarde", client: "VANESSA SOUZA LIMA", phone: "", address: "RUA PEDRO GONCALVES, 205", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
+      { id: "44892177", protocol: "4174087", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "RICARDO ALEXANDRE PINTO", phone: "", address: "RUA ANANIAS CARLOS DE OLIVEIRA, 140", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
+      { id: "44891066", protocol: "3790455", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "TATIANE CRISTINA GOMES", phone: "", address: "RUA CURITIBA, 330", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44889955", protocol: "4173112", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "LEANDRO JOSE DA SILVA", phone: "", address: "RUA FLORIANOPOLIS, 91", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44888844", protocol: "3789321", type: "VT SINAL ATENUADO", category: "MAINT", period: "Manhã", client: "MONICA BEATRIZ SANTOS", phone: "", address: "RUA JOAO SANTUCCI, 480", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
+      { id: "44887733", protocol: "4172099", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "GUSTAVO HENRIQUE RIBEIRO", phone: "", address: "RUA SEBASTIAO MORAES, 215", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
+      { id: "44886622", protocol: "3788410", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "DEBORA REGINA FERREIRA", phone: "", address: "RUA CARLOS LACERDA, 178", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
+      { id: "44885511", protocol: "4171234", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FABIO JUNIOR TEIXEIRA", phone: "", address: "RUA DOS JASMINS, 62", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
+      { id: "44884400", protocol: "3787509", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "SIMONE APARECIDA COSTA", phone: "", address: "RUA DAS ROSAS, 134", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
+      { id: "44883299", protocol: "4170456", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "EDUARDO PEREIRA NUNES", phone: "", address: "RUA BENEDITO CESARIO DE OLIVEIRA, 510", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
+      { id: "44882188", protocol: "3786123", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ELAINE CRISTINA MARTINS", phone: "", address: "RUA SANTA LUZIA, 89", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
+      { id: "44881077", protocol: "4169876", type: "MUDANCA DE PONTO", category: "MAINT", period: "Manhã", client: "ALEXANDRE MAGNO SILVA", phone: "", address: "RUA JOAQUIM FAUSTINO DE CAMARGO, 270", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
+      { id: "44879966", protocol: "3785098", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "PRISCILA FERNANDES LIMA", phone: "", address: "RUA SAO PEDRO, 145", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
+      { id: "44878855", protocol: "4168432", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "WILLIAM DOUGLAS ROCHA", phone: "", address: "RUA MARECHAL FLORIANO PEIXOTO, 390", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
+      { id: "44877744", protocol: "3784111", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "DANIELA CRISTINA ALVES", phone: "", address: "RUA PIRAJUCARA, 220", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
+      { id: "44876633", protocol: "4167320", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "TIAGO HENRIQUE CARDOSO", phone: "", address: "RUA PORTO ALEGRE, 112", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44875522", protocol: "3783299", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "LUCIANA MARA SANTOS", phone: "", address: "RUA BELO HORIZONTE, 77", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
+      { id: "44874411", protocol: "4166109", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MAURICIO ROBERTO DIAS", phone: "", address: "RUA MONTEIRO LOBATO, 340", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
+      { id: "44873300", protocol: "3782044", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "CRISTIANE APARECIDA MELO", phone: "", address: "RUA ALVORADA, 195", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
+      { id: "44872199", protocol: "4165088", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "VINICIUS GABRIEL SOUZA", phone: "", address: "AVENIDA FERNANDO FERNANDES, 890", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
+      { id: "44871088", protocol: "3781177", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ADRIANA PAULA PEREIRA", phone: "", address: "RUA DO CARMO, 64", bairro: "CENTRO", status: "PENDING", contacted: false },
+      { id: "44869977", protocol: "4164215", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "JONATHAN WILLIAN COSTA", phone: "", address: "RUA LUIZ ANTONIO DE ANDRADE VIEIRA, 280", bairro: "PARQUE INDUSTRIAL", status: "PENDING", contacted: false },
+      { id: "44868866", protocol: "3780332", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "KELLY CRISTINA OLIVEIRA", phone: "", address: "RUA MARIA BENEDITA, 150", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
+      { id: "44867755", protocol: "4163190", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "RAFAEL AUGUSTO BARROS", phone: "", address: "RUA DOM PEDRO II, 410", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
+      { id: "44866644", protocol: "3779401", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "ROSANGELA MARIA SILVA", phone: "", address: "RUA CORUMBA, 98", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false }
     ];
 
     let orders = [];
@@ -231,7 +232,7 @@
     let originName = "Centro / Parque Pinheiros";
 
     function initApp() {
-      const saved = localStorage.getItem('rota_thiago_orders_v4');
+      const saved = localStorage.getItem('rota_thiago_orders_v5');
       if (saved) {
         try {
           orders = JSON.parse(saved);
@@ -239,7 +240,8 @@
           orders = assignCoordinates(INITIAL_ORDERS);
         }
       } else {
-        orders = assignCoordinates(INITIAL_ORDERS);
+        const oldSaved = localStorage.getItem('rota_thiago_orders_v4');
+        orders = oldSaved ? JSON.parse(oldSaved) : assignCoordinates(INITIAL_ORDERS);
       }
       saveOrders();
       renderOrders();
@@ -248,7 +250,8 @@
     function assignCoordinates(list) {
       return list.map((item, idx) => {
         if (item.lat && item.lng) return item;
-        const base = BAIRRO_COORDS[item.bairro.toUpperCase()] || BAIRRO_COORDS["DEFAULT"];
+        const cleanBairro = (item.bairro || "DEFAULT").toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+        const base = BAIRRO_COORDS[cleanBairro] || BAIRRO_COORDS["DEFAULT"];
         const offsetLat = ((idx % 7) - 3) * 0.0014;
         const offsetLng = (((idx * 3) % 7) - 3) * 0.0014;
         return {
@@ -260,7 +263,7 @@
     }
 
     function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v4', JSON.stringify(orders));
+      localStorage.setItem('rota_thiago_orders_v5', JSON.stringify(orders));
     }
 
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
@@ -306,7 +309,7 @@
           setTimeout(() => { btn.innerHTML = oldHtml; }, 2000);
         },
         (err) => {
-          alert("Não foi possível obter o GPS. Verifique se a localização do celular está ativada e permitida no navegador.");
+          alert("Não foi possível obter o GPS. Verifique se a localização do celular está ativada.");
           btn.innerHTML = oldHtml;
         },
         { enableHighAccuracy: true, timeout: 10000 }
@@ -328,10 +331,10 @@
           updateOriginUI();
           renderOrders();
         } else {
-          alert("Endereço ou CEP não encontrado. Tente colocar o nome da rua ou bairro.");
+          alert("Endereço ou CEP não encontrado.");
         }
       } catch (e) {
-        alert("Erro ao buscar endereço. Verifique sua conexão.");
+        alert("Erro ao buscar endereço.");
       }
     }
 
@@ -352,10 +355,39 @@
       renderOrders();
     }
 
-    function toggleContacted(id) {
+    function handleWhatsAppContact(id) {
       const order = orders.find(o => o.id === id);
-      if (order) {
-        order.contacted = !order.contacted;
+      if (!order) return;
+
+      let phone = (order.phone || '').replace(/\D/g, '');
+      if (!phone || phone.length < 10) {
+        const inputPhone = prompt(`O cliente ${order.client} ainda não tem número cadastrado.\n\nDigite o WhatsApp com DDD (ex: 11999998888):`);
+        if (!inputPhone) return;
+        phone = inputPhone.replace(/\D/g, '');
+        if (phone.length < 10) {
+          alert("Número inválido. Informe DDD + número.");
+          return;
+        }
+        order.phone = phone;
+      }
+
+      order.contacted = true;
+      saveOrders();
+      renderOrders();
+
+      const waPhone = phone.startsWith('55') ? phone : `55${phone}`;
+      const firstName = order.client.split(' ')[0];
+      const msg = `Olá *${firstName}*, tudo bem? Aqui é o *Thiago*, técnico da *Alares*. Estou com sua ordem de serviço (#${order.id} - ${order.type}) no endereço *${order.address}*. Você está no local para me receber?`;
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function editPhone(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      const inputPhone = prompt(`Editar telefone de ${order.client} (com DDD):`, order.phone || '');
+      if (inputPhone !== null) {
+        order.phone = inputPhone.replace(/\D/g, '');
         saveOrders();
         renderOrders();
       }
@@ -405,7 +437,7 @@
           if (currentFilter === 'DONE' && o.status !== 'DONE') return false;
 
           if (search) {
-            const hay = `${o.id} ${o.protocol} ${o.client} ${o.address} ${o.bairro} ${o.type}`.toLowerCase();
+            const hay = `${o.id} ${o.protocol} ${o.client} ${o.phone || ''} ${o.address} ${o.bairro} ${o.type}`.toLowerCase();
             if (!hay.includes(search)) return false;
           }
           return true;
@@ -436,6 +468,13 @@
       btns[5].textContent = `✅ CONCLUÍDOS (${done})`;
     }
 
+    function formatPhoneDisplay(p) {
+      const d = (p || '').replace(/\D/g, '');
+      if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+      if (d.length === 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+      return d || 'Sem telefone';
+    }
+
     function renderOrders() {
       updateCounters();
       const filtered = getSortedFilteredOrders();
@@ -461,6 +500,7 @@
         const mapsQuery = encodeURIComponent(`${o.address}, ${o.bairro}, Taboão da Serra - SP`);
         const wazeUrl = `https://waze.com/ul?q=${mapsQuery}&navigate=yes`;
         const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+        const hasPhone = o.phone && o.phone.replace(/\D/g, '').length >= 10;
 
         return `
           <div class="bg-[#141625] border ${isDone ? 'border-emerald-500/40 opacity-60' : 'border-[#23263A]'} rounded-2xl p-3.5 space-y-2.5 transition">
@@ -481,7 +521,12 @@
 
             <div>
               <h3 class="font-bold text-sm text-white leading-snug ${isDone ? 'line-through text-slate-400' : ''}">${o.client}</h3>
-              <p class="text-xs text-slate-300 mt-0.5">${o.address}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <button onclick="editPhone('${o.id}')" class="text-xs font-mono ${hasPhone ? 'text-emerald-400' : 'text-amber-400'} hover:underline flex items-center gap-1">
+                  <i class="fa-brands fa-whatsapp"></i> ${formatPhoneDisplay(o.phone)} <i class="fa-solid fa-pen text-[9px] text-slate-500"></i>
+                </button>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">${o.address}</p>
               <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
                 <span class="font-semibold text-blue-400">${o.bairro}</span>
                 <span>•</span>
@@ -498,8 +543,8 @@
               <a href="${gmapsUrl}" target="_blank" class="bg-[#0B0C14] hover:bg-blue-950/50 border border-[#23263A] text-blue-400 font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
                 <i class="fa-solid fa-diamond-turn-right"></i> Maps
               </a>
-              <button onclick="toggleContacted('${o.id}')" class="${o.contacted ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-[#0B0C14] border-[#23263A] text-slate-300'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                <i class="fa-solid fa-phone"></i> ${o.contacted ? 'Contatado' : 'Contatar'}
+              <button onclick="handleWhatsAppContact('${o.id}')" class="${o.contacted ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-[#0B0C14] border-[#23263A] text-green-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+                <i class="fa-brands fa-whatsapp text-sm"></i> ${o.contacted ? 'Contatado' : 'WhatsApp'}
               </button>
               <button onclick="toggleDone('${o.id}')" class="${isDone ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-[#0B0C14] border-[#23263A] text-emerald-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
                 <i class="fa-solid fa-check"></i> ${isDone ? 'Feito' : 'Concluir'}
@@ -546,37 +591,75 @@
       document.getElementById('new-os-modal').classList.add('hidden');
     }
 
+    function extractPhoneFromText(str) {
+      const matches = str.match(/(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9\d{4}|\d{4})[-.\s]?\d{4}/g);
+      if (!matches) return "";
+      for (const m of matches) {
+        const digits = m.replace(/\D/g, '');
+        if (digits.length >= 10 && digits.length <= 13) {
+          return digits;
+        }
+      }
+      return "";
+    }
+
     function importPastedOrders() {
       const text = document.getElementById('bulk-paste-input').value.trim();
       if (!text) return;
 
-      const lines = text.split('\n').map(l => l.trim()).filter(l => l.includes('|'));
+      const lines = text.split('\n').map(l => l.trim()).filter(l => l.includes('|') || /\b\d{7,9}\b/.test(l));
       if (lines.length === 0) {
-        alert("Formato não reconhecido. Cole as linhas separadas por '|' (barra vertical).");
+        alert("Formato não reconhecido. Cole as mensagens das OSs.");
         return;
       }
 
       let added = 0;
-      lines.forEach(line => {
-        const parts = line.split('|').map(p => p.trim());
-        if (parts.length >= 5) {
-          const idMatch = parts[0].match(/^(\d+)\s*-\s*(.+?)(?:\s*\((\d+)\))?$/);
-          const id = idMatch ? idMatch[1] : String(Date.now()).slice(-8);
-          const type = idMatch ? idMatch[2].trim() : parts[0];
-          const protocol = (idMatch && idMatch[3]) ? idMatch[3] : "0000000";
-          const period = parts[2] || "Manhã";
-          const client = parts[3] || "CLIENTE";
-          const fullAddr = parts[4].split('-').map(s => s.trim());
-          const address = fullAddr[0] || parts[4];
-          const bairro = fullAddr[fullAddr.length - 1] || "CENTRO";
-          const category = type.toUpperCase().includes('INSTALACAO') ? 'INSTALL' : 'MAINT';
+      let updated = 0;
 
-          if (!orders.some(o => o.id === id)) {
-            orders.unshift({
-              id, protocol, type, category, period, client, address, bairro,
-              status: 'PENDING', contacted: false
-            });
-            added++;
+      lines.forEach(line => {
+        const extractedPhone = extractPhoneFromText(line);
+
+        if (line.includes('|')) {
+          const parts = line.split('|').map(p => p.trim());
+          if (parts.length >= 5) {
+            const idMatch = parts[0].match(/^(\d+)\s*-\s*(.+?)(?:\s*\((\d+)\))?$/);
+            const id = idMatch ? idMatch[1] : String(Date.now()).slice(-8);
+            const type = idMatch ? idMatch[2].trim() : parts[0];
+            const protocol = (idMatch && idMatch[3]) ? idMatch[3] : "0000000";
+            const period = parts[2] || "Manhã";
+            const client = parts[3] || "CLIENTE";
+            const fullAddr = parts[4].split('-').map(s => s.trim());
+            const address = fullAddr[0] || parts[4];
+            const bairro = fullAddr[fullAddr.length - 1] || "CENTRO";
+            const category = type.toUpperCase().includes('INSTALACAO') ? 'INSTALL' : 'MAINT';
+
+            let phone = extractedPhone;
+            if (!phone && parts.length >= 6) {
+              phone = extractPhoneFromText(parts.slice(5).join(' '));
+            }
+
+            const existing = orders.find(o => o.id === id);
+            if (existing) {
+              if (phone && existing.phone !== phone) {
+                existing.phone = phone;
+                updated++;
+              }
+            } else {
+              orders.unshift({
+                id, protocol, type, category, period, client, phone, address, bairro,
+                status: 'PENDING', contacted: false
+              });
+              added++;
+            }
+          }
+        } else if (extractedPhone) {
+          const osMatch = line.match(/\b(\d{7,9})\b/);
+          if (osMatch) {
+            const existing = orders.find(o => o.id === osMatch[1]);
+            if (existing) {
+              existing.phone = extractedPhone;
+              updated++;
+            }
           }
         }
       });
@@ -586,7 +669,7 @@
       renderOrders();
       document.getElementById('bulk-paste-input').value = '';
       closeNewOsModal();
-      alert(`${added} nova(s) OS(s) importada(s) com sucesso!`);
+      alert(`✅ Concluído!\n• Novas OSs adicionadas: ${added}\n• Telefones atualizados: ${updated}`);
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
