@@ -12,15 +12,11 @@
     <meta name="description" content="Roteirizador de campo Alares - Thiago - Taboão da Serra SP">
     <title>Rota Thiago - Alares | Taboão da Serra - SP</title>
 
-    <!-- Ícone SVG embutido via Data URI (Favicon & App Icon para WebIntoApp) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1c'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='url(%23g)' opacity='0.18' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M256 96c-66.3 0-120 53.7-120 120 0 84 120 200 120 200s120-116 120-200c0-66.3-53.7-120-120-120zm0 164c-24.3 0-44-19.7-44-44s19.7-44 44-44 44 19.7 44 44-19.7 44-44 44z' fill='%23f59e0b'/%3E%3Ccircle cx='256' cy='216' r='22' fill='%230a0f1c'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1c'/%3E%3Cpath d='M256 96c-66.3 0-120 53.7-120 120 0 84 120 200 120 200s120-116 120-200c0-66.3-53.7-120-120-120zm0 164c-24.3 0-44-19.7-44-44s19.7-44 44-44 44 19.7 44 44-19.7 44-44 44z' fill='%23f59e0b'/%3E%3C/svg%3E">
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Rota%20Thiago%20-%20Alares%22%2C%22short_name%22%3A%22Rota%20Thiago%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0f1c%22%2C%22theme_color%22%3A%22%230a0f1c%22%7D">
 
     <style>
-        /* =====================================================================
-           CSS AUTOCONTIDO - DARK MODE ALTO CONTRASTE (OTIMIZADO PARA APK WEBVIEW)
-           ===================================================================== */
         :root {
             --bg-main: #0a0f1c;
             --bg-card: #131c31;
@@ -54,7 +50,6 @@
             overflow-x: hidden;
         }
 
-        /* Toast Notifications */
         #toast-container {
             position: fixed;
             top: 14px;
@@ -89,7 +84,6 @@
         .toast.error { background: #330c18; border-color: #f43f5e; color: #ffe4e6; }
         .toast.info { background: #0c223a; border-color: #38bdf8; color: #e0f2fe; }
 
-        /* Header */
         header {
             position: sticky;
             top: 0;
@@ -186,7 +180,6 @@
             flex-shrink: 0;
         }
 
-        /* Action Buttons Grid */
         .action-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -226,7 +219,6 @@
         .btn-dark { background: var(--bg-card); border-color: var(--border-color); color: var(--accent-cyan); }
         .btn-apk { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.5); color: #d8b4fe; }
 
-        /* Origin Control Bar */
         .origin-bar {
             padding-top: 8px;
             border-top: 1px solid var(--border-color);
@@ -307,7 +299,6 @@
             transition: width 0.35s ease;
         }
 
-        /* Filter Box */
         .filter-panel {
             margin-top: 14px;
             background: var(--bg-card);
@@ -392,7 +383,6 @@
         }
         .link-action:hover { color: var(--accent-amber); }
 
-        /* Service Cards */
         #cards-container {
             display: flex;
             flex-direction: column;
@@ -614,4 +604,1332 @@
             margin-top: 10px;
         }
 
-        .wa-
+        .wa-section {
+            margin-top: 10px;
+        }
+
+        .wa-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--accent-green);
+            color: #051b11;
+            font-size: 13px;
+            font-weight: 900;
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+            min-height: 42px;
+        }
+        .btn-wa.sent {
+            background: #15803d;
+            color: #ffffff;
+            border: 1px solid #4ade80;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(5, 8, 15, 0.88);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .hidden { display: none !important; }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-header {
+            padding: 14px 16px;
+            background: var(--bg-inner);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 16px 0;
+            background: var(--bg-inner);
+        }
+
+        .tab-btn {
+            padding: 8px 12px;
+            border-radius: 10px 10px 0 0;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: var(--accent-green);
+            border-color: var(--border-color);
+            border-bottom-color: var(--bg-card);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+        }
+
+        .empty-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="top-row">
+                <div class="brand">
+                    <div class="brand-logo">📍</div>
+                    <div style="min-width: 0;">
+                        <div class="brand-title">
+                            ROTA THIAGO <span class="tag-alares">ALARES • TABOÃO</span>
+                        </div>
+                        <div id="route-status-text" class="route-subtitle">
+                            Partida: Centro / Parque Pinheiros
+                        </div>
+                    </div>
+                </div>
+                <div id="progress-badge" class="progress-pill">0 / 82</div>
+            </div>
+
+            <div class="action-grid">
+                <button type="button" id="btn-gps" onclick="ativarGPS()" class="btn btn-amber">
+                    <span id="gps-icon">📡</span>
+                    <span id="gps-btn-text">GPS Tempo Real</span>
+                </button>
+
+                <button type="button" onclick="abrirModalNovoCliente()" class="btn btn-emerald">
+                    <span>➕ + Nova OS</span>
+                </button>
+
+                <button type="button" onclick="abrirRotaMultiParadasMaps()" class="btn btn-blue">
+                    <span>🗺️ Maps (9 Paradas)</span>
+                </button>
+
+                <button type="button" onclick="abrirModalBackup()" class="btn btn-dark">
+                    <span>💾 Progresso</span>
+                </button>
+
+                <button type="button" onclick="baixarArquivoHTMLParaAPK()" class="btn btn-apk" style="grid-column: span 2;">
+                    <span>📲 Baixar HTML p/ WebIntoApp (APK)</span>
+                </button>
+            </div>
+
+            <div class="origin-bar">
+                <div class="origin-controls">
+                    <select id="preset-location" onchange="selecionarPontoPredefinido()" class="origin-select" aria-label="Ponto de partida">
+                        <option value="GPS_AUTO" disabled>📡 GPS em Tempo Real Ativo</option>
+                        <option value="CUSTOM_GEO" disabled>📌 Localização por CEP / Rua Ativa</option>
+                        <option value="-23.6122,-46.7665" selected>Centro / Parque Pinheiros (Padrão)</option>
+                        <option value="-23.6382,-46.7945">Jardim Saint Moritz / Salete</option>
+                        <option value="-23.6062,-46.7621">Cidade Intercap / Ouro Preto</option>
+                        <option value="-23.6118,-46.7745">Jardim Oliveiras / Pq. Marabá</option>
+                        <option value="-23.6215,-46.7832">Jardim Trianon / Record / Panorama</option>
+                        <option value="-23.6425,-46.8042">Jardim Mirna / Margaridas / Iolanda</option>
+                    </select>
+
+                    <div class="cep-group">
+                        <input type="text" id="custom-origin-input" placeholder="CEP (ex: 06765-370) ou Rua..." onkeydown="if(event.key==='Enter') definirPartidaManual()">
+                        <button type="button" id="btn-definir-origem" onclick="definirPartidaManual()" class="btn btn-sky" style="padding: 8px 12px; min-height: 38px;">
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="meta-row">
+                    <button type="button" id="btn-refinar-coords" onclick="refinarTodasCoordenadasMapa()" class="link-action" style="color: #fcd34d; text-decoration: none;">
+                        🛰️ <span id="refinar-coords-text">Atualizar Coordenadas Reais no Mapa</span>
+                    </button>
+                    <span id="coords-display" class="coords-badge">-23.6122, -46.7665</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filter-panel">
+            <div class="search-box">
+                <input type="text" id="search-input" oninput="aplicarFiltros()" placeholder="Buscar OS, cliente, rua, CEP, bairro ou telefone...">
+                <button type="button" id="clear-search" onclick="limparBusca()" class="clear-btn hidden" aria-label="Limpar busca">✕</button>
+            </div>
+
+            <div class="filter-chips">
+                <button type="button" onclick="setFiltroTipo('TODOS')" id="filter-TODOS" class="chip active-cyan">
+                    Todos (<span id="count-todos">82</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('NAO_CONTATADOS')" id="filter-NAO_CONTATADOS" class="chip">
+                    Não Contatados (<span id="count-nao-contatados">82</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('CONTATADOS')" id="filter-CONTATADOS" class="chip">
+                    Contatados (<span id="count-contatados">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('INSTALACAO')" id="filter-INSTALACAO" class="chip">
+                    Instalação (<span id="count-inst">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('VT')" id="filter-VT" class="chip">
+                    V.T / Manut. (<span id="count-vt">0</span>)
+                </button>
+                <button type="button" onclick="setFiltroTipo('CONCLUIDOS')" id="filter-CONCLUIDOS" class="chip">
+                    Concluídos (<span id="count-concluidos">0</span>)
+                </button>
+            </div>
+        </section>
+
+        <div class="summary-bar">
+            <span id="showing-count">Exibindo 82 atendimentos (do mais próximo ao mais distante)</span>
+            <div>
+                <button type="button" id="btn-reset-route" onclick="resetarRotaPadrao()" class="link-action hidden" style="color: #f59e0b;">Voltar ao Centro</button>
+                <button type="button" onclick="removerConcluidosDaLista()" class="link-action">Limpar concluídos</button>
+                <button type="button" onclick="desmarcarTodosConcluidos()" class="link-action">Desmarcar feitos</button>
+            </div>
+        </div>
+
+        <div id="cards-container"></div>
+
+        <div id="empty-state" class="empty-box hidden">
+            <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 6px;">Nenhuma OS encontrada neste filtro</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">Limpe a busca ou restaure a lista completa.</p>
+            <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                <button type="button" onclick="limparBusca(); setFiltroTipo('TODOS');" class="btn btn-sky">Mostrar Todas</button>
+                <button type="button" onclick="restaurarListaOriginal()" class="btn btn-dark">Restaurar Lista Original</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-novo-cliente" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 style="font-size: 16px; font-weight: 900;">Adicionar Clientes / Importar OS</h3>
+                    <p style="font-size: 11px; color: var(--text-secondary);">Aceita linhas copiadas direto do sistema (Tab) ou com barra (|)</p>
+                </div>
+                <button type="button" onclick="fecharModalNovoCliente()" class="btn btn-dark" style="padding: 6px 10px; min-height: 34px;">✕</button>
+            </div>
+
+            <div class="modal-tabs">
+                <button type="button" id="tab-colar" onclick="alternarAbaModal('colar')" class="tab-btn active">Colar Planilha / Lista (Lote)</button>
+                <button type="button" id="tab-manual" onclick="alternarAbaModal('manual')" class="tab-btn">Cadastro Manual</button>
+            </div>
+
+            <div id="painel-colar" class="modal-body">
+                <div style="background: var(--bg-inner); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; font-size: 11px; color: #cbd5e1;">
+                    Cole diretamente as linhas copiadas do sistema Alares (com Tab) ou formatadas com barra vertical (|). Todos os telefones serão importados!
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Linhas das Ordens de Serviço (1 por linha):</label>
+                    <textarea id="bulk-os-textarea" rows="6" placeholder="44930123 | PRIMEIRA INSTALAÇÃO | 28/11/2026 | Manhã | João Silva | RUA EXEMPLO, 100 - TABOAO DA SERRA - SP - CENTRO (06754000) | 11999998888 / 11977776666"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="fecharModalNovoCliente()" class="btn btn-dark">Cancelar</button>
+                    <button type="button" id="btn-importar-lote" onclick="importarOSemLote()" class="btn btn-emerald">Importar e Calcular Rota</button>
+                </div>
+            </div>
+
+            <form id="painel-manual" onsubmit="salvarClienteManual(event)" class="modal-body hidden">
+                <div class="form-group">
+                    <label class="field-label">Número da OS *</label>
+                    <input type="text" id="manual-os" required placeholder="Ex: 44930555">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Tipo de Serviço *</label>
+                    <input type="text" id="manual-tipo" required value="PRIMEIRA INSTALAÇÃO">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Nome do Cliente *</label>
+                    <input type="text" id="manual-cliente" required placeholder="Ex: Carlos Eduardo Santos">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">WhatsApp / Telefones (separe por | ou /) *</label>
+                    <input type="text" id="manual-telefones" required placeholder="Ex: 11988887777 | 11977776666">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Endereço Completo (Rua, Número, Bairro e CEP) *</label>
+                    <input type="text" id="manual-endereco" required placeholder="Ex: RUA JOSE MIELLI, 500 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783240)">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="fecharModalNovoCliente()" class="btn btn-dark">Cancelar</button>
+                    <button type="submit" id="btn-salvar-manual" class="btn btn-emerald">Adicionar à Rota</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-backup" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 style="font-size: 16px; font-weight: 900;">Salvar / Restaurar Progresso</h3>
+                    <p style="font-size: 11px; color: var(--text-secondary);">O navegador salva tudo automaticamente no celular, e você também pode copiar o backup</p>
+                </div>
+                <button type="button" onclick="fecharModalBackup()" class="btn btn-dark" style="padding: 6px 10px; min-height: 34px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label class="field-label" style="color: var(--accent-cyan);">1. Código Atual do Seu Progresso:</label>
+                        <button type="button" onclick="copiarCodigoBackup()" class="btn btn-sky" style="padding: 5px 10px; min-height: 30px; font-size: 11px;">Copiar Código</button>
+                    </div>
+                    <textarea id="backup-export-text" rows="3" readonly style="font-family: monospace; font-size: 11px; color: var(--accent-lime);"></textarea>
+                </div>
+                <div class="form-group" style="padding-top: 8px; border-top: 1px solid var(--border-color);">
+                    <label class="field-label" style="color: var(--accent-amber);">2. Colar Código Salvo Anteriormente:</label>
+                    <textarea id="backup-import-text" rows="3" placeholder="Cole o código aqui e toque em Restaurar..." style="font-family: monospace; font-size: 11px;"></textarea>
+                    <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+                        <button type="button" onclick="restaurarCodigoBackup()" class="btn btn-amber">Restaurar Progresso</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const INITIAL_ORDERS = [
+            { os: "44929858", tipo: "PRIMEIRA INSTALAÇÃO (4184325)", cliente: "Maria Do Carmo Honorato", telefones: ["11988915438", "11991628336"], endereco: "RUA ALBERTO JOSE, 380 - TABOAO DA SERRA - SP - JARDIM SALETE (06787370)", bairro: "JARDIM SALETE", lat: -23.6358, lng: -46.7982 },
+            { os: "44929146", tipo: "PRIMEIRA INSTALAÇÃO (4184262)", cliente: "Patrícia Gonzaga De Oliveira", telefones: ["11949868129"], endereco: "RUA MOISES LAJE PRIMO, 142 - TABOAO DA SERRA - SP - JARDIM VITORIA (06784434)", bairro: "JARDIM VITORIA", lat: -23.6276, lng: -46.7938 },
+            { os: "44925919", tipo: "V.T ONT DOWN LOS (3630299)", cliente: "CARLA MICHELLE PEREIRA DE OLIVEIRA", telefones: ["11988620782"], endereco: "RUA OLIMPIA THOMAZ DE AQUINO, 316 - TABOAO DA SERRA - SP - JARDIM OLIVEIRAS (06765370)", bairro: "JARDIM OLIVEIRAS", lat: -23.6119, lng: -46.7746 },
+            { os: "44925421", tipo: "V.T ONT DOWN LOS (3884811)", cliente: "PRISCILA HELENA FERREIRA", telefones: ["11985394159", "11948618752"], endereco: "RUA ENUS ARAUJO, 59 - TABOAO DA SERRA - SP - JARDIM PANORAMA (06785160)", bairro: "JARDIM PANORAMA", lat: -23.6289, lng: -46.7879 },
+            { os: "44914780", tipo: "PRIMEIRA INSTALAÇÃO (4183838)", cliente: "FLAVIA ALVES DE SOUZA", telefones: ["11982531248", "11981543394"], endereco: "RUA ANGELO FERREIRA FAGUNDES, 90 Cs 01 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783320)", bairro: "JARDIM TRIANON", lat: -23.6216, lng: -46.7834 },
+            { os: "44913820", tipo: "V.T ONT DOWN LOS (3799194)", cliente: "BARBARA AMERICO", telefones: ["11945261108", "11951305525"], endereco: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 699 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)", bairro: "CIDADE INTERCAP", lat: -23.6061, lng: -46.7622 },
+            { os: "44913094", tipo: "V.T ONT DOWN LOS (4071039)", cliente: "DANIEL ALVES DOS SANTOS", telefones: ["11940061639"], endereco: "AVENIDA LUIZ ANTONIO DE ANDRADE VIEIRA, 197 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783280)", bairro: "JARDIM TRIANON", lat: -23.6203, lng: -46.7820 },
+            { os: "44912213", tipo: "PRIMEIRA INSTALAÇÃO (4183649)", cliente: "DIONETE SILVA DE JESUS", telefones: ["11957918380", "75991858550"], endereco: "RUA AROEIRA, 780 - TABOAO DA SERRA - SP - JARDIM NOVO RECORD (06784530)", bairro: "JARDIM NOVO RECORD", lat: -23.6255, lng: -46.7915 },
+            { os: "44911918", tipo: "PRIMEIRA INSTALAÇÃO (4183624)", cliente: "FERNANDA GUIMARAES PEREIRA", telefones: ["11988442061", "11985954847"], endereco: "RUA JOSE DUARTE SOUZA, 50 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787520)", bairro: "JARDIM SAINT MORITZ", lat: -23.6383, lng: -46.7946 },
+            { os: "44911482", tipo: "V.T MANUTENÇÃO INTERNET FTTH (3599892)", cliente: "NATASHA APARECIDA DE OLIVEIRA SANTOS", telefones: ["11930362864"], endereco: "RUA CRICIUMA, 65 - TABOAO DA SERRA - SP - JARDIM RECORD (06784140)", bairro: "JARDIM RECORD", lat: -23.6241, lng: -46.7897 },
+            { os: "44911436", tipo: "V.T ONT DOWN LOS (3525233)", cliente: "VANDERLEI PEREIRA ROCHA", telefones: ["11962659392"], endereco: "RUA PROCOPIO FERREIRA, 94 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766290)", bairro: "PARQUE PINHEIROS", lat: -23.6140, lng: -46.7710 },
+            { os: "44911097", tipo: "V.T ONT DOWN LOS (3549025)", cliente: "ADIMILSON SOARES DE CARVALHO", telefones: ["11965771673"], endereco: "RUA JOSE MICHELONI FILHO, 42 - TABOAO DA SERRA - SP - JARDIM SALETE (06787380)", bairro: "JARDIM SALETE", lat: -23.6352, lng: -46.7978 },
+            { os: "44911013", tipo: "V.T ONT DOWN LOS (3525660)", cliente: "TANIA GOMES DA SILVA", telefones: ["11941372098", "11958402619"], endereco: "RUA SETUBAL, 104 - TABOAO DA SERRA - SP - JD S JUDAS TADEU (06786005)", bairro: "JD S JUDAS TADEU", lat: -23.6310, lng: -46.7905 },
+            { os: "44910272", tipo: "PRIMEIRA INSTALAÇÃO (4183468)", cliente: "JULIA KAROLINNE ALVES DOS SANTOS", telefones: ["11970651851"], endereco: "RUA OLIMPIA THOMAZ DE AQUINO, 502 - TABOAO DA SERRA - SP - JARDIM OLIVEIRAS (06765370)", bairro: "JARDIM OLIVEIRAS", lat: -23.6125, lng: -46.7753 },
+            { os: "44909928", tipo: "PRIMEIRA INSTALAÇÃO (4183433)", cliente: "Rodrigo Dos Santos Silva", telefones: ["11940215439", "11948086866"], endereco: "RUA GIUSEPPINA COMINO, 453 - TABOAO DA SERRA - SP - JARDIM RECORD (06783090)", bairro: "JARDIM RECORD", lat: -23.6226, lng: -46.7869 },
+            { os: "44908425", tipo: "V.T ONT DOWN LOS (3818339)", cliente: "ANA CRISTINA VIEIRA DA SILVA", telefones: ["11958678518"], endereco: "RUA MADRE TEREZA DE CALCUTA, 252 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787545)", bairro: "JARDIM SAINT MORITZ", lat: -23.6388, lng: -46.7952 },
+            { os: "44907975", tipo: "PRIMEIRA INSTALAÇÃO (4183288)", cliente: "PAROQUIA SANTA MARGARIDA MARIA ALACOQUE", telefones: ["11941375037", "11956495417"], endereco: "RUA JOSEFA GONCALVES, 19 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787550)", bairro: "JARDIM SAINT MORITZ", lat: -23.6392, lng: -46.7959 },
+            { os: "44907119", tipo: "PRIMEIRA INSTALAÇÃO (4183222)", cliente: "LEONARDO DE MACEDO COSTA", telefones: ["11930722160"], endereco: "RUA VICENTE LEPORACE, 80 - TABOAO DA SERRA - SP - JARDIM SAO JUDAS TAD (06786510)", bairro: "JARDIM SAO JUDAS TAD", lat: -23.6322, lng: -46.7928 },
+            { os: "44906485", tipo: "V.T MANUTENÇÃO INTERNET FTTH (3740373)", cliente: "RITA DE CASSIA SALGADO", telefones: ["11987438279"], endereco: "AVENIDA LAURITA ORTEGA MARI, 1932 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766361)", bairro: "PARQUE PINHEIROS", lat: -23.6145, lng: -46.7712 },
+            { os: "44894648", tipo: "PRIMEIRA INSTALAÇÃO (4182933)", cliente: "Mateus Soares Silva", telefones: ["85992574999", "11978564504"], endereco: "RUA ANTONIO MOURA DA SILVA, 144 - TABOAO DA SERRA - SP - JARDIM RECORD (06783150)", bairro: "JARDIM RECORD", lat: -23.6232, lng: -46.7882 },
+            { os: "44894043", tipo: "V.T ONT DOWN LOS (3522999)", cliente: "WESLEY SILVA OLIVEIRA", telefones: ["11999861791", "11991889690"], endereco: "RUA CLARA MUCHINI COSTA, 320 - TABOAO DA SERRA - SP - JARDIM SAPORITO (06783030)", bairro: "JARDIM SAPORITO", lat: -23.6208, lng: -46.7830 },
+            { os: "44891575", tipo: "V.T ONT DOWN LOS (4014509)", cliente: "ELIAS NATAN ROCHA", telefones: ["11920591548"], endereco: "RUA VICENTE PEREIRA, 399 - TABOAO DA SERRA - SP - PARQUE MARABA (06766020)", bairro: "PARQUE MARABA", lat: -23.6105, lng: -46.7680 },
+            { os: "44888145", tipo: "V.T ONT DOWN LOS (4119873)", cliente: "AMANDA SANTOS MOURA", telefones: ["11986005066", "11978519120"], endereco: "RUA UBIRAJARA OTAVIO DE OLIVEIRA, 405 - TABOAO DA SERRA - SP - JARDIM MIRNA (06790180)", bairro: "JARDIM MIRNA", lat: -23.6426, lng: -46.8043 },
+            { os: "44888026", tipo: "V.T ONT DOWN LOS (3583073)", cliente: "DEISE DA SILVA", telefones: ["11997567188"], endereco: "RUA SANTOS DIAS, 124 - TABOAO DA SERRA - SP - JARDIM SCANDIA (06785030)", bairro: "JARDIM SCANDIA", lat: -23.6268, lng: -46.7848 },
+            { os: "44885966", tipo: "V.T RETRABALHO 30 DIAS (4176737)", cliente: "Maria Lúcia de Assis", telefones: ["11987000010", "11999564608"], endereco: "RUA CHICO MENDES, 59 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786080)", bairro: "JARDIM DAS MARGARIDA", lat: -23.6313, lng: -46.7916 },
+            { os: "44885260", tipo: "V.T ONT DOWN LOS (3612890)", cliente: "JOELMA PATRICIO DOS SANTOS", telefones: ["11913237321"], endereco: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 709 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)", bairro: "CIDADE INTERCAP", lat: -23.6063, lng: -46.7624 },
+            { os: "44882908", tipo: "V.T ONT DOWN LOS (3572835)", cliente: "BARBARA DANDARA INACIO PEREIRA", telefones: ["11992277202"], endereco: "RUA ODETE DOMINGUES MARQUES, 5 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787170)", bairro: "JARDIM SAINT MORITZ", lat: -23.6370, lng: -46.7930 },
+            { os: "44880015", tipo: "V.T ONT DOWN LOS (3809528)", cliente: "TAINA DE MORAES SILVA", telefones: ["11961408980"], endereco: "RUA GONCALVES DIAS, 403 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786270)", bairro: "JARDIM DAS MARGARIDA", lat: -23.6329, lng: -46.7939 },
+            { os: "44876932", tipo: "V.T ONT DOWN LOS (3854127)", cliente: "EDUARDO SOUZA DA CRUZ", telefones: ["11939066471"], endereco: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 669 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)", bairro: "CIDADE INTERCAP", lat: -23.6059, lng: -46.7619 },
+            { os: "44856929", tipo: "V.T ONT DOWN LOS (3627621)", cliente: "SILEIA MARIA DE OLIVEIRA", telefones: ["11982346084"], endereco: "RUA ANTONIO CELESTINO DE DEUS, 243 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787515)", bairro: "JARDIM SAINT MORITZ", lat: -23.6379, lng: -46.7941 },
+            { os: "44855879", tipo: "V.T ONT DOWN LOS (3542722)", cliente: "MAURICIO RAIMUNDO DA SILVA", telefones: ["11977843201", "11958167345"], endereco: "RUA SERGIO CARDOSO, 06 - TABOAO DA SERRA - SP - JARDIM SANTO ONOFRE (06785110)", bairro: "JARDIM SANTO ONOFRE", lat: -23.6276, lng: -46.7856 },
+            { os: "44855856", tipo: "V.T ONT DOWN LOS (3507662)", cliente: "ELIANA CORREA DA SILVA", telefones: ["11982888440"], endereco: "RUA JOAQUIM IVAL DE JESUS, 405 - TABOAO DA SERRA - SP - VILA INDIANA (06786250)", bairro: "VILA INDIANA", lat: -23.6318, lng: -46.7922 },
+            { os: "44854570", tipo: "V.T RETRABALHO 30 DIAS (4171911)", cliente: "SAMUEL REZENDE DE OLIVEIRA SANTOS", telefones: ["11981054062", "11974148236"], endereco: "RUA ROSA PROVENCIAL DELGADO, 132 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06767140)", bairro: "PARQUE PINHEIROS", lat: -23.6155, lng: -46.7740 },
+            { os: "44854467", tipo: "PRIMEIRA INSTALAÇÃO (4181910)", cliente: "RAFAELA TRUDE DA SILVA", telefones: ["11951175278", "11941384788"], endereco: "RUA JOSE BUENO, 185 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787510)", bairro: "JARDIM SAINT MORITZ", lat: -23.6376, lng: -46.7936 },
+            { os: "44854119", tipo: "V.T ONT DOWN LOS (3601790)", cliente: "DEUSDETE PEREIRA DA SILVA", telefones: ["11941314728"], endereco: "AVENIDA LAURITA ORTEGA MARI, 1942 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766361)", bairro: "PARQUE PINHEIROS", lat: -23.6146, lng: -46.7713 },
+            { os: "44853830", tipo: "V.T ONT DOWN LOS (3600560)", cliente: "RAFAELA FRANCA VALENTIM", telefones: ["11976919612"], endereco: "RUA BERNARDO JOAQUIM DE MORAES, 144 - TABOAO DA SERRA - SP - JARDIM SALETE (06787310)", bairro: "JARDIM SALETE", lat: -23.6346, lng: -46.7973 },
+            { os: "44853308", tipo: "V.T ONT DOWN LOS (4071039)", cliente: "DANIEL ALVES DOS SANTOS", telefones: ["11940061639"], endereco: "AVENIDA LUIZ ANTONIO DE ANDRADE VIEIRA, 197 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783280)", bairro: "JARDIM TRIANON", lat: -23.6203, lng: -46.7820 },
+            { os: "44851639", tipo: "V.T ONT DOWN LOS (3706745)", cliente: "ROSEVALDO MANDU DOS SANTOS", telefones: ["1147011696", "11938031546"], endereco: "RUA LAURO DA SILVA, 246 - TABOAO DA SERRA - SP - PARQUE MARABA (06766100)", bairro: "PARQUE MARABA", lat: -23.6109, lng: -46.7686 },
+            { os: "44849736", tipo: "V.T TROCA DE EQUIPAMENTO POR UPGRADE (3554513)", cliente: "DARCI FERRAZ ANTONIO", telefones: ["11992785653", "11961788890"], endereco: "RUA RONALDO JESUS LENTISCO, 18 - TABOAO DA SERRA - SP - JARDIM ELIZABETE (06786320)", bairro: "JARDIM ELIZABETE", lat: -23.6336, lng: -46.7951 },
+            { os: "44849573", tipo: "PRIMEIRA INSTALAÇÃO (4181604)", cliente: "VALDEMILDA PEREIRA DA SILVA", telefones: ["11991628336", "11984114066"], endereco: "RUA JOSE MIELLI, 1062 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783240)", bairro: "JARDIM TRIANON", lat: -23.6196, lng: -46.7806 },
+            { os: "44849198", tipo: "CONEXAO MUDANCA DE ENDERECO - ISENTA (4165656)", cliente: "Maria Sônia de lima", telefones: ["11994605687", "11934422380"], endereco: "RUA HENRIQUE DE MORAES CAMARGO, 122 - TABOAO DA SERRA - SP - JARDIM SANTA CECILIA - 06767320", bairro: "JARDIM SANTA CECILIA", lat: -23.6169, lng: -46.7766 },
+            { os: "44848850", tipo: "V.T ONT DOWN LOS (4074894)", cliente: "ADRIANA GOMES ZAMPIERI", telefones: ["11993363466"], endereco: "RUA PEDRO PAREJO ROJAS, 235 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06767050)", bairro: "PARQUE PINHEIROS", lat: -23.6153, lng: -46.7736 },
+            { os: "44848593", tipo: "V.T RETENCAO LOJAS (3935720)", cliente: "JOSE CLEBER DE PAULA", telefones: ["11980783228", "11938096472"], endereco: "RUA JOSE GONCALVES DO ESPIRITO SANTO, 222 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783270)", bairro: "JARDIM TRIANON", lat: -23.6200, lng: -46.7815 },
+            { os: "44847291", tipo: "V.T SEM NAVEGACAO (3586049)", cliente: "DAIANE HELIDE QUEIROZ DAMASCENO", telefones: ["11964152450"], endereco: "RUA JOAO MENEGHETTE, 688 - TABOAO DA SERRA - SP - JARDIM TRES MARIAS (06790100)", bairro: "JARDIM TRES MARIAS", lat: -23.6415, lng: -46.8030 },
+            { os: "44847216", tipo: "V.T ONT DOWN LOS (3752362)", cliente: "CARLA PEREIRA BARBOSA", telefones: ["11977346001"], endereco: "RUA GONCALVES DIAS, 416 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786270)", bairro: "JARDIM DAS MARGARIDA", lat: -23.6330, lng: -46.7940 },
+            { os: "44842394", tipo: "PRIMEIRA INSTALAÇÃO (4181493)", cliente: "Jaimire Oliveira", telefones: ["11985836568", "11954408618"], endereco: "RUA ANDRE DA SILVA PINA, 109 - TABOAO DA SERRA - SP - JARDIM RECORD (06783100)", bairro: "JARDIM RECORD", lat: -23.6228, lng: -46.7872 },
+            { os: "44840572", tipo: "V.T RETRABALHO 30 DIAS (4134690)", cliente: "IVIS SANTOS SILVA", telefones: ["73981238778", "11991840377", "11981566722"], endereco: "RUA NILTON BERTANI DOS SANTOS, 180 - TABOAO DA SERRA - SP - JARDIM OLIVEIRAS (06765400)", bairro: "JARDIM OLIVEIRAS", lat: -23.6122, lng: -46.7750 },
+            { os: "44840233", tipo: "V.T SEM NAVEGACAO (3549640)", cliente: "NIVALDO DE JESUS SANTOS", telefones: ["11982756692"], endereco: "RUA RESTINGA SECA, 21 - TABOAO DA SERRA - SP - JARDIM RECORD (06784200)", bairro: "JARDIM RECORD", lat: -23.6245, lng: -46.7902 },
+            { os: "44836794", tipo: "V.T ONT DOWN LOS (3935720)", cliente: "JOSE CLEBER DE PAULA", telefones: ["11980783228", "11938096472"], endereco: "RUA JOSE GONCALVES DO ESPIRITO SANTO, 222 - TABOAO DA SERRA - SP - JARDIM TRIANON (06783270)", bairro: "JARDIM TRIANON", lat: -23.6200, lng: -46.7815 },
+            { os: "44835844", tipo: "SERV. WIFI PREMIUM (3581687)", cliente: "SANDRA REGINA BRUNETTI TAVARES", telefones: ["11999267170"], endereco: "RUA BENEDITO MARCELINO BRAGA, 555 - TABOAO DA SERRA - SP - JD S JUDAS TADEU (06786130)", bairro: "JD S JUDAS TADEU", lat: -23.6315, lng: -46.7918 },
+            { os: "44835345", tipo: "V.T ONT DOWN LOS (3561365)", cliente: "SIDNEY YUTAKA HIROSHI", telefones: ["11999308335"], endereco: "ALAMEDA JUPITER, 21 - TABOAO DA SERRA - SP - CONDOMINIO IOLANDA (06794040)", bairro: "CONDOMINIO IOLANDA", lat: -23.6466, lng: -46.8113 },
+            { os: "44835334", tipo: "MUDANCA DE LOCAL INTERNO - ISENTA (3553579)", cliente: "CARLOS ALVES DE OLIVEIRA", telefones: ["11988390421"], endereco: "RUA ACYLINO VENTINO DE MORAES, 272 - TABOAO DA SERRA - SP - JARDIM SAO PAULO (06767300)", bairro: "JARDIM SAO PAULO", lat: -23.6166, lng: -46.7760 },
+            { os: "44833672", tipo: "CONEXAO MUDANCA DE ENDERECO - ISENTA (3927612)", cliente: "DEIZE KARINE SANTANA CERQUEIRA", telefones: ["11983831076"], endereco: "RUA JOAO PAULO II, 89 - TABOAO DA SERRA - SP - JARDIM RECORD - 06784405", bairro: "JARDIM RECORD", lat: -23.6260, lng: -46.7920 },
+            { os: "44833671", tipo: "DESCONEXAO MUDANCA DE ENDERECO (3927612)", cliente: "DEIZE KARINE SANTANA CERQUEIRA", telefones: ["11983831076"], endereco: "RUA FRANCISCO FERNANDES SANCHES, 45 - TABOAO DA SERRA - SP - JARDIM MARIA HELENA (06787060)", bairro: "JARDIM MARIA HELENA", lat: -23.6350, lng: -46.7975 },
+            { os: "44795786", tipo: "PASSAGEM DE CABO - ISENTA (3841872)", cliente: "ELIANA TAVARES DE SOUZA", telefones: ["11994278640", "11970725592"], endereco: "RUA CAOBY JOSE SOARES, 330 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787580)", bairro: "JARDIM SAINT MORITZ", lat: -23.6395, lng: -46.7962 },
+            { os: "44795079", tipo: "V.T RETRABALHO 30 DIAS (4178823)", cliente: "Edivania Silva Oliveira", telefones: ["11966031329", "11988924512"], endereco: "RUA ODETE DOMINGUES MARQUES, 123 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787170)", bairro: "JARDIM SAINT MORITZ", lat: -23.6372, lng: -46.7932 },
+            { os: "44794766", tipo: "PRIMEIRA INSTALAÇÃO (4180927)", cliente: "MATHEUS ALVES DA SILVA", telefones: ["11951931048"], endereco: "RUA ALAMO, 42 - TABOAO DA SERRA - SP - JARDIM FLORIDA (06774315)", bairro: "JARDIM FLORIDA", lat: -23.6183, lng: -46.7786 },
+            { os: "44794109", tipo: "MUDANCA DE LOCAL INTERNO - ISENTA (3511999)", cliente: "JHONATAN BORGES DE OLIVEIRA", telefones: ["11977213202"], endereco: "RUA JOSE BUENO, 30 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787510)", bairro: "JARDIM SAINT MORITZ", lat: -23.6374, lng: -46.7934 },
+            { os: "44793348", tipo: "V.T RETRABALHO 30 DIAS (4171385)", cliente: "FABIANO PIRES DOS SANTOS", telefones: ["11969259556", "11978957241"], endereco: "RUA PASCHOAL ANTONIO POLITANO, 434 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766120)", bairro: "PARQUE PINHEIROS", lat: -23.6132, lng: -46.7700 },
+            { os: "44792466", tipo: "V.T ONT DOWN LOS (3513838)", cliente: "RAFAEL LOURENCO DE SOUZA", telefones: ["11951567179"], endereco: "RUA GONCALVES DIAS, 65 - TABOAO DA SERRA - SP - JD MARGARIDAS (06786270)", bairro: "JD MARGARIDAS", lat: -23.6320, lng: -46.7925 },
+            { os: "44791345", tipo: "SERV. WIFI PREMIUM (3887612)", cliente: "THIAGO TEODORO CAMPOS BARROS", telefones: ["11985849322", "11987263708"], endereco: "RUA RODESIA, 226 - TABOAO DA SERRA - SP - PARQUE MONTE ALEGRE (06756060)", bairro: "PARQUE MONTE ALEGRE", lat: -23.6045, lng: -46.7600 },
+            { os: "44790934", tipo: "CONEXAO MUDANCA DE ENDERECO - ISENTA (3521998)", cliente: "INGRID MANDU DE OLIVEIRA", telefones: ["11978538058", "11958398176"], endereco: "RUA BOTUCATU, 53 - TABOAO DA SERRA - SP - ARRAIAL PAULISTA - 06780070", bairro: "ARRAIAL PAULISTA", lat: -23.6190, lng: -46.7795 },
+            { os: "44790933", tipo: "DESCONEXAO MUDANCA DE ENDERECO (3521998)", cliente: "INGRID MANDU DE OLIVEIRA", telefones: ["11978538058", "11958398176"], endereco: "RUA BOTUCATU, 53 - TABOAO DA SERRA - SP - ARRAIAL PAULISTA (06780070)", bairro: "ARRAIAL PAULISTA", lat: -23.6190, lng: -46.7795 },
+            { os: "44789371", tipo: "V.T ONT DOWN LOS (3509216)", cliente: "PAULO HONORIO DE MELO", telefones: ["11974116917"], endereco: "RUA GRACILIANO RAMOS, 703 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787100)", bairro: "JARDIM SAINT MORITZ", lat: -23.6366, lng: -46.7923 },
+            { os: "44788102", tipo: "V.T ONT DOWN LOS (4059994)", cliente: "CICERO RAI BARRETO DOS REIS", telefones: ["11978519390", "11978519396"], endereco: "RUA JIRO MARUYAMA, 468 - TABOAO DA SERRA - SP - JARDIM HELENA (06765060)", bairro: "JARDIM HELENA", lat: -23.6110, lng: -46.7730 },
+            { os: "44787304", tipo: "V.T ONT DOWN LOS (3982701)", cliente: "VITORIA PRIMO GONCALVES LESSA", telefones: ["11984381696"], endereco: "RUA PASCHOAL ANTONIO POLITANO, 649 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766120)", bairro: "PARQUE PINHEIROS", lat: -23.6136, lng: -46.7706 },
+            { os: "44787118", tipo: "V.T LENTIDAO (3926665)", cliente: "ALEXANDRE SANTANA", telefones: ["11978746948"], endereco: "RUA TEREZA TREVIZAO BAZOLLI, 194 - TABOAO DA SERRA - SP - JARDIM OURO PRETO (06755110)", bairro: "JARDIM OURO PRETO", lat: -23.6036, lng: -46.7586 },
+            { os: "44786750", tipo: "V.T ONT DOWN LOS (4074501)", cliente: "Renata ferreira Russi", telefones: ["11949431857"], endereco: "ESTRADA BENEDITO CEZARIO DE OLIVEIRA, 900 - TABOAO DA SERRA - SP - VILA IASI (06767280)", bairro: "VILA IASI", lat: -23.6163, lng: -46.7756 },
+            { os: "44785723", tipo: "V.T ONT DOWN LOS (4122273)", cliente: "FRANCISCO DANIEL DOS SANTOS", telefones: ["11979635499", "11961576746"], endereco: "RUA MARIA ABADIA DOS SANTOS, 29 - TABOAO DA SERRA - SP - JARDIM MARIA ROSA (06764030)", bairro: "JARDIM MARIA ROSA", lat: -23.6096, lng: -46.7656 },
+            { os: "44764728", tipo: "V.T ONT DOWN LOS (3623567)", cliente: "ANTONIO CARLOS ALVES BEZERRA", telefones: ["11947115039"], endereco: "RUA VIRGINIA POLZATO PEREIRA, 29 - TABOAO DA SERRA - SP - PARQUE PINHEIROS (06766140)", bairro: "PARQUE PINHEIROS", lat: -23.6141, lng: -46.7719 },
+            { os: "44764525", tipo: "REFAZER INSTALACAO - ISENTA (3990734)", cliente: "RAUL RODRIGUES CASTORINO", telefones: ["1147019800", "11951187251"], endereco: "RUA DA PATRIA, 486 - TABOAO DA SERRA - SP - JARDIM DAS MARGARIDA (06786090)", bairro: "JARDIM DAS MARGARIDA", lat: -23.6316, lng: -46.7920 },
+            { os: "44764101", tipo: "V.T LENTIDAO (3558470)", cliente: "RAIMUNDA ALICE PEREIRA", telefones: ["11983007077"], endereco: "ESTRADA BENEDITO CEZARIO DE OLIVEIRA, 1435 - TABOAO DA SERRA - SP - JARDIM RECORD (06767281)", bairro: "JARDIM RECORD", lat: -23.6211, lng: -46.7846 },
+            { os: "44762300", tipo: "V.T ONT DOWN LOS (3900677)", cliente: "SILVANIA TEMOTEO DA SILVA NUNES", telefones: ["11966735071", "11994673761"], endereco: "RUA AROEIRA, 876 - TABOAO DA SERRA - SP - JARDIM NOVO RECORD (06784530)", bairro: "JARDIM NOVO RECORD", lat: -23.6259, lng: -46.7919 },
+            { os: "44761711", tipo: "MUDANCA DE LOCAL INTERNO - ISENTA (3521598)", cliente: "FELIPE SOUZA PEREIRA", telefones: ["11954847489"], endereco: "RUA ASSAJI YOKOYAMA, 07 - TABOAO DA SERRA - SP - ARRAIAL PAULISTA (06780290)", bairro: "ARRAIAL PAULISTA", lat: -23.6195, lng: -46.7800 },
+            { os: "44761330", tipo: "V.T ONT DOWN LOS (4121681)", cliente: "RAFAELA RODRIGUES", telefones: ["11943299461"], endereco: "RUA TAMEKISHI SHIRASAWA, 10 - TABOAO DA SERRA - SP - JARDIM CLEMENTINO (06770070)", bairro: "JARDIM CLEMENTINO", lat: -23.6176, lng: -46.7776 },
+            { os: "44756834", tipo: "V.T ONT DOWN LOS (3636829)", cliente: "KARINE DE JESUS SANTOS", telefones: ["11973271907"], endereco: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 729 - TABOAO DA SERRA - SP - CIDADE INTERCAP (06757240)", bairro: "CIDADE INTERCAP", lat: -23.6066, lng: -46.7626 },
+            { os: "44756819", tipo: "V.T RETRABALHO 30 DIAS (4178314)", cliente: "Anny Beatriz Tobias Pereira Correia", telefones: ["11997385570", "11910307967"], endereco: "RUA MARIA DA SOLEDADE SILVA, 155 - TABOAO DA SERRA - SP - JARDIM ROBERTO (06775030)", bairro: "JARDIM ROBERTO", lat: -23.6188, lng: -46.7790 },
+            { os: "44755287", tipo: "CONEXAO MUDANCA DE ENDERECO - ISENTA (3633008)", cliente: "JONAS DA SILVA", telefones: ["11999044776"], endereco: "RUA MARIA IRENE DE OLIVEIRA SILVA, 223 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ - 06787610", bairro: "JARDIM SAINT MORITZ", lat: -23.6399, lng: -46.7966 },
+            { os: "44755286", tipo: "DESCONEXAO MUDANCA DE ENDERECO (3633008)", cliente: "JONAS DA SILVA", telefones: ["11999044776"], endereco: "RUA CARLOS DRUMOND DE ANDRADE, 45 - TABOAO DA SERRA - SP - JARDIM SAINT MORITZ (06787505)", bairro: "JARDIM SAINT MORITZ", lat: -23.6373, lng: -46.7933 },
+            { os: "44710214", tipo: "V.T RETRABALHO 30 DIAS (4138561)", cliente: "BEATRIZ GOMES DE SA", telefones: ["11937616487", "11932269754"], endereco: "RUA LUIZ BATINGA DE VASCONCELOS, 150 - TABOAO DA SERRA - SP - JARDIM MARIA HELENA (06787020)", bairro: "JARDIM MARIA HELENA", lat: -23.6348, lng: -46.7970 },
+            { os: "44686644", tipo: "PRIMEIRA INSTALAÇÃO (4177720)", cliente: "ISABELA SILVA RUDSSATO", telefones: ["11962244679", "11912114024", "11985702776", "11951692414"], endereco: "RUA EPITACIO PESSOA, 32 - TABOAO DA SERRA - SP - VILA MAFALDA (06783340)", bairro: "VILA MAFALDA", lat: -23.6219, lng: -46.7839 },
+            { os: "44669487", tipo: "PRIMEIRA INSTALAÇÃO (4175672)", cliente: "LARISSA FERREIRA DE FREITAS", telefones: ["11960803362", "11984218761", "11983698761"], endereco: "RUA JOSE PAULINO ALMEIDA, 27 - TABOAO DA SERRA - SP - JARDIM MIRNA (06790200)", bairro: "JARDIM MIRNA", lat: -23.6433, lng: -46.8051 },
+            { os: "44667148", tipo: "SERV. WIFI PREMIUM (3912591)", cliente: "LUAN VENTURA DA COSTA", telefones: ["11981735920"], endereco: "RUA JOAO FRANCISCO BARBOSA, 58 - TABOAO DA SERRA - SP - JARDIM CLEMENTINO (06770030)", bairro: "JARDIM CLEMENTINO", lat: -23.6174, lng: -46.7772 },
+            { os: "44572490", tipo: "PRIMEIRA INSTALAÇÃO (4171451)", cliente: "JOSE MANUEL DO NASCIMENTO FILHO", telefones: ["11944656496", "11947179381"], endereco: "RUA SHIGUEKI KADUMOTO, 84 - TABOAO DA SERRA - SP - PARQUE ALBINA (06764430)", bairro: "PARQUE ALBINA", lat: -23.6091, lng: -46.7649 },
+            { os: "44467124", tipo: "DESCONEXAO MUDANCA DE END. ENTRE CIDADES (4109635)", cliente: "NANCY RABELO DE AGUIAR", telefones: ["11998902484", "11934367714"], endereco: "RUA JOAO DEL PORTO, 422 - TABOAO DA SERRA - SP - JARDIM SUINA (06773080)", bairro: "JARDIM SUINA", lat: -23.6180, lng: -46.7782 }
+        ];
+
+        const CEP_RUA_CACHE = {};
+        INITIAL_ORDERS.forEach(item => {
+            const rua = item.endereco.split(',')[0].trim().toUpperCase();
+            CEP_RUA_CACHE[rua] = { lat: item.lat, lng: item.lng, label: rua + ' (' + item.bairro + ')' };
+            const cepMatch = item.endereco.match(/067[0-9]{5}/);
+            if (cepMatch) {
+                CEP_RUA_CACHE[cepMatch[0]] = { lat: item.lat, lng: item.lng, label: 'CEP ' + cepMatch[0] + ' - ' + rua };
+            }
+        });
+
+        const STORAGE_KEY = 'alares_thiago_apk_v2_state';
+        let servicosBase = INITIAL_ORDERS.map(item => ({ ...item }));
+        let contactedSet = new Set();
+        let completedSet = new Set();
+
+        function codificarEstadoBase64(obj) {
+            try {
+                return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function decodificarEstadoBase64(str) {
+            try {
+                return JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function aplicarObjetoEstado(parsed) {
+            if (!parsed || typeof parsed !== 'object') return false;
+            if (Array.isArray(parsed.servicos) && parsed.servicos.length > 0) {
+                servicosBase = parsed.servicos;
+            }
+            if (Array.isArray(parsed.contacted)) {
+                contactedSet = new Set(parsed.contacted);
+            }
+            if (Array.isArray(parsed.completed)) {
+                completedSet = new Set(parsed.completed);
+            }
+            return true;
+        }
+
+        function carregarEstadoPersistente() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw && aplicarObjetoEstado(JSON.parse(raw))) return;
+            } catch (e) {}
+
+            try {
+                if (window.location.hash && window.location.hash.startsWith('#state=')) {
+                    const hashData = decodificarEstadoBase64(window.location.hash.replace('#state=', ''));
+                    if (aplicarObjetoEstado(hashData)) return;
+                }
+            } catch (e) {}
+        }
+
+        function salvarEstadoPersistente() {
+            const payload = {
+                servicos: servicosBase,
+                contacted: Array.from(contactedSet),
+                completed: Array.from(completedSet)
+            };
+            const jsonStr = JSON.stringify(payload);
+            try { localStorage.setItem(STORAGE_KEY, jsonStr); } catch (e) {}
+            try { window.name = 'ROTA_THIAGO:' + jsonStr; } catch (e) {}
+        }
+
+        async function geocodificarReal(entrada) {
+            const texto = String(entrada || '').trim();
+            const upper = texto.toUpperCase();
+            const apenasDigitos = texto.replace(/[^0-9]/g, '');
+
+            if (apenasDigitos.length === 8 && CEP_RUA_CACHE[apenasDigitos]) {
+                return CEP_RUA_CACHE[apenasDigitos];
+            }
+            const ruaLimpa = upper.split(',')[0].trim();
+            if (CEP_RUA_CACHE[ruaLimpa]) {
+                return CEP_RUA_CACHE[ruaLimpa];
+            }
+
+            let consultaEndereco = texto;
+            let rotuloEncontrado = upper;
+
+            if (apenasDigitos.length === 8) {
+                try {
+                    const respCep = await fetch('https://brasilapi.com.br/api/cep/v2/' + apenasDigitos);
+                    if (respCep.ok) {
+                        const dadosCep = await respCep.json();
+                        if (dadosCep.location && dadosCep.location.coordinates && dadosCep.location.coordinates.latitude && dadosCep.location.coordinates.longitude) {
+                            const res = {
+                                lat: parseFloat(dadosCep.location.coordinates.latitude),
+                                lng: parseFloat(dadosCep.location.coordinates.longitude),
+                                label: 'CEP ' + apenasDigitos + ' • ' + (dadosCep.street || dadosCep.neighborhood || 'Taboão da Serra')
+                            };
+                            CEP_RUA_CACHE[apenasDigitos] = res;
+                            return res;
+                        }
+                        if (dadosCep.street) {
+                            consultaEndereco = dadosCep.street + ', ' + (dadosCep.neighborhood || '') + ', ' + (dadosCep.city || 'Taboão da Serra') + ', SP';
+                            rotuloEncontrado = 'CEP ' + apenasDigitos + ' • ' + dadosCep.street.toUpperCase();
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                const queryStr = consultaEndereco.toLowerCase().includes('tabo')
+                    ? consultaEndereco + ', Brasil'
+                    : consultaEndereco + ', Taboão da Serra, SP, Brasil';
+
+                const urlNom = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=' + encodeURIComponent(queryStr);
+                const respNom = await fetch(urlNom, { headers: { 'Accept-Language': 'pt-BR' } });
+                if (respNom.ok) {
+                    const listaNom = await respNom.json();
+                    if (Array.isArray(listaNom) && listaNom.length > 0) {
+                        const lat = parseFloat(listaNom[0].lat);
+                        const lng = parseFloat(listaNom[0].lon);
+                        const res = { lat, lng, label: rotuloEncontrado };
+                        if (apenasDigitos.length === 8) CEP_RUA_CACHE[apenasDigitos] = res;
+                        if (ruaLimpa) CEP_RUA_CACHE[ruaLimpa] = res;
+                        return res;
+                    }
+                }
+            } catch (e) {}
+
+            if (apenasDigitos.length === 8) {
+                if (apenasDigitos.startsWith('0675')) return { lat: -23.6055, lng: -46.7615, label: 'CEP ' + apenasDigitos + ' (Intercap / Ouro Preto)' };
+                if (apenasDigitos.startsWith('0676')) return { lat: -23.6135, lng: -46.7705, label: 'CEP ' + apenasDigitos + ' (Centro / Pq. Pinheiros)' };
+                if (apenasDigitos.startsWith('0677')) return { lat: -23.6180, lng: -46.7780, label: 'CEP ' + apenasDigitos + ' (Jd. Clementino / Flórida)' };
+                if (apenasDigitos.startsWith('0678')) return { lat: -23.6285, lng: -46.7895, label: 'CEP ' + apenasDigitos + ' (Trianon / Record / Saint Moritz)' };
+                if (apenasDigitos.startsWith('0679')) return { lat: -23.6435, lng: -46.8055, label: 'CEP ' + apenasDigitos + ' (Jd. Mirna / Iolanda)' };
+            }
+
+            return null;
+        }
+
+        window.refinarTodasCoordenadasMapa = async function () {
+            const btn = document.getElementById('btn-refinar-coords');
+            const labelBtn = document.getElementById('refinar-coords-text');
+            btn.disabled = true;
+
+            let atualizadas = 0;
+            for (let i = 0; i < servicosBase.length; i++) {
+                const item = servicosBase[i];
+                labelBtn.textContent = 'Mapeando ' + (i + 1) + '/' + servicosBase.length + '...';
+                const ruaNumero = item.endereco.split('-')[0].trim();
+                const coords = await geocodificarReal(ruaNumero + ', Taboão da Serra, SP');
+                if (coords && Math.abs(coords.lat - (-23.6)) < 0.15 && Math.abs(coords.lng - (-46.78)) < 0.15) {
+                    servicosBase[i].lat = coords.lat;
+                    servicosBase[i].lng = coords.lng;
+                    atualizadas++;
+                }
+                await new Promise(r => setTimeout(r, 300));
+            }
+
+            btn.disabled = false;
+            labelBtn.textContent = 'Coordenadas Atualizadas!';
+            salvarEstadoPersistente();
+            recalcularERenderizar();
+            mostrarToast(atualizadas + ' endereços refinados com coordenadas reais do mapa!', 'success');
+        };
+
+        function calcularHaversine(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+
+        function extrairDetalhesEndereco(endereco) {
+            const partes = String(endereco || '').split(',');
+            const rua = partes[0].trim().toUpperCase();
+            let numero = 0;
+            if (partes[1]) {
+                const matchNum = partes[1].trim().match(/^([0-9]+)/);
+                if (matchNum) numero = parseInt(matchNum[1], 10);
+            }
+            return { rua, numero };
+        }
+
+        function otimizarRotaVizinhoMaisProximo(servicos, pontoInicial) {
+            const pendentes = servicos.map(s => {
+                const { rua, numero } = extrairDetalhesEndereco(s.endereco);
+                return {
+                    ...s,
+                    ruaNormalizada: rua,
+                    numeroImovel: numero,
+                    distanciaUsuarioKm: calcularHaversine(pontoInicial.lat, pontoInicial.lng, s.lat, s.lng),
+                    distanciaAnteriorKm: 0
+                };
+            });
+
+            const rotaOtimizada = [];
+            let posAtual = { lat: pontoInicial.lat, lng: pontoInicial.lng };
+
+            while (pendentes.length > 0) {
+                let melhorIndice = 0;
+                let menorCusto = Infinity;
+                let distanciaRealEscolhida = 0;
+
+                for (let i = 0; i < pendentes.length; i++) {
+                    const distReal = calcularHaversine(posAtual.lat, posAtual.lng, pendentes[i].lat, pendentes[i].lng);
+                    let custo = distReal;
+
+                    if (rotaOtimizada.length > 0) {
+                        const anterior = rotaOtimizada[rotaOtimizada.length - 1];
+                        if (anterior.ruaNormalizada === pendentes[i].ruaNormalizada) {
+                            const diffNumero = Math.abs(anterior.numeroImovel - pendentes[i].numeroImovel);
+                            custo = 0.0001 + (diffNumero * 0.000001);
+                        }
+                    }
+
+                    if (custo < menorCusto) {
+                        menorCusto = custo;
+                        melhorIndice = i;
+                        distanciaRealEscolhida = distReal;
+                    }
+                }
+
+                const proximo = pendentes.splice(melhorIndice, 1)[0];
+                proximo.distanciaAnteriorKm = distanciaRealEscolhida;
+                rotaOtimizada.push(proximo);
+                posAtual = { lat: proximo.lat, lng: proximo.lng };
+            }
+
+            return rotaOtimizada;
+        }
+
+        const PONTO_PADRAO = { lat: -23.6122, lng: -46.7665, label: "Centro / Parque Pinheiros" };
+        let origemAtual = { ...PONTO_PADRAO };
+        let listaAtual = [];
+        let filtroTipo = 'TODOS';
+        let watchIdGPS = null;
+
+        function mostrarToast(mensagem, tipo = "info") {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            while (container.children.length >= 2) container.firstChild.remove();
+
+            const toast = document.createElement('div');
+            toast.className = "toast " + tipo;
+            toast.textContent = mensagem;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 250);
+            }, 3600);
+        }
+
+        function aplicarNovaOrigem(lat, lng, label, tipoOrigem) {
+            origemAtual = { lat, lng, label };
+            document.getElementById('coords-display').textContent = lat.toFixed(4) + ', ' + lng.toFixed(4);
+
+            const statusEl = document.getElementById('route-status-text');
+            if (tipoOrigem === 'GPS') {
+                statusEl.textContent = '📡 GPS Tempo Real Ativo';
+                statusEl.style.color = '#4ade80';
+            } else {
+                statusEl.textContent = '📍 Partida: ' + label;
+                statusEl.style.color = '#94a3b8';
+            }
+
+            const btnReset = document.getElementById('btn-reset-route');
+            if (Math.abs(lat - PONTO_PADRAO.lat) > 0.0005 || Math.abs(lng - PONTO_PADRAO.lng) > 0.0005) {
+                btnReset.classList.remove('hidden');
+            } else {
+                btnReset.classList.add('hidden');
+            }
+
+            recalcularERenderizar();
+        }
+
+        function recalcularERenderizar() {
+            listaAtual = otimizarRotaVizinhoMaisProximo(servicosBase, origemAtual);
+            atualizarProgresso();
+            renderizarCards();
+        }
+
+        function pararMonitoramentoGPS() {
+            if (watchIdGPS !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(watchIdGPS);
+                watchIdGPS = null;
+            }
+            document.getElementById('gps-icon').textContent = "📡";
+            document.getElementById('gps-btn-text').textContent = "GPS Tempo Real";
+        }
+
+        window.ativarGPS = function () {
+            const btnText = document.getElementById('gps-btn-text');
+            const btnIcon = document.getElementById('gps-icon');
+
+            if (!navigator.geolocation) {
+                mostrarToast("GPS indisponível. Digite seu CEP no campo acima.", "error");
+                return;
+            }
+
+            if (watchIdGPS !== null) {
+                pararMonitoramentoGPS();
+                mostrarToast("GPS em tempo real pausado.", "info");
+                return;
+            }
+
+            btnIcon.textContent = "⏳";
+            btnText.textContent = "Localizando...";
+
+            const onSucesso = (position) => {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                const precisao = Math.round(position.coords.accuracy || 0);
+
+                btnIcon.textContent = "✅";
+                btnText.textContent = 'GPS Ativo (~' + precisao + 'm)';
+                document.getElementById('preset-location').value = 'GPS_AUTO';
+
+                aplicarNovaOrigem(lat, lng, "GPS Tempo Real", 'GPS');
+            };
+
+            const onErro = () => {
+                pararMonitoramentoGPS();
+                mostrarToast("Permissão de GPS negada ou desativada no aparelho. Ative a localização do celular ou digite seu CEP acima.", "error");
+            };
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    onSucesso(pos);
+                    mostrarToast("GPS ativado! Rota ordenada da sua localização exata.", "success");
+                    watchIdGPS = navigator.geolocation.watchPosition(onSucesso, () => {}, {
+                        enableHighAccuracy: true,
+                        timeout: 15000,
+                        maximumAge: 4000
+                    });
+                },
+                onErro,
+                { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+            );
+        };
+
+        window.selecionarPontoPredefinido = function () {
+            const select = document.getElementById('preset-location');
+            if (select.value === 'GPS_AUTO' || select.value === 'CUSTOM_GEO') return;
+            pararMonitoramentoGPS();
+
+            const partes = select.value.split(',');
+            const lat = parseFloat(partes[0]);
+            const lng = parseFloat(partes[1]);
+            const label = select.options[select.selectedIndex].text;
+
+            aplicarNovaOrigem(lat, lng, label, 'PRESET');
+            mostrarToast('Rota ordenada a partir de: ' + label, 'info');
+        };
+
+        window.definirPartidaManual = async function () {
+            const input = document.getElementById('custom-origin-input');
+            const texto = input.value.trim();
+            if (!texto) {
+                mostrarToast("Digite seu CEP (ex: 06765-370) ou rua em Taboão.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('btn-definir-origem');
+            btn.disabled = true;
+            btn.textContent = "...";
+
+            const resultado = await geocodificarReal(texto);
+
+            btn.disabled = false;
+            btn.textContent = "Buscar";
+
+            if (!resultado) {
+                mostrarToast("CEP ou rua não encontrado. Digite os 8 dígitos do CEP (ex: 06765370).", "error");
+                return;
+            }
+
+            pararMonitoramentoGPS();
+            document.getElementById('preset-location').value = 'CUSTOM_GEO';
+            aplicarNovaOrigem(resultado.lat, resultado.lng, resultado.label, 'CUSTOM');
+            mostrarToast('Localizado: ' + resultado.label, 'success');
+        };
+
+        window.resetarRotaPadrao = function () {
+            pararMonitoramentoGPS();
+            document.getElementById('preset-location').value = "-23.6122,-46.7665";
+            document.getElementById('custom-origin-input').value = "";
+            aplicarNovaOrigem(PONTO_PADRAO.lat, PONTO_PADRAO.lng, PONTO_PADRAO.label, 'PRESET');
+        };
+
+        window.abrirRotaMultiParadasMaps = function () {
+            const pendentes = listaAtual.filter(item => !completedSet.has(item.os)).slice(0, 9);
+            if (pendentes.length === 0) {
+                mostrarToast("Todos os atendimentos já foram concluídos!", "success");
+                return;
+            }
+
+            const origemParam = origemAtual.lat + ',' + origemAtual.lng;
+            const ultimo = pendentes[pendentes.length - 1];
+            const destinoParam = encodeURIComponent(ultimo.endereco.replace(/[()]/g, ''));
+
+            const paradasIntermediarias = pendentes.slice(0, -1)
+                .map(p => encodeURIComponent(p.endereco.replace(/[()]/g, '')))
+                .join('|');
+
+            let url = 'https://www.google.com/maps/dir/?api=1&origin=' + origemParam + '&destination=' + destinoParam + '&travelmode=driving';
+            if (paradasIntermediarias) {
+                url += '&waypoints=' + paradasIntermediarias;
+            }
+
+            window.open(url, '_blank', 'noopener,noreferrer');
+        };
+
+        window.baixarArquivoHTMLParaAPK = function () {
+            try {
+                const novaLinha = String.fromCharCode(10);
+                const htmlCompleto = '<!DOCTYPE html>' + novaLinha + document.documentElement.outerHTML;
+                const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'rota_thiago_alares.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                mostrarToast("Arquivo 'rota_thiago_alares.html' baixado!", "success");
+            } catch (e) {
+                mostrarToast("Use o botão de download do editor para salvar o arquivo HTML.", "info");
+            }
+        };
+
+        function formatarTelefoneVisual(num) {
+            const limpo = String(num).replace(/[^0-9]/g, '');
+            if (limpo.length === 11) return '(' + limpo.slice(0, 2) + ') ' + limpo.slice(2, 7) + '-' + limpo.slice(7);
+            if (limpo.length === 10) return '(' + limpo.slice(0, 2) + ') ' + limpo.slice(2, 6) + '-' + limpo.slice(6);
+            return num;
+        }
+
+        function gerarLinkWhatsApp(telefone, nomeCliente, osNumero, tipoServico, enderecoCompleto) {
+            const limpo = String(telefone).replace(/[^0-9]/g, '');
+            const primeiroNome = String(nomeCliente).trim().split(' ')[0].toUpperCase();
+            const servicoLimpo = String(tipoServico).replace(/\s*\([0-9]+\)/g, '').trim();
+            const ruaNumero = String(enderecoCompleto).split('-')[0].trim();
+
+            const mensagem = 'Olá *' + primeiroNome + '*, tudo bem? Aqui é o *Thiago*, técnico da *Alares*. Estou organizando minha rota de atendimentos de hoje referente à sua ordem de serviço (#' + osNumero + ' - ' + servicoLimpo + ') no endereço *' + ruaNumero + '*. Ainda não estou a caminho, mas gostaria de confirmar se terá alguém no local hoje para me receber caso eu encaixe seu atendimento na sequência?';
+
+            return 'https://api.whatsapp.com/send?phone=55' + limpo + '&text=' + encodeURIComponent(mensagem);
+        }
+
+        function gerarLinksNavegacao(endereco) {
+            const enderecoLimpo = String(endereco).replace(/[()]/g, '');
+            const queryEncoded = encodeURIComponent(enderecoLimpo);
+            return {
+                maps: 'https://www.google.com/maps/dir/?api=1&destination=' + queryEncoded + '&travelmode=driving',
+                waze: 'https://waze.com/ul?q=' + queryEncoded + '&navigate=yes'
+            };
+        }
+
+        window.registrarContatoWhatsApp = function (osId) {
+            if (!contactedSet.has(osId)) {
+                contactedSet.add(osId);
+                salvarEstadoPersistente();
+                atualizarProgresso();
+                setTimeout(() => renderizarCards(), 250);
+            }
+        };
+
+        window.toggleContatado = function (osId) {
+            if (contactedSet.has(osId)) {
+                contactedSet.delete(osId);
+            } else {
+                contactedSet.add(osId);
+                mostrarToast('OS ' + osId + ' marcada como contatada!', 'success');
+            }
+            salvarEstadoPersistente();
+            atualizarProgresso();
+            renderizarCards();
+        };
+
+        window.toggleConcluido = function (osId) {
+            if (completedSet.has(osId)) {
+                completedSet.delete(osId);
+            } else {
+                completedSet.add(osId);
+                mostrarToast('OS ' + osId + ' concluída!', 'success');
+            }
+            salvarEstadoPersistente();
+            atualizarProgresso();
+            renderizarCards();
+        };
+
+        window.desmarcarTodosConcluidos = function () {
+            completedSet.clear();
+            salvarEstadoPersistente();
+            atualizarProgresso();
+            renderizarCards();
+            mostrarToast("Atendimentos concluídos desmarcados.", "info");
+        };
+
+        window.removerConcluidosDaLista = function () {
+            if (completedSet.size === 0) {
+                mostrarToast("Marque pelo menos uma OS como concluída primeiro.", "info");
+                return;
+            }
+            const qtd = completedSet.size;
+            servicosBase = servicosBase.filter(s => !completedSet.has(s.os));
+            completedSet.clear();
+            salvarEstadoPersistente();
+            recalcularERenderizar();
+            mostrarToast(qtd + ' atendimento(s) removido(s) da lista!', 'success');
+        };
+
+        window.excluirOSIndividual = function (osId) {
+            servicosBase = servicosBase.filter(s => s.os !== osId);
+            completedSet.delete(osId);
+            contactedSet.delete(osId);
+            salvarEstadoPersistente();
+            recalcularERenderizar();
+            mostrarToast('OS ' + osId + ' excluída.', 'info');
+        };
+
+        window.restaurarListaOriginal = function () {
+            servicosBase = INITIAL_ORDERS.map(item => ({ ...item }));
+            completedSet.clear();
+            contactedSet.clear();
+            salvarEstadoPersistente();
+            recalcularERenderizar();
+            mostrarToast("Todas as " + INITIAL_ORDERS.length + " OS originais foram restauradas!", "success");
+        };
+
+        window.abrirModalNovoCliente = function () {
+            document.getElementById('modal-novo-cliente').classList.remove('hidden');
+        };
+        window.fecharModalNovoCliente = function () {
+            document.getElementById('modal-novo-cliente').classList.add('hidden');
+        };
+
+        window.alternarAbaModal = function (aba) {
+            const tabColar = document.getElementById('tab-colar');
+            const tabManual = document.getElementById('tab-manual');
+            const painelColar = document.getElementById('painel-colar');
+            const painelManual = document.getElementById('painel-manual');
+
+            if (aba === 'colar') {
+                tabColar.classList.add('active');
+                tabManual.classList.remove('active');
+                painelColar.classList.remove('hidden');
+                painelManual.classList.add('hidden');
+            } else {
+                tabManual.classList.add('active');
+                tabColar.classList.remove('active');
+                painelManual.classList.remove('hidden');
+                painelColar.classList.add('hidden');
+            }
+        };
+
+        function extrairBairroEndereco(endereco) {
+            const partes = String(endereco).split(' - ');
+            if (partes.length >= 4) {
+                return partes[3].replace(/\(.*\)/g, '').replace(/[0-9]{8}/g, '').trim().toUpperCase() || "TABOAO DA SERRA";
+            }
+            return "TABOAO DA SERRA";
+        }
+
+        window.importarOSemLote = async function () {
+            const textarea = document.getElementById('bulk-os-textarea');
+            const btn = document.getElementById('btn-importar-lote');
+            const texto = textarea.value.trim();
+
+            if (!texto) {
+                mostrarToast("Cole pelo menos uma linha de OS.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Localizando...";
+
+            const TAB_CHAR = String.fromCharCode(9);
+            const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let adicionados = 0;
+            let atualizados = 0;
+
+            for (const linha of linhas) {
+                let os = '', tipo = '', cliente = '', telefones = [], endereco = '';
+
+                if (linha.includes(TAB_CHAR)) {
+                    const colunas = linha.split(TAB_CHAR).map(c => c.trim()).filter(Boolean);
+                    if (colunas.length >= 5) {
+                        os = colunas[0].replace(/[^0-9]/g, '') || colunas[0];
+                        tipo = colunas[1];
+                        cliente = colunas[2];
+                        telefones = colunas[3].split(/[|,;/]+/).map(t => t.replace(/[^0-9]/g, '')).filter(t => t.length >= 8);
+                        endereco = colunas.slice(4).join(' ');
+                    }
+                } else if (linha.includes('|')) {
+                    const partes = linha.split('|').map(p => p.trim());
+                    if (partes.length >= 6) {
+                        const osTipoMatch = partes[0].match(/^([0-9]+)\s*-\s*(.+)$/);
+                        os = osTipoMatch ? osTipoMatch[1] : partes[0].replace(/[^0-9]/g, '');
+                        tipo = osTipoMatch ? osTipoMatch[2].trim() : partes[0];
+                        cliente = partes[3];
+                        endereco = partes[4];
+                        telefones = partes[5].split(/[|,;/]+/).map(t => t.replace(/[^0-9]/g, '')).filter(t => t.length >= 8);
+                    }
+                }
+
+                if (os && cliente && endereco) {
+                    const bairro = extrairBairroEndereco(endereco);
+                    const idxExistente = servicosBase.findIndex(s => s.os === os);
+
+                    if (idxExistente >= 0) {
+                        const telsUnicos = Array.from(new Set([...(servicosBase[idxExistente].telefones || []), ...telefones]));
+                        servicosBase[idxExistente].telefones = telsUnicos;
+                        servicosBase[idxExistente].endereco = endereco;
+                        servicosBase[idxExistente].cliente = cliente;
+                        atualizados++;
+                    } else {
+                        const cepMatch = endereco.match(/067[0-9]{5}/);
+                        const coords = await geocodificarReal(cepMatch ? cepMatch[0] : endereco.split('-')[0]);
+                        const latFinal = coords ? coords.lat : -23.6220;
+                        const lngFinal = coords ? coords.lng : -46.7780;
+
+                        servicosBase.push({ os, tipo, cliente, telefones, endereco, bairro, lat: latFinal, lng: lngFinal });
+                        adicionados++;
+                    }
+                }
+            }
+
+            btn.disabled = false;
+            btn.textContent = "Importar e Calcular Rota";
+
+            if (adicionados > 0 || atualizados > 0) {
+                salvarEstadoPersistente();
+                textarea.value = '';
+                fecharModalNovoCliente();
+                recalcularERenderizar();
+                mostrarToast(adicionados + ' nova(s) OS e ' + atualizados + ' atualizada(s)!', 'success');
+            } else {
+                mostrarToast("Formato não reconhecido. Copie direto da tabela da Alares ou use o formato com |.", "error");
+            }
+        };
+
+        window.salvarClienteManual = async function (event) {
+            event.preventDefault();
+            const btn = document.getElementById('btn-salvar-manual');
+            const os = document.getElementById('manual-os').value.trim();
+            const tipo = document.getElementById('manual-tipo').value.trim().toUpperCase();
+            const cliente = document.getElementById('manual-cliente').value.trim();
+            const telRaw = document.getElementById('manual-telefones').value.trim();
+            const endereco = document.getElementById('manual-endereco').value.trim().toUpperCase();
+
+            const telefones = telRaw.split(/[|,;/]+/).map(t => t.replace(/[^0-9]/g, '')).filter(t => t.length >= 8);
+            if (telefones.length === 0) {
+                mostrarToast("Informe um telefone válido.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Localizando...";
+
+            const bairro = extrairBairroEndereco(endereco);
+            const cepMatch = endereco.match(/067[0-9]{5}/);
+            const coords = await geocodificarReal(cepMatch ? cepMatch[0] : endereco.split('-')[0]);
+            const latFinal = coords ? coords.lat : -23.6220;
+            const lngFinal = coords ? coords.lng : -46.7780;
+
+            const novoObj = { os, tipo, cliente, telefones, endereco, bairro, lat: latFinal, lng: lngFinal };
+            const idxExistente = servicosBase.findIndex(s => s.os === os);
+            if (idxExistente >= 0) servicosBase[idxExistente] = novoObj;
+            else servicosBase.push(novoObj);
+
+            salvarEstadoPersistente();
+            document.getElementById('painel-manual').reset();
+            document.getElementById('manual-tipo').value = "PRIMEIRA INSTALAÇÃO";
+            btn.disabled = false;
+            btn.textContent = "Adicionar à Rota";
+
+            fecharModalNovoCliente();
+            recalcularERenderizar();
+            mostrarToast('OS ' + os + ' adicionada!', 'success');
+        };
+
+        window.abrirModalBackup = function () {
+            const payload = {
+                servicos: servicosBase,
+                contacted: Array.from(contactedSet),
+                completed: Array.from(completedSet)
+            };
+            document.getElementById('backup-export-text').value = codificarEstadoBase64(payload);
+            document.getElementById('modal-backup').classList.remove('hidden');
+        };
+
+        window.fecharModalBackup = function () {
+            document.getElementById('modal-backup').classList.add('hidden');
+        };
+
+        window.copiarCodigoBackup = function () {
+            const textarea = document.getElementById('backup-export-text');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                mostrarToast("Código copiado com sucesso!", "success");
+            } catch (e) {
+                mostrarToast("Selecione e copie o texto acima.", "info");
+            }
+        };
+
+        window.restaurarCodigoBackup = function () {
+            const raw = document.getElementById('backup-import-text').value.trim();
+            const parsed = decodificarEstadoBase64(raw);
+            if (aplicarObjetoEstado(parsed)) {
+                salvarEstadoPersistente();
+                fecharModalBackup();
+                recalcularERenderizar();
+                mostrarToast("Progresso restaurado!", "success");
+            } else {
+                mostrarToast("Código inválido.", "error");
+            }
+        };
+
+        function atualizarProgresso() {
+            const total = servicosBase.length;
+            const feitos = servicosBase.filter(s => completedSet.has(s.os)).length;
+            const pct = total > 0 ? Math.round((feitos / total) * 100) : 0;
+
+            document.getElementById('progress-badge').textContent = feitos + ' / ' + total + ' (' + pct + '%)';
+            document.getElementById('progress-bar').style.width = pct + '%';
+
+            const totalContatados = servicosBase.filter(s => contactedSet.has(s.os)).length;
+            const totalInst = servicosBase.filter(s => s.tipo.includes('INSTALAÇÃO') || s.tipo.includes('MUDANCA')).length;
+
+            document.getElementById('count-todos').textContent = total;
+            document.getElementById('count-contatados').textContent = totalContatados;
+            document.getElementById('count-nao-contatados').textContent = total - totalContatados;
+            document.getElementById('count-inst').textContent = totalInst;
+            document.getElementById('count-vt').textContent = total - totalInst;
+            document.getElementById('count-concluidos').textContent = feitos;
+        }
+
+        window.setFiltroTipo = function (tipo) {
+            filtroTipo = tipo;
+            document.querySelectorAll('.chip').forEach(btn => {
+                btn.className = 'chip';
+            });
+
+            const btnAtivo = document.getElementById('filter-' + tipo);
+            if (btnAtivo) {
+                if (tipo === 'TODOS') btnAtivo.classList.add('active-cyan');
+                else if (tipo === 'NAO_CONTATADOS') btnAtivo.classList.add('active-amber');
+                else if (tipo === 'CONTATADOS') btnAtivo.classList.add('active-green');
+                else if (tipo === 'INSTALACAO') btnAtivo.classList.add('active-indigo');
+                else if (tipo === 'VT') btnAtivo.classList.add('active-rose');
+                else if (tipo === 'CONCLUIDOS') btnAtivo.classList.add('active-teal');
+            }
+            renderizarCards();
+        };
+
+        window.aplicarFiltros = function () {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (input.value.trim().length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+            renderizarCards();
+        };
+
+        window.limparBusca = function () {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderizarCards();
+        };
+
+        function formatarDistanciaAmigavel(km) {
+            if (km < 1) return Math.round(km * 1000) + ' m';
+            return km.toFixed(1).replace('.', ',') + ' km';
+        }
+
+        function renderizarCards() {
+            const container = document.getElementById('cards-container');
+            const emptyState = document.getElementById('empty-state');
+            const termoBusca = document.getElementById('search-input').value.toLowerCase().trim();
+
+            container.innerHTML = '';
+
+            const itensComIndice = listaAtual.map((item, idx) => ({
+                ...item,
+                numeroRota: idx + 1
+            }));
+
+            const filtrados = itensComIndice.filter(item => {
+                const ehInstalacao = item.tipo.includes('INSTALAÇÃO') || item.tipo.includes('MUDANCA');
+                const jaContatado = contactedSet.has(item.os);
+                const jaConcluido = completedSet.has(item.os);
+
+                if (filtroTipo === 'INSTALACAO' && !ehInstalacao) return false;
+                if (filtroTipo === 'VT' && ehInstalacao) return false;
+                if (filtroTipo === 'CONTATADOS' && !jaContatado) return false;
+                if (filtroTipo === 'NAO_CONTATADOS' && jaContatado) return false;
+                if (filtroTipo === 'CONCLUIDOS' && !jaConcluido) return false;
+
+                if (termoBusca) {
+                    return item.os.toLowerCase().includes(termoBusca) ||
+                           item.cliente.toLowerCase().includes(termoBusca) ||
+                           item.endereco.toLowerCase().includes(termoBusca) ||
+                           item.tipo.toLowerCase().includes(termoBusca) ||
+                           item.telefones.some(t => t.includes(termoBusca));
+                }
+                return true;
+            });
+
+            document.getElementById('showing-count').textContent = 'Exibindo ' + filtrados.length + ' de ' + listaAtual.length + ' atendimentos';
+
+            if (filtrados.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtrados.forEach(item => {
+                const isConcluido = completedSet.has(item.os);
+                const isContatado = contactedSet.has(item.os);
+                const ehInstalacao = item.tipo.includes('INSTALAÇÃO');
+                const ehMudanca = item.tipo.includes('MUDANCA');
+                const navLinks = gerarLinksNavegacao(item.endereco);
+
+                let tipoClass = '';
+                if (ehInstalacao) tipoClass = 'inst';
+                else if (ehMudanca) tipoClass = 'mud';
+
+                const distAnteriorTexto = item.numeroRota === 1
+                    ? '📍 +' + formatarDistanciaAmigavel(item.distanciaAnteriorKm) + ' da partida'
+                    : (item.distanciaAnteriorKm < 0.05
+                        ? '📍 Mesma rua da anterior'
+                        : '📍 +' + formatarDistanciaAmigavel(item.distanciaAnteriorKm) + ' da anterior');
+
+                const distVoceTexto = '📏 ' + formatarDistanciaAmigavel(item.distanciaUsuarioKm) + ' de você';
+
+                const botoesWhatsApp = item.telefones.map((tel, idxTel) => {
+                    const waUrl = gerarLinkWhatsApp(tel, item.cliente, item.os, item.tipo, item.endereco);
+                    const telFormatado = formatarTelefoneVisual(tel);
+                    const etiqueta = item.telefones.length > 1 ? ' (' + (idxTel + 1) + ')' : '';
+                    return '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" onclick="registrarContatoWhatsApp(\'' + item.os + '\')" class="btn-wa ' + (isContatado ? 'sent' : '') + '">' +
+                           '💬 ' + telFormatado + etiqueta + '</a>';
+                }).join('');
+
+                const card = document.createElement('article');
+                card.className = 'os-card' + (isConcluido ? ' completed' : isContatado ? ' contacted' : '');
+
+                card.innerHTML =
+                    '<div class="card-stripe ' + (isConcluido ? 'done' : tipoClass) + '"></div>' +
+                    '<div class="card-top">' +
+                        '<div class="card-badges">' +
+                            '<span class="route-num ' + (isConcluido ? 'done' : '') + '">#' + item.numeroRota + '</span>' +
+                            '<span class="os-num">OS ' + item.os + '</span>' +
+                            '<span class="service-type ' + tipoClass + '">' + item.tipo + '</span>' +
+                        '</div>' +
+                        '<div class="card-status-actions">' +
+                            '<button type="button" onclick="toggleContatado(\'' + item.os + '\')" class="status-btn ' + (isContatado ? 'is-contacted' : '') + '">' +
+                                (isContatado ? '✓ Contatado' : 'Marcar Contato') +
+                            '</button>' +
+                            '<button type="button" onclick="toggleConcluido(\'' + item.os + '\')" class="status-btn ' + (isConcluido ? 'is-done' : '') + '">' +
+                                (isConcluido ? '☑ Concluído' : '☐ Concluir') +
+                            '</button>' +
+                            '<button type="button" onclick="excluirOSIndividual(\'' + item.os + '\')" class="status-btn" title="Excluir">🗑️</button>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="dist-row">' +
+                        '<span class="dist-pill dist-prev">' + distAnteriorTexto + '</span>' +
+                        '<span class="dist-pill dist-user">' + distVoceTexto + '</span>' +
+                        (isContatado ? '<span class="dist-pill dist-wa">✓ Já contatado</span>' : '') +
+                    '</div>' +
+
+                    '<div class="client-block">' +
+                        '<span class="field-label">Cliente</span>' +
+                        '<div class="client-name ' + (isConcluido ? 'done' : '') + '">' + item.cliente + '</div>' +
+                    '</div>' +
+
+                    '<div class="address-box">' +
+                        '<div class="address-header">' +
+                            '<span class="field-label" style="margin:0;">Endereço / Everest (Toque para abrir)</span>' +
+                            '<span class="bairro-tag">' + item.bairro + '</span>' +
+                        '</div>' +
+                        '<a href="' + navLinks.maps + '" target="_blank" rel="noopener noreferrer" class="everest-link">' + item.endereco + '</a>' +
+                        '<div class="nav-buttons">' +
+                            '<a href="' + navLinks.maps + '" target="_blank" rel="noopener noreferrer" class="btn btn-blue">🗺️ Google Maps</a>' +
+                            '<a href="' + navLinks.waze + '" target="_blank" rel="noopener noreferrer" class="btn btn-sky">🚗 Abrir no Waze</a>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="wa-section">' +
+                        '<span class="field-label">WhatsApp Direto • ' + item.telefones.length + ' contato(s)</span>' +
+                        '<div class="wa-buttons">' + botoesWhatsApp + '</div>' +
+                    '</div>';
+
+                container.appendChild(card);
+            });
+        }
+
+        carregarEstadoPersistente();
+        aplicarNovaOrigem(PONTO_PADRAO.lat, PONTO_PADRAO.lng, PONTO_PADRAO.label, 'PRESET');
+    </script>
+</body>
+</html>
