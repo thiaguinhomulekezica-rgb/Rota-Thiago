@@ -120,14 +120,28 @@
 
       <div class="flex flex-wrap gap-1.5" id="filter-buttons">
         <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">TODOS (45)</button>
+        <button onclick="setFilter('CONFIRMED')" data-filter="CONFIRMED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">👍 CONFIRMADOS (0)</button>
         <button onclick="setFilter('PENDING')" data-filter="PENDING" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🕒 NÃO CONTATADOS (45)</button>
-        <button onclick="setFilter('CONTACTED')" data-filter="CONTACTED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📞 CONTATADOS (0)</button>
+        <button onclick="setFilter('CONTACTED')" data-filter="CONTACTED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📞 AGUARDANDO (0)</button>
+        <button onclick="setFilter('ABSENT')" data-filter="ABSENT" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">❌ AUSENTE/REAG. (0)</button>
         <button onclick="setFilter('INSTALL')" data-filter="INSTALL" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🔌 INSTALAÇÃO (0)</button>
         <button onclick="setFilter('MAINT')" data-filter="MAINT" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🛠️ V.T. / MANUT. (0)</button>
         <button onclick="setFilter('WARRANTY')" data-filter="WARRANTY" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🔁 GARANTIA 30D (0)</button>
         <button onclick="setFilter('MOVE')" data-filter="MOVE" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🏠 MUDANÇA END. (0)</button>
         <button onclick="setFilter('UPGRADE')" data-filter="UPGRADE" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📶 WI-FI / UPGRADE (0)</button>
         <button onclick="setFilter('DONE')" data-filter="DONE" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">✅ CONCLUÍDOS (0)</button>
+      </div>
+
+      <div class="pt-2 border-t border-[#23263A]/80 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Filtrar por Bairro (Pendentes):
+          </span>
+          <button id="clear-bairro-btn" onclick="setBairroFilter('ALL')" class="hidden text-[10px] font-bold text-rose-400 hover:underline">
+            Limpar bairro
+          </button>
+        </div>
+        <div id="bairro-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
     </div>
 
@@ -196,55 +210,16 @@
     };
 
     const INITIAL_ORDERS = [
-      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phones: [], address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phones: [], address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phones: [], address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phones: [], address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phones: [], address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44908110", protocol: "4182910", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MARCOS ANTONIO FERREIRA", phones: [], address: "RUA JUNDIAI, 88", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44907455", protocol: "3798120", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "FERNANDA LIMA SOUZA", phones: [], address: "AVENIDA DOUTOR JOSE MACIEL, 450", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44906912", protocol: "4181902", type: "MUDANCA DE ENDERECO", category: "MOVE", period: "Manhã", client: "RODRIGO ALVES PEREIRA", phones: [], address: "RUA CAPITAO JOSE GALO, 120", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44905301", protocol: "3797441", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "PATRICIA GOMES DA COSTA", phones: [], address: "RUA GETULIO VARGAS, 315", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44904889", protocol: "4180554", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "LUCAS EDUARDO SANTOS", phones: [], address: "RUA HENRIQUE DE MORAES, 72", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44903120", protocol: "3796118", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ALINE CRISTINA ROCHA", phones: [], address: "RUA FRANCISCO PEREIRA, 190", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44902765", protocol: "4179882", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "GABRIEL HENRIQUE MENDES", phones: [], address: "RUA SAO JOAO, 54", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44901944", protocol: "3795009", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "SANDRA REGINA OLIVEIRA", phones: [], address: "RUA ANTONIO DE OLIVEIRA SALAZAR, 810", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44900831", protocol: "4178430", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "DIEGO RAFAEL NASCIMENTO", phones: [], address: "RUA MARIA MARI, 230", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44899512", protocol: "3794210", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "JULIANA MARTINS SILVA", phones: [], address: "RUA PAULO PORTMAN, 412", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44898700", protocol: "4177105", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "BRUNO CESAR ALMEIDA", phones: [], address: "ESTRADA KIZAEMON TAKEUTI, 1520", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44897643", protocol: "3793877", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "CAMILA RODRIGUES DIAS", phones: [], address: "RUA HELENA DE MORAES, 95", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44896521", protocol: "4176321", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "ANDERSON LUIS BARBOSA", phones: [], address: "RUA VICENTE LEPORACE, 304", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44895410", protocol: "3792154", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "RENATA APARECIDA CARVALHO", phones: [], address: "RUA JOSE MILANI, 118", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44894309", protocol: "4175198", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FELIPE AUGUSTO MOREIRA", phones: [], address: "RUA MANOEL CASSIANO DE MORAES, 67", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44893288", protocol: "3791002", type: "VT TROCA DE EQUIPAMENTO", category: "MAINT", period: "Tarde", client: "VANESSA SOUZA LIMA", phones: [], address: "RUA PEDRO GONCALVES, 205", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44892177", protocol: "4174087", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "RICARDO ALEXANDRE PINTO", phones: [], address: "RUA ANANIAS CARLOS DE OLIVEIRA, 140", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44891066", protocol: "3790455", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "TATIANE CRISTINA GOMES", phones: [], address: "RUA CURITIBA, 330", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44889955", protocol: "4173112", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "LEANDRO JOSE DA SILVA", phones: [], address: "RUA FLORIANOPOLIS, 91", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44888844", protocol: "3789321", type: "VT SINAL ATENUADO", category: "MAINT", period: "Manhã", client: "MONICA BEATRIZ SANTOS", phones: [], address: "RUA JOAO SANTUCCI, 480", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44887733", protocol: "4172099", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "GUSTAVO HENRIQUE RIBEIRO", phones: [], address: "RUA SEBASTIAO MORAES, 215", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44886622", protocol: "3788410", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "DEBORA REGINA FERREIRA", phones: [], address: "RUA CARLOS LACERDA, 178", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44885511", protocol: "4171234", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FABIO JUNIOR TEIXEIRA", phones: [], address: "RUA DOS JASMINS, 62", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44884400", protocol: "3787509", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "SIMONE APARECIDA COSTA", phones: [], address: "RUA DAS ROSAS, 134", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44883299", protocol: "4170456", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "EDUARDO PEREIRA NUNES", phones: [], address: "RUA BENEDITO CESARIO DE OLIVEIRA, 510", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44882188", protocol: "3786123", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ELAINE CRISTINA MARTINS", phones: [], address: "RUA SANTA LUZIA, 89", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44881077", protocol: "4169876", type: "MUDANCA DE PONTO", category: "MOVE", period: "Manhã", client: "ALEXANDRE MAGNO SILVA", phones: [], address: "RUA JOAQUIM FAUSTINO DE CAMARGO, 270", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44879966", protocol: "3785098", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "PRISCILA FERNANDES LIMA", phones: [], address: "RUA SAO PEDRO, 145", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44878855", protocol: "4168432", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "WILLIAM DOUGLAS ROCHA", phones: [], address: "RUA MARECHAL FLORIANO PEIXOTO, 390", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44877744", protocol: "3784111", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "DANIELA CRISTINA ALVES", phones: [], address: "RUA PIRAJUCARA, 220", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44876633", protocol: "4167320", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "TIAGO HENRIQUE CARDOSO", phones: [], address: "RUA PORTO ALEGRE, 112", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44875522", protocol: "3783299", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "LUCIANA MARA SANTOS", phones: [], address: "RUA BELO HORIZONTE, 77", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44874411", protocol: "4166109", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MAURICIO ROBERTO DIAS", phones: [], address: "RUA MONTEIRO LOBATO, 340", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44873300", protocol: "3782044", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "CRISTIANE APARECIDA MELO", phones: [], address: "RUA ALVORADA, 195", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44872199", protocol: "4165088", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "VINICIUS GABRIEL SOUZA", phones: [], address: "AVENIDA FERNANDO FERNANDES, 890", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44871088", protocol: "3781177", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ADRIANA PAULA PEREIRA", phones: [], address: "RUA DO CARMO, 64", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44869977", protocol: "4164215", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "JONATHAN WILLIAN COSTA", phones: [], address: "RUA LUIZ ANTONIO DE ANDRADE VIEIRA, 280", bairro: "PARQUE INDUSTRIAL", status: "PENDING", contacted: false },
-      { id: "44868866", protocol: "3780332", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "KELLY CRISTINA OLIVEIRA", phones: [], address: "RUA MARIA BENEDITA, 150", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44867755", protocol: "4163190", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "RAFAEL AUGUSTO BARROS", phones: [], address: "RUA DOM PEDRO II, 410", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44866644", protocol: "3779401", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "ROSANGELA MARIA SILVA", phones: [], address: "RUA CORUMBA, 98", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false }
+      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phones: [], address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false, replyStatus: "NONE" },
+      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phones: [], address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false, replyStatus: "NONE" },
+      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phones: [], address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false, replyStatus: "NONE" },
+      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phones: [], address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE" },
+      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phones: [], address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE" }
     ];
 
     let orders = [];
     let currentFilter = 'ALL';
+    let selectedBairro = 'ALL';
     let originLat = -23.6122;
     let originLng = -46.7665;
     let originName = "Centro / Parque Pinheiros";
@@ -304,12 +279,15 @@
       item.phones = list;
       item.phone = list[0] || "";
       item.category = detectCategory(item.type);
+      if (!item.replyStatus) {
+        item.replyStatus = item.contacted ? 'WAITING' : 'NONE';
+      }
       return item;
     }
 
     function initApp() {
       let loaded = null;
-      const keys = ['rota_thiago_orders_v7', 'rota_thiago_orders_v6', 'rota_thiago_orders_v5'];
+      const keys = ['rota_thiago_orders_v8', 'rota_thiago_orders_v7', 'rota_thiago_orders_v6', 'rota_thiago_orders_v5'];
       for (const k of keys) {
         const saved = localStorage.getItem(k);
         if (saved) {
@@ -346,7 +324,7 @@
     }
 
     function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v7', JSON.stringify(orders));
+      localStorage.setItem('rota_thiago_orders_v8', JSON.stringify(orders));
     }
 
     function updateGeoSyncButton() {
@@ -517,32 +495,74 @@
       renderOrders();
     }
 
-    function handleWhatsAppContact(id, phoneIndex = 0) {
+    function setBairroFilter(bairro) {
+      selectedBairro = bairro;
+      renderOrders();
+    }
+
+    function setReplyStatus(id, status) {
       const order = orders.find(o => o.id === id);
       if (!order) return;
-      normalizeOrderItem(order);
+      order.replyStatus = order.replyStatus === status ? 'NONE' : status;
+      order.contacted = order.replyStatus !== 'NONE';
+      saveOrders();
+      renderOrders();
+    }
 
-      let phone = order.phones[phoneIndex] || "";
+    function ensureOrderPhone(order, phoneIndex = 0) {
+      normalizeOrderItem(order);
+      let phone = order.phones[phoneIndex] || order.phones[0] || "";
       if (!phone || phone.length < 10) {
         const inputPhone = prompt(`O cliente ${order.client} ainda não tem número cadastrado.\n\nDigite o(s) WhatsApp(s) com DDD (separe por / se houver mais de um):`);
-        if (!inputPhone) return;
+        if (!inputPhone) return null;
         const novos = extractAllPhonesFromText(inputPhone);
         if (novos.length === 0) {
           alert("Número inválido. Informe DDD + número.");
-          return;
+          return null;
         }
         order.phones = novos;
         order.phone = novos[0];
         phone = novos[0];
       }
+      return phone;
+    }
+
+    function handleWhatsAppContact(id, phoneIndex = 0) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+
+      const phone = ensureOrderPhone(order, phoneIndex);
+      if (!phone) return;
 
       order.contacted = true;
+      if (!order.replyStatus || order.replyStatus === 'NONE') {
+        order.replyStatus = 'WAITING';
+      }
       saveOrders();
       renderOrders();
 
       const waPhone = phone.startsWith('55') ? phone : `55${phone}`;
       const firstName = order.client.split(' ')[0];
       const msg = `Olá *${firstName}*, tudo bem? Aqui é o *Thiago*, técnico da *Alares*. Estou organizando minha rota de atendimentos de hoje referente à sua ordem de serviço (#${order.id} - ${order.type}) no endereço *${order.address}*. Ainda não estou a caminho, mas gostaria de confirmar se terá alguém no local hoje para me receber caso eu encaixe seu atendimento na sequência?`;
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function handleOnTheWayWhatsApp(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+
+      const phone = ensureOrderPhone(order, 0);
+      if (!phone) return;
+
+      order.contacted = true;
+      order.replyStatus = 'CONFIRMED';
+      saveOrders();
+      renderOrders();
+
+      const waPhone = phone.startsWith('55') ? phone : `55${phone}`;
+      const firstName = order.client.split(' ')[0];
+      const msg = `Olá *${firstName}*, tudo certo! Aqui é o *Thiago*, técnico da *Alares*. Acabei de finalizar o atendimento anterior e *já estou a caminho* do seu endereço (*${order.address}*) para realizar a sua OS #${order.id}. Chego em instantes!`;
       const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank');
     }
@@ -591,6 +611,38 @@
       renderOrders();
     }
 
+    function renderBairroChips() {
+      const container = document.getElementById('bairro-chips');
+      const clearBtn = document.getElementById('clear-bairro-btn');
+      const counts = {};
+
+      orders.filter(o => o.status !== 'DONE').forEach(o => {
+        const b = normalizeText(o.bairro || 'OUTROS');
+        counts[b] = (counts[b] || 0) + 1;
+      });
+
+      const sortedBairros = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+      if (selectedBairro !== 'ALL' && !counts[selectedBairro]) {
+        selectedBairro = 'ALL';
+      }
+
+      if (selectedBairro !== 'ALL') {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      const allChip = `<button onclick="setBairroFilter('ALL')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${selectedBairro === 'ALL' ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-[#0B0C14] text-slate-300 border-[#23263A]'}">Todos os Bairros</button>`;
+
+      const chips = sortedBairros.map(([bairro, count]) => {
+        const active = selectedBairro === bairro;
+        return `<button onclick="setBairroFilter('${bairro.replace(/'/g, '')}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${active ? 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold' : 'bg-[#0B0C14] text-slate-300 border-[#23263A] hover:border-cyan-500/40'}">${bairro} <span class="opacity-80">(${count})</span></button>`;
+      }).join('');
+
+      container.innerHTML = allChip + chips;
+    }
+
     function getSortedFilteredOrders() {
       const search = document.getElementById('search-input').value.toLowerCase().trim();
 
@@ -601,8 +653,12 @@
           distance: calcDistanceKm(originLat, originLng, o.lat, o.lng)
         }))
         .filter(o => {
+          if (selectedBairro !== 'ALL' && normalizeText(o.bairro) !== selectedBairro) return false;
+
+          if (currentFilter === 'CONFIRMED' && (o.replyStatus !== 'CONFIRMED' || o.status === 'DONE')) return false;
           if (currentFilter === 'PENDING' && (o.contacted || o.status === 'DONE')) return false;
-          if (currentFilter === 'CONTACTED' && (!o.contacted || o.status === 'DONE')) return false;
+          if (currentFilter === 'CONTACTED' && (o.replyStatus !== 'WAITING' || o.status === 'DONE')) return false;
+          if (currentFilter === 'ABSENT' && (o.replyStatus !== 'ABSENT' || o.status === 'DONE')) return false;
           if (currentFilter === 'INSTALL' && o.category !== 'INSTALL') return false;
           if (currentFilter === 'MAINT' && o.category !== 'MAINT') return false;
           if (currentFilter === 'WARRANTY' && o.category !== 'WARRANTY') return false;
@@ -627,8 +683,10 @@
     function updateCounters() {
       const total = orders.length;
       const done = orders.filter(o => o.status === 'DONE').length;
+      const confirmed = orders.filter(o => o.replyStatus === 'CONFIRMED' && o.status !== 'DONE').length;
       const notContacted = orders.filter(o => !o.contacted && o.status !== 'DONE').length;
-      const contacted = orders.filter(o => o.contacted && o.status !== 'DONE').length;
+      const waiting = orders.filter(o => o.replyStatus === 'WAITING' && o.status !== 'DONE').length;
+      const absent = orders.filter(o => o.replyStatus === 'ABSENT' && o.status !== 'DONE').length;
       const install = orders.filter(o => detectCategory(o.type) === 'INSTALL').length;
       const maint = orders.filter(o => detectCategory(o.type) === 'MAINT').length;
       const warranty = orders.filter(o => detectCategory(o.type) === 'WARRANTY').length;
@@ -639,14 +697,16 @@
 
       const btns = document.querySelectorAll('.filter-btn');
       btns[0].textContent = `TODOS (${total})`;
-      btns[1].textContent = `🕒 NÃO CONTATADOS (${notContacted})`;
-      btns[2].textContent = `📞 CONTATADOS (${contacted})`;
-      btns[3].textContent = `🔌 INSTALAÇÃO (${install})`;
-      btns[4].textContent = `🛠️ V.T. / MANUT. (${maint})`;
-      btns[5].textContent = `🔁 GARANTIA 30D (${warranty})`;
-      btns[6].textContent = `🏠 MUDANÇA END. (${move})`;
-      btns[7].textContent = `📶 WI-FI / UPGRADE (${upgrade})`;
-      btns[8].textContent = `✅ CONCLUÍDOS (${done})`;
+      btns[1].textContent = `👍 CONFIRMADOS (${confirmed})`;
+      btns[2].textContent = `🕒 NÃO CONTATADOS (${notContacted})`;
+      btns[3].textContent = `📞 AGUARDANDO (${waiting})`;
+      btns[4].textContent = `❌ AUSENTE/REAG. (${absent})`;
+      btns[5].textContent = `🔌 INSTALAÇÃO (${install})`;
+      btns[6].textContent = `🛠️ V.T. / MANUT. (${maint})`;
+      btns[7].textContent = `🔁 GARANTIA 30D (${warranty})`;
+      btns[8].textContent = `🏠 MUDANÇA END. (${move})`;
+      btns[9].textContent = `📶 WI-FI / UPGRADE (${upgrade})`;
+      btns[10].textContent = `✅ CONCLUÍDOS (${done})`;
     }
 
     function formatPhoneDisplay(p) {
@@ -665,13 +725,14 @@
 
     function renderOrders() {
       updateCounters();
+      renderBairroChips();
       const filtered = getSortedFilteredOrders();
       const container = document.getElementById('orders-container');
 
       const pendingCount = filtered.filter(o => o.status !== 'DONE').length;
       const stopsCount = Math.min(9, pendingCount);
       document.getElementById('maps-btn-text').textContent = `Maps (${stopsCount} Paradas)`;
-      document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos (do mais próximo ao mais distante)`;
+      document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos${selectedBairro !== 'ALL' ? ' em ' + selectedBairro : ''} (do mais próximo ao mais distante)`;
 
       if (filtered.length === 0) {
         container.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">Nenhuma ordem de serviço encontrada neste filtro.</div>`;
@@ -682,6 +743,11 @@
         normalizeOrderItem(o);
         const isDone = o.status === 'DONE';
         const badgeColor = getBadgeStyle(o.category);
+
+        let cardBorder = 'border-[#23263A]';
+        if (isDone) cardBorder = 'border-emerald-500/40 opacity-60';
+        else if (o.replyStatus === 'CONFIRMED') cardBorder = 'border-emerald-500/70 shadow-md shadow-emerald-950/30';
+        else if (o.replyStatus === 'ABSENT') cardBorder = 'border-rose-500/50';
 
         const mapsQuery = encodeURIComponent(`${o.address}, ${o.bairro}, Taboão da Serra - SP`);
         const wazeUrl = `https://waze.com/ul?q=${mapsQuery}&navigate=yes`;
@@ -695,7 +761,7 @@
 
         const waButtonsHtml = phoneList.length <= 1
           ? `<button onclick="handleWhatsAppContact('${o.id}', 0)" class="${o.contacted ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-[#0B0C14] border-[#23263A] text-green-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-               <i class="fa-brands fa-whatsapp text-sm"></i> ${o.contacted ? 'Contatado' : 'WhatsApp'}
+               <i class="fa-brands fa-whatsapp text-sm"></i> ${o.contacted ? '1º Contato' : 'WhatsApp'}
              </button>`
           : phoneList.map((p, pIdx) => `
               <button onclick="handleWhatsAppContact('${o.id}', ${pIdx})" class="${o.contacted ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-[#0B0C14] border-[#23263A] text-green-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
@@ -703,8 +769,14 @@
               </button>
             `).join('');
 
+        const onTheWayBtnHtml = o.contacted
+          ? `<button onclick="handleOnTheWayWhatsApp('${o.id}')" class="bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
+               <i class="fa-solid fa-truck-fast"></i> A Caminho
+             </button>`
+          : '';
+
         return `
-          <div class="bg-[#141625] border ${isDone ? 'border-emerald-500/40 opacity-60' : 'border-[#23263A]'} rounded-2xl p-3.5 space-y-2.5 transition">
+          <div class="bg-[#141625] border ${cardBorder} rounded-2xl p-3.5 space-y-2.5 transition">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="w-6 h-6 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center justify-center">
@@ -735,7 +807,7 @@
                 </button>
               </div>
               <p class="text-xs text-slate-300 mt-1">${o.address}</p>
-              <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
+              <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400 flex-wrap">
                 <span class="font-semibold text-blue-400">${o.bairro}</span>
                 <span>•</span>
                 <span>Período: <strong class="text-slate-200">${o.period}</strong></span>
@@ -744,7 +816,19 @@
               </div>
             </div>
 
-            <div class="grid ${phoneList.length > 1 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4'} gap-1.5 pt-1 border-t border-[#23263A]/80">
+            <div class="grid grid-cols-3 gap-1.5 bg-[#0B0C14]/80 p-1.5 rounded-xl border border-[#23263A]/80">
+              <button onclick="setReplyStatus('${o.id}', 'CONFIRMED')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'CONFIRMED' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-emerald-400'}">
+                <i class="fa-solid fa-thumbs-up"></i> Confirmado
+              </button>
+              <button onclick="setReplyStatus('${o.id}', 'WAITING')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'WAITING' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-amber-400'}">
+                <i class="fa-solid fa-clock"></i> Aguardando
+              </button>
+              <button onclick="setReplyStatus('${o.id}', 'ABSENT')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'ABSENT' ? 'bg-rose-600 text-white shadow' : 'text-slate-400 hover:text-rose-400'}">
+                <i class="fa-solid fa-user-xmark"></i> Ausente
+              </button>
+            </div>
+
+            <div class="grid ${phoneList.length > 1 || o.contacted ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-4'} gap-1.5 pt-1 border-t border-[#23263A]/80">
               <a href="${wazeUrl}" target="_blank" class="bg-[#0B0C14] hover:bg-sky-950/50 border border-[#23263A] text-sky-400 font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
                 <i class="fa-brands fa-waze"></i> Waze
               </a>
@@ -752,6 +836,7 @@
                 <i class="fa-solid fa-diamond-turn-right"></i> Maps
               </a>
               ${waButtonsHtml}
+              ${onTheWayBtnHtml}
               <button onclick="toggleDone('${o.id}')" class="${isDone ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-[#0B0C14] border-[#23263A] text-emerald-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
                 <i class="fa-solid fa-check"></i> ${isDone ? 'Feito' : 'Concluir'}
               </button>
@@ -782,11 +867,13 @@
     function showProgressAlert() {
       const total = orders.length;
       const done = orders.filter(o => o.status === 'DONE').length;
-      const contacted = orders.filter(o => o.contacted && o.status !== 'DONE').length;
+      const confirmed = orders.filter(o => o.replyStatus === 'CONFIRMED' && o.status !== 'DONE').length;
+      const waiting = orders.filter(o => o.replyStatus === 'WAITING' && o.status !== 'DONE').length;
+      const absent = orders.filter(o => o.replyStatus === 'ABSENT' && o.status !== 'DONE').length;
       const pending = total - done;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-      alert(`📊 RESUMO DO DIA - ROTA THIAGO\n\n✅ Concluídas: ${done} (${pct}%)\n📞 Contatadas (aguardando): ${contacted}\n⏳ Restantes: ${pending}\n📋 Total na lista: ${total}`);
+      alert(`📊 RESUMO DO DIA - ROTA THIAGO\n\n✅ Concluídas: ${done} (${pct}%)\n👍 Confirmadas (em casa): ${confirmed}\n📞 Aguardando resposta: ${waiting}\n❌ Ausentes / Reagendar: ${absent}\n⏳ Total restantes: ${pending} de ${total}`);
     }
 
     function openNewOsModal() {
@@ -880,7 +967,7 @@
               phones: phonesList,
               phone: phonesList[0] || "",
               address, bairro,
-              status: 'PENDING', contacted: false, exactGeo: false
+              status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false
             });
             added++;
           }
@@ -918,7 +1005,7 @@
                 phones: phonesList,
                 phone: phonesList[0] || "",
                 address, bairro,
-                status: 'PENDING', contacted: false, exactGeo: false
+                status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false
               });
               added++;
             }
