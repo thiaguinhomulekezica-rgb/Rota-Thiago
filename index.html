@@ -1,780 +1,617 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0B0C14">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Rota Técnica Thiago - Alares | Taboão da Serra</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            darkbg: '#0B0C14',
-            cardbg: '#141625',
-            cardborder: '#23263A'
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0f1c">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rota Thiago">
+    <meta name="application-name" content="Rota Thiago - Alares">
+    <meta name="description" content="Roteirizador de campo Alares - Thiago - Taboão da Serra SP">
+    <title>Rota Thiago - Alares | Taboão da Serra - SP</title>
+
+    <!-- Ícone SVG embutido via Data URI (Favicon & App Icon para WebIntoApp) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1c'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='url(%23g)' opacity='0.18' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M256 96c-66.3 0-120 53.7-120 120 0 84 120 200 120 200s120-116 120-200c0-66.3-53.7-120-120-120zm0 164c-24.3 0-44-19.7-44-44s19.7-44 44-44 44 19.7 44 44-19.7 44-44 44z' fill='%23f59e0b'/%3E%3Ccircle cx='256' cy='216' r='22' fill='%230a0f1c'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230a0f1c'/%3E%3Cpath d='M256 96c-66.3 0-120 53.7-120 120 0 84 120 200 120 200s120-116 120-200c0-66.3-53.7-120-120-120zm0 164c-24.3 0-44-19.7-44-44s19.7-44 44-44 44 19.7 44 44-19.7 44-44 44z' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Rota%20Thiago%20-%20Alares%22%2C%22short_name%22%3A%22Rota%20Thiago%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0f1c%22%2C%22theme_color%22%3A%22%230a0f1c%22%7D">
+
+    <style>
+        /* =====================================================================
+           CSS AUTOCONTIDO - DARK MODE ALTO CONTRASTE (OTIMIZADO PARA APK WEBVIEW)
+           ===================================================================== */
+        :root {
+            --bg-main: #0a0f1c;
+            --bg-card: #131c31;
+            --bg-inner: #080d18;
+            --border-color: #1e2d4a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-amber: #f59e0b;
+            --accent-cyan: #38bdf8;
+            --accent-lime: #a3e635;
+            --accent-green: #22c55e;
+            --accent-blue: #2563eb;
+            --accent-rose: #f43f5e;
+            --accent-indigo: #818cf8;
         }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #0B0C14;
-      color: #F8FAFC;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  </style>
-</head>
-<body class="pb-24">
 
-  <header class="sticky top-0 z-30 bg-[#0B0C14]/95 backdrop-blur-md border-b border-[#23263A] px-4 py-3">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
-          <i class="fa-solid fa-route text-white text-base"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base tracking-tight text-white">ROTA THIAGO</h1>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">ALARES • TABOÃO</span>
-          </div>
-          <p id="header-origin-label" class="text-xs text-slate-400 truncate max-w-[210px]">Partida: Centro / Parque Pinheiros</p>
-        </div>
-      </div>
-      <div class="bg-[#141625] border border-[#23263A] px-3 py-1.5 rounded-xl text-right">
-        <span id="progress-badge" class="text-xs font-bold text-emerald-400">0 / 45</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
-
-    <div class="grid grid-cols-3 gap-2">
-      <button onclick="openNewOsModal()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-semibold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-900/20">
-        <i class="fa-solid fa-plus"></i> Nova OS
-      </button>
-      <button id="btn-gps" onclick="useRealTimeGPS()" class="bg-amber-500 hover:bg-amber-400 active:scale-95 transition text-slate-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-900/20 leading-tight text-center">
-        <i class="fa-solid fa-location-crosshairs"></i> GPS Tempo Real
-      </button>
-      <button onclick="showProgressAlert()" class="bg-[#141625] hover:bg-[#1c1f33] border border-[#23263A] active:scale-95 transition text-slate-200 font-semibold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
-        <i class="fa-solid fa-chart-pie text-blue-400"></i> Progresso
-      </button>
-    </div>
-
-    <div class="grid grid-cols-2 gap-2">
-      <button onclick="openGoogleMapsRoute()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] transition text-white font-bold py-3 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-900/30">
-        <i class="fa-solid fa-map-location-dot text-base"></i>
-        <span id="maps-btn-text">Maps (9 Paradas)</span>
-      </button>
-      <button id="btn-sync-geo" onclick="syncAllExactAddresses()" class="w-full bg-[#141625] hover:bg-[#1c1f33] border border-cyan-500/40 active:scale-[0.99] transition text-cyan-400 font-bold py-3 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
-        <i class="fa-solid fa-map-pin"></i>
-        <span id="geo-sync-text">Corrigir GPS das Ruas</span>
-      </button>
-    </div>
-
-    <div class="bg-[#141625] border border-[#23263A] rounded-2xl p-3.5 space-y-3">
-      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-300 uppercase tracking-wider">
-        <i class="fa-solid fa-location-dot text-amber-400"></i> Ponto de Partida:
-      </div>
-
-      <select id="preset-origin" onchange="selectPresetOrigin()" class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
-        <option value="-23.6122,-46.7665">Centro / Parque Pinheiros (Padrão)</option>
-        <option value="-23.6265,-46.7915">Jardim Saint Moritz / Pirajuçara</option>
-        <option value="-23.6050,-46.7580">Jardim Maria Rosa / Intercap</option>
-        <option value="-23.6185,-46.7790">Jardim Record / Jardim Clementino</option>
-        <option value="-23.6330,-46.8050">Jardim Oliveiras / Leme</option>
-      </select>
-
-      <div class="flex gap-2">
-        <input id="custom-address" type="text" placeholder="Digite seu CEP (ex: 06765-370) ou Rua..." class="flex-1 bg-[#0B0C14] border border-[#23263A] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
-        <button onclick="geocodeCustomAddress()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 shrink-0">
-          <i class="fa-solid fa-magnifying-glass"></i> Localizar
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 pt-0.5">
-        <button onclick="useRealTimeGPS()" class="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-400 font-semibold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5">
-          <i class="fa-solid fa-crosshairs"></i> Atualizar Coordenadas Reais
-        </button>
-        <span id="coords-display" class="bg-[#0B0C14] border border-[#23263A] text-amber-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg">
-          -23.6122, -46.7665
-        </span>
-      </div>
-    </div>
-
-    <div class="bg-[#141625] border border-[#23263A] rounded-2xl p-3.5 space-y-3">
-      <div class="relative">
-        <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-        <input id="search-input" oninput="renderOrders()" type="text" placeholder="Buscar por OS, nome do cliente, rua, bairro, telefone..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
-      </div>
-
-      <div class="flex flex-wrap gap-1.5" id="filter-buttons">
-        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">TODOS (45)</button>
-        <button onclick="setFilter('PENDING')" data-filter="PENDING" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🕒 NÃO CONTATADOS (45)</button>
-        <button onclick="setFilter('CONTACTED')" data-filter="CONTACTED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📞 CONTATADOS (0)</button>
-        <button onclick="setFilter('INSTALL')" data-filter="INSTALL" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🔌 INSTALAÇÃO (0)</button>
-        <button onclick="setFilter('MAINT')" data-filter="MAINT" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🛠️ V.T. / MANUT. (0)</button>
-        <button onclick="setFilter('DONE')" data-filter="DONE" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">✅ CONCLUÍDOS (0)</button>
-      </div>
-    </div>
-
-    <div class="space-y-1.5 px-1">
-      <p id="list-summary" class="text-xs text-slate-400">Exibindo 45 atendimentos (do mais próximo ao mais distante)</p>
-      <div class="flex items-center gap-4 text-xs">
-        <button onclick="removeCompleted()" class="text-slate-400 hover:text-rose-400 flex items-center gap-1">
-          <i class="fa-solid fa-trash-can"></i> Remover concluídos da lista
-        </button>
-        <button onclick="unmarkCompleted()" class="text-slate-400 hover:text-amber-400 flex items-center gap-1">
-          <i class="fa-solid fa-rotate-left"></i> Desmarcar concluídos
-        </button>
-      </div>
-    </div>
-
-    <div id="orders-container" class="space-y-3"></div>
-
-  </main>
-
-  <div id="new-os-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#141625] border border-[#23263A] rounded-2xl w-full max-w-md p-4 space-y-3">
-      <div class="flex items-center justify-between border-b border-[#23263A] pb-2.5">
-        <h2 class="font-bold text-sm text-white"><i class="fa-solid fa-file-import text-emerald-400 mr-1.5"></i>Adicionar / Colar OS</h2>
-        <button onclick="closeNewOsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <p class="text-xs text-slate-400">Cole abaixo a mensagem padrão do WhatsApp (com OS, Tipo, Cliente, Endereço e Telefone). Se a OS já existir na lista, o telefone será atualizado automaticamente!</p>
-      <textarea id="bulk-paste-input" rows="5" placeholder="Cole aqui a lista ou mensagem do WhatsApp..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
-      <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeNewOsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-[#0B0C14] border border-[#23263A]">Cancelar</button>
-        <button onclick="importPastedOrders()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">Importar / Atualizar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const BAIRRO_COORDS = {
-      "CENTRO": [-23.6122, -46.7665],
-      "PARQUE PINHEIROS": [-23.6145, -46.7710],
-      "JARDIM MARIA ROSA": [-23.6065, -46.7595],
-      "JARDIM INTERCAP": [-23.6030, -46.7555],
-      "JARDIM RECORD": [-23.6215, -46.7835],
-      "JARDIM LEME": [-23.6310, -46.7985],
-      "JARDIM OLIVEIRAS": [-23.6345, -46.8030],
-      "JARDIM SAINT MORITZ": [-23.6275, -46.7920],
-      "PARQUE MARABA": [-23.6230, -46.7890],
-      "JARDIM CLEMENTINO": [-23.6190, -46.7780],
-      "JARDIM BOM TEMPO": [-23.6095, -46.7630],
-      "JARDIM SALETE": [-23.6290, -46.7960],
-      "JARDIM PIRAJUCARA": [-23.6255, -46.7945],
-      "JARDIM MITUZI": [-23.6160, -46.7745],
-      "JARDIM TRES MARIAS": [-23.6110, -46.7760],
-      "JARDIM AMERICA": [-23.6080, -46.7685],
-      "JARDIM SUINA": [-23.6320, -46.8010],
-      "PARQUE INDUSTRIAL": [-23.6015, -46.7520],
-      "PARQUE MONTE ALEGRE": [-23.6105, -46.7640],
-      "DEFAULT": [-23.6150, -46.7750]
-    };
-
-    const INITIAL_ORDERS = [
-      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phone: "", address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phone: "", address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phone: "", address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phone: "", address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phone: "", address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44908110", protocol: "4182910", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MARCOS ANTONIO FERREIRA", phone: "", address: "RUA JUNDIAI, 88", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44907455", protocol: "3798120", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "FERNANDA LIMA SOUZA", phone: "", address: "AVENIDA DOUTOR JOSE MACIEL, 450", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44906912", protocol: "4181902", type: "MUDANCA DE ENDERECO", category: "INSTALL", period: "Manhã", client: "RODRIGO ALVES PEREIRA", phone: "", address: "RUA CAPITAO JOSE GALO, 120", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44905301", protocol: "3797441", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "PATRICIA GOMES DA COSTA", phone: "", address: "RUA GETULIO VARGAS, 315", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44904889", protocol: "4180554", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "LUCAS EDUARDO SANTOS", phone: "", address: "RUA HENRIQUE DE MORAES, 72", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44903120", protocol: "3796118", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ALINE CRISTINA ROCHA", phone: "", address: "RUA FRANCISCO PEREIRA, 190", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44902765", protocol: "4179882", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "GABRIEL HENRIQUE MENDES", phone: "", address: "RUA SAO JOAO, 54", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44901944", protocol: "3795009", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "SANDRA REGINA OLIVEIRA", phone: "", address: "RUA ANTONIO DE OLIVEIRA SALAZAR, 810", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44900831", protocol: "4178430", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "DIEGO RAFAEL NASCIMENTO", phone: "", address: "RUA MARIA MARI, 230", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44899512", protocol: "3794210", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "JULIANA MARTINS SILVA", phone: "", address: "RUA PAULO PORTMAN, 412", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44898700", protocol: "4177105", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "BRUNO CESAR ALMEIDA", phone: "", address: "ESTRADA KIZAEMON TAKEUTI, 1520", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44897643", protocol: "3793877", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "CAMILA RODRIGUES DIAS", phone: "", address: "RUA HELENA DE MORAES, 95", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44896521", protocol: "4176321", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "ANDERSON LUIS BARBOSA", phone: "", address: "RUA VICENTE LEPORACE, 304", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44895410", protocol: "3792154", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "RENATA APARECIDA CARVALHO", phone: "", address: "RUA JOSE MILANI, 118", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44894309", protocol: "4175198", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FELIPE AUGUSTO MOREIRA", phone: "", address: "RUA MANOEL CASSIANO DE MORAES, 67", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44893288", protocol: "3791002", type: "VT TROCA DE EQUIPAMENTO", category: "MAINT", period: "Tarde", client: "VANESSA SOUZA LIMA", phone: "", address: "RUA PEDRO GONCALVES, 205", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44892177", protocol: "4174087", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "RICARDO ALEXANDRE PINTO", phone: "", address: "RUA ANANIAS CARLOS DE OLIVEIRA, 140", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false },
-      { id: "44891066", protocol: "3790455", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "TATIANE CRISTINA GOMES", phone: "", address: "RUA CURITIBA, 330", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44889955", protocol: "4173112", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "LEANDRO JOSE DA SILVA", phone: "", address: "RUA FLORIANOPOLIS, 91", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44888844", protocol: "3789321", type: "VT SINAL ATENUADO", category: "MAINT", period: "Manhã", client: "MONICA BEATRIZ SANTOS", phone: "", address: "RUA JOAO SANTUCCI, 480", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44887733", protocol: "4172099", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "GUSTAVO HENRIQUE RIBEIRO", phone: "", address: "RUA SEBASTIAO MORAES, 215", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false },
-      { id: "44886622", protocol: "3788410", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "DEBORA REGINA FERREIRA", phone: "", address: "RUA CARLOS LACERDA, 178", bairro: "JARDIM SAINT MORITZ", status: "PENDING", contacted: false },
-      { id: "44885511", protocol: "4171234", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "FABIO JUNIOR TEIXEIRA", phone: "", address: "RUA DOS JASMINS, 62", bairro: "PARQUE MARABA", status: "PENDING", contacted: false },
-      { id: "44884400", protocol: "3787509", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "SIMONE APARECIDA COSTA", phone: "", address: "RUA DAS ROSAS, 134", bairro: "JARDIM CLEMENTINO", status: "PENDING", contacted: false },
-      { id: "44883299", protocol: "4170456", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "EDUARDO PEREIRA NUNES", phone: "", address: "RUA BENEDITO CESARIO DE OLIVEIRA, 510", bairro: "PARQUE PINHEIROS", status: "PENDING", contacted: false },
-      { id: "44882188", protocol: "3786123", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ELAINE CRISTINA MARTINS", phone: "", address: "RUA SANTA LUZIA, 89", bairro: "JARDIM BOM TEMPO", status: "PENDING", contacted: false },
-      { id: "44881077", protocol: "4169876", type: "MUDANCA DE PONTO", category: "MAINT", period: "Manhã", client: "ALEXANDRE MAGNO SILVA", phone: "", address: "RUA JOAQUIM FAUSTINO DE CAMARGO, 270", bairro: "JARDIM MITUZI", status: "PENDING", contacted: false },
-      { id: "44879966", protocol: "3785098", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "PRISCILA FERNANDES LIMA", phone: "", address: "RUA SAO PEDRO, 145", bairro: "JARDIM TRES MARIAS", status: "PENDING", contacted: false },
-      { id: "44878855", protocol: "4168432", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "WILLIAM DOUGLAS ROCHA", phone: "", address: "RUA MARECHAL FLORIANO PEIXOTO, 390", bairro: "JARDIM SALETE", status: "PENDING", contacted: false },
-      { id: "44877744", protocol: "3784111", type: "VT SEM CONEXAO", category: "MAINT", period: "Manhã", client: "DANIELA CRISTINA ALVES", phone: "", address: "RUA PIRAJUCARA, 220", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44876633", protocol: "4167320", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "TIAGO HENRIQUE CARDOSO", phone: "", address: "RUA PORTO ALEGRE, 112", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44875522", protocol: "3783299", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "LUCIANA MARA SANTOS", phone: "", address: "RUA BELO HORIZONTE, 77", bairro: "JARDIM RECORD", status: "PENDING", contacted: false },
-      { id: "44874411", protocol: "4166109", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "MAURICIO ROBERTO DIAS", phone: "", address: "RUA MONTEIRO LOBATO, 340", bairro: "JARDIM AMERICA", status: "PENDING", contacted: false },
-      { id: "44873300", protocol: "3782044", type: "VT SINAL ATENUADO", category: "MAINT", period: "Tarde", client: "CRISTIANE APARECIDA MELO", phone: "", address: "RUA ALVORADA, 195", bairro: "JARDIM SUINA", status: "PENDING", contacted: false },
-      { id: "44872199", protocol: "4165088", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "VINICIUS GABRIEL SOUZA", phone: "", address: "AVENIDA FERNANDO FERNANDES, 890", bairro: "JARDIM PIRAJUCARA", status: "PENDING", contacted: false },
-      { id: "44871088", protocol: "3781177", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Tarde", client: "ADRIANA PAULA PEREIRA", phone: "", address: "RUA DO CARMO, 64", bairro: "CENTRO", status: "PENDING", contacted: false },
-      { id: "44869977", protocol: "4164215", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "JONATHAN WILLIAN COSTA", phone: "", address: "RUA LUIZ ANTONIO DE ANDRADE VIEIRA, 280", bairro: "PARQUE INDUSTRIAL", status: "PENDING", contacted: false },
-      { id: "44868866", protocol: "3780332", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Manhã", client: "KELLY CRISTINA OLIVEIRA", phone: "", address: "RUA MARIA BENEDITA, 150", bairro: "JARDIM MARIA ROSA", status: "PENDING", contacted: false },
-      { id: "44867755", protocol: "4163190", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "RAFAEL AUGUSTO BARROS", phone: "", address: "RUA DOM PEDRO II, 410", bairro: "JARDIM LEME", status: "PENDING", contacted: false },
-      { id: "44866644", protocol: "3779401", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "ROSANGELA MARIA SILVA", phone: "", address: "RUA CORUMBA, 98", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false }
-    ];
-
-    let orders = [];
-    let currentFilter = 'ALL';
-    let originLat = -23.6122;
-    let originLng = -46.7665;
-    let originName = "Centro / Parque Pinheiros";
-    let isSyncingGeo = false;
-
-    function initApp() {
-      const saved = localStorage.getItem('rota_thiago_orders_v6');
-      if (saved) {
-        try {
-          orders = JSON.parse(saved);
-        } catch (e) {
-          orders = assignCoordinates(INITIAL_ORDERS);
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
-      } else {
-        const oldSaved = localStorage.getItem('rota_thiago_orders_v5');
-        orders = oldSaved ? JSON.parse(oldSaved) : assignCoordinates(INITIAL_ORDERS);
-      }
-      saveOrders();
-      renderOrders();
-      updateGeoSyncButton();
-    }
 
-    function assignCoordinates(list) {
-      return list.map((item, idx) => {
-        if (item.lat && item.lng && item.exactGeo) return item;
-        const cleanBairro = (item.bairro || "DEFAULT").toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-        const base = BAIRRO_COORDS[cleanBairro] || BAIRRO_COORDS["DEFAULT"];
-        const offsetLat = ((idx % 7) - 3) * 0.0014;
-        const offsetLng = (((idx * 3) % 7) - 3) * 0.0014;
-        return {
-          ...item,
-          lat: Number((base[0] + offsetLat).toFixed(5)),
-          lng: Number((base[1] + offsetLng).toFixed(5)),
-          exactGeo: Boolean(item.exactGeo)
-        };
-      });
-    }
-
-    function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v6', JSON.stringify(orders));
-    }
-
-    function updateGeoSyncButton() {
-      const missingCount = orders.filter(o => !o.exactGeo).length;
-      const btnText = document.getElementById('geo-sync-text');
-      if (missingCount === 0) {
-        btnText.textContent = "Ruas 100% Exatas";
-      } else {
-        btnText.textContent = `Corrigir GPS (${missingCount})`;
-      }
-    }
-
-    async function fetchExactCoords(address, bairro) {
-      const cleanStreet = address.replace(/\s+/g, ' ').trim();
-      const queries = [
-        `${cleanStreet}, ${bairro}, Taboão da Serra, SP, Brasil`,
-        `${cleanStreet.split(',')[0]}, Taboão da Serra, SP, Brasil`,
-        `${bairro}, Taboão da Serra, SP, Brasil`
-      ];
-
-      for (const q of queries) {
-        try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
-          const data = await res.json();
-          if (data && data.length > 0) {
-            return {
-              lat: Number(parseFloat(data[0].lat).toFixed(5)),
-              lng: Number(parseFloat(data[0].lon).toFixed(5)),
-              exact: q.includes(cleanStreet.split(',')[0])
-            };
-          }
-        } catch (e) {}
-        await new Promise(r => setTimeout(r, 1100));
-      }
-      return null;
-    }
-
-    async function syncAllExactAddresses() {
-      if (isSyncingGeo) {
-        isSyncingGeo = false;
-        return;
-      }
-
-      const pendingGeo = orders.filter(o => !o.exactGeo);
-      if (pendingGeo.length === 0) {
-        if (confirm("Todas as ruas já foram localizadas! Deseja recalcular todas do zero?")) {
-          orders.forEach(o => o.exactGeo = false);
-          saveOrders();
-        } else {
-          return;
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.45;
+            min-height: 100vh;
+            padding-bottom: 84px;
+            overflow-x: hidden;
         }
-      }
 
-      isSyncingGeo = true;
-      const btnText = document.getElementById('geo-sync-text');
-      const toProcess = orders.filter(o => !o.exactGeo);
-
-      for (let i = 0; i < toProcess.length; i++) {
-        if (!isSyncingGeo) break;
-        const item = toProcess[i];
-        btnText.textContent = `Localizando ${i + 1}/${toProcess.length}...`;
-
-        const found = await fetchExactCoords(item.address, item.bairro);
-        if (found) {
-          item.lat = found.lat;
-          item.lng = found.lng;
-          item.exactGeo = true;
-          saveOrders();
-          renderOrders();
-        } else {
-          item.exactGeo = true;
-          saveOrders();
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            left: 14px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
         }
-      }
 
-      isSyncingGeo = false;
-      updateGeoSyncButton();
-      renderOrders();
-      alert("✅ Localização exata das ruas concluída! A lista agora está ordenada pela distância real da rua.");
-    }
-
-    function calcDistanceKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
-    }
-
-    function selectPresetOrigin() {
-      const sel = document.getElementById('preset-origin');
-      const [lat, lng] = sel.value.split(',').map(Number);
-      originLat = lat;
-      originLng = lng;
-      originName = sel.options[sel.selectedIndex].text.replace(' (Padrão)', '');
-      updateOriginUI();
-      renderOrders();
-    }
-
-    function useRealTimeGPS() {
-      const btn = document.getElementById('btn-gps');
-      const oldHtml = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando...';
-
-      if (!navigator.geolocation) {
-        alert("Seu navegador não suporta geolocalização.");
-        btn.innerHTML = oldHtml;
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          originLat = Number(pos.coords.latitude.toFixed(5));
-          originLng = Number(pos.coords.longitude.toFixed(5));
-          originName = "GPS Atual em Tempo Real";
-          updateOriginUI();
-          renderOrders();
-          btn.innerHTML = '<i class="fa-solid fa-check"></i> GPS Atualizado';
-          setTimeout(() => { btn.innerHTML = oldHtml; }, 2000);
-        },
-        (err) => {
-          alert("Não foi possível obter o GPS. Verifique se a localização do celular está ativada.");
-          btn.innerHTML = oldHtml;
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
-    }
-
-    async function geocodeCustomAddress() {
-      const input = document.getElementById('custom-address').value.trim();
-      if (!input) return;
-
-      try {
-        const query = encodeURIComponent(input + ", Taboão da Serra, SP, Brasil");
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}&limit=1`);
-        const data = await res.json();
-        if (data && data.length > 0) {
-          originLat = Number(parseFloat(data[0].lat).toFixed(5));
-          originLng = Number(parseFloat(data[0].lon).toFixed(5));
-          originName = input;
-          updateOriginUI();
-          renderOrders();
-        } else {
-          alert("Endereço ou CEP não encontrado.");
+        .toast {
+            pointer-events: auto;
+            width: 100%;
+            max-width: 440px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #131c31;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
-      } catch (e) {
-        alert("Erro ao buscar endereço.");
-      }
-    }
+        .toast.success { background: #06281e; border-color: #10b981; color: #d1fae5; }
+        .toast.error { background: #330c18; border-color: #f43f5e; color: #ffe4e6; }
+        .toast.info { background: #0c223a; border-color: #38bdf8; color: #e0f2fe; }
 
-    function updateOriginUI() {
-      document.getElementById('coords-display').textContent = `${originLat}, ${originLng}`;
-      document.getElementById('header-origin-label').textContent = `Partida: ${originName}`;
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.className = "filter-btn bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]";
-        } else {
-          btn.className = "filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]";
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 15, 28, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
-      });
-      renderOrders();
-    }
 
-    function handleWhatsAppContact(id) {
-      const order = orders.find(o => o.id === id);
-      if (!order) return;
-
-      let phone = (order.phone || '').replace(/\D/g, '');
-      if (!phone || phone.length < 10) {
-        const inputPhone = prompt(`O cliente ${order.client} ainda não tem número cadastrado.\n\nDigite o WhatsApp com DDD (ex: 11999998888):`);
-        if (!inputPhone) return;
-        phone = inputPhone.replace(/\D/g, '');
-        if (phone.length < 10) {
-          alert("Número inválido. Informe DDD + número.");
-          return;
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 14px;
         }
-        order.phone = phone;
-      }
 
-      order.contacted = true;
-      saveOrders();
-      renderOrders();
-
-      const waPhone = phone.startsWith('55') ? phone : `55${phone}`;
-      const firstName = order.client.split(' ')[0];
-      const msg = `Olá *${firstName}*, tudo bem? Aqui é o *Thiago*, técnico da *Alares*. Estou com sua ordem de serviço (#${order.id} - ${order.type}) no endereço *${order.address}*. Você está no local para me receber?`;
-      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    function editPhone(id) {
-      const order = orders.find(o => o.id === id);
-      if (!order) return;
-      const inputPhone = prompt(`Editar telefone de ${order.client} (com DDD):`, order.phone || '');
-      if (inputPhone !== null) {
-        order.phone = inputPhone.replace(/\D/g, '');
-        saveOrders();
-        renderOrders();
-      }
-    }
-
-    function toggleDone(id) {
-      const order = orders.find(o => o.id === id);
-      if (order) {
-        order.status = order.status === 'DONE' ? 'PENDING' : 'DONE';
-        saveOrders();
-        renderOrders();
-      }
-    }
-
-    function removeCompleted() {
-      const doneCount = orders.filter(o => o.status === 'DONE').length;
-      if (doneCount === 0) {
-        alert("Nenhuma OS concluída para remover.");
-        return;
-      }
-      if (confirm(`Remover ${doneCount} OS(s) concluída(s) da lista?`)) {
-        orders = orders.filter(o => o.status !== 'DONE');
-        saveOrders();
-        renderOrders();
-        updateGeoSyncButton();
-      }
-    }
-
-    function unmarkCompleted() {
-      orders.forEach(o => o.status = 'PENDING');
-      saveOrders();
-      renderOrders();
-    }
-
-    function getSortedFilteredOrders() {
-      const search = document.getElementById('search-input').value.toLowerCase().trim();
-
-      return orders
-        .map(o => ({
-          ...o,
-          distance: calcDistanceKm(originLat, originLng, o.lat, o.lng)
-        }))
-        .filter(o => {
-          if (currentFilter === 'PENDING' && (o.contacted || o.status === 'DONE')) return false;
-          if (currentFilter === 'CONTACTED' && (!o.contacted || o.status === 'DONE')) return false;
-          if (currentFilter === 'INSTALL' && o.category !== 'INSTALL') return false;
-          if (currentFilter === 'MAINT' && o.category !== 'MAINT') return false;
-          if (currentFilter === 'DONE' && o.status !== 'DONE') return false;
-
-          if (search) {
-            const hay = `${o.id} ${o.protocol} ${o.client} ${o.phone || ''} ${o.address} ${o.bairro} ${o.type}`.toLowerCase();
-            if (!hay.includes(search)) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => {
-          if (a.status === 'DONE' && b.status !== 'DONE') return 1;
-          if (a.status !== 'DONE' && b.status === 'DONE') return -1;
-          return a.distance - b.distance;
-        });
-    }
-
-    function updateCounters() {
-      const total = orders.length;
-      const done = orders.filter(o => o.status === 'DONE').length;
-      const notContacted = orders.filter(o => !o.contacted && o.status !== 'DONE').length;
-      const contacted = orders.filter(o => o.contacted && o.status !== 'DONE').length;
-      const install = orders.filter(o => o.category === 'INSTALL').length;
-      const maint = orders.filter(o => o.category === 'MAINT').length;
-
-      document.getElementById('progress-badge').textContent = `${done} / ${total}`;
-
-      const btns = document.querySelectorAll('.filter-btn');
-      btns[0].textContent = `TODOS (${total})`;
-      btns[1].textContent = `🕒 NÃO CONTATADOS (${notContacted})`;
-      btns[2].textContent = `📞 CONTATADOS (${contacted})`;
-      btns[3].textContent = `🔌 INSTALAÇÃO (${install})`;
-      btns[4].textContent = `🛠️ V.T. / MANUT. (${maint})`;
-      btns[5].textContent = `✅ CONCLUÍDOS (${done})`;
-    }
-
-    function formatPhoneDisplay(p) {
-      const d = (p || '').replace(/\D/g, '');
-      if (d.length === 11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
-      if (d.length === 10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
-      return d || 'Sem telefone';
-    }
-
-    function formatDistance(km) {
-      if (km < 1) {
-        return `${Math.round(km * 1000)} m`;
-      }
-      return `${km.toFixed(1)} km`;
-    }
-
-    function renderOrders() {
-      updateCounters();
-      const filtered = getSortedFilteredOrders();
-      const container = document.getElementById('orders-container');
-
-      const pendingCount = filtered.filter(o => o.status !== 'DONE').length;
-      const stopsCount = Math.min(9, pendingCount);
-      document.getElementById('maps-btn-text').textContent = `Maps (${stopsCount} Paradas)`;
-      document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos (do mais próximo ao mais distante)`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">Nenhuma ordem de serviço encontrada neste filtro.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map((o, index) => {
-        const isDone = o.status === 'DONE';
-        const isInstall = o.category === 'INSTALL';
-        const badgeColor = isInstall
-          ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-          : 'bg-amber-500/15 text-amber-400 border-amber-500/30';
-
-        const mapsQuery = encodeURIComponent(`${o.address}, ${o.bairro}, Taboão da Serra - SP`);
-        const wazeUrl = `https://waze.com/ul?q=${mapsQuery}&navigate=yes`;
-        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-        const hasPhone = o.phone && o.phone.replace(/\D/g, '').length >= 10;
-
-        return `
-          <div class="bg-[#141625] border ${isDone ? 'border-emerald-500/40 opacity-60' : 'border-[#23263A]'} rounded-2xl p-3.5 space-y-2.5 transition">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="w-6 h-6 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center justify-center">
-                  ${index + 1}
-                </span>
-                <span class="font-mono font-bold text-xs text-white">#${o.id}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeColor}">
-                  ${o.type}
-                </span>
-              </div>
-              <div class="text-right shrink-0">
-                <span class="text-xs font-bold text-cyan-400 block">
-                  ${formatDistance(o.distance)}
-                </span>
-                <span class="text-[9px] ${o.exactGeo ? 'text-emerald-400' : 'text-amber-400'}">
-                  ${o.exactGeo ? '📍 Rua exata' : '⚠️ Aprox. bairro'}
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="font-bold text-sm text-white leading-snug ${isDone ? 'line-through text-slate-400' : ''}">${o.client}</h3>
-              <div class="flex items-center gap-2 mt-1">
-                <button onclick="editPhone('${o.id}')" class="text-xs font-mono ${hasPhone ? 'text-emerald-400' : 'text-amber-400'} hover:underline flex items-center gap-1">
-                  <i class="fa-brands fa-whatsapp"></i> ${formatPhoneDisplay(o.phone)} <i class="fa-solid fa-pen text-[9px] text-slate-500"></i>
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 mt-1">${o.address}</p>
-              <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
-                <span class="font-semibold text-blue-400">${o.bairro}</span>
-                <span>•</span>
-                <span>Período: <strong class="text-slate-200">${o.period}</strong></span>
-                <span>•</span>
-                <span>Prot: ${o.protocol}</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-1.5 pt-1 border-t border-[#23263A]/80">
-              <a href="${wazeUrl}" target="_blank" class="bg-[#0B0C14] hover:bg-sky-950/50 border border-[#23263A] text-sky-400 font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                <i class="fa-brands fa-waze"></i> Waze
-              </a>
-              <a href="${gmapsUrl}" target="_blank" class="bg-[#0B0C14] hover:bg-blue-950/50 border border-[#23263A] text-blue-400 font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                <i class="fa-solid fa-diamond-turn-right"></i> Maps
-              </a>
-              <button onclick="handleWhatsAppContact('${o.id}')" class="${o.contacted ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-[#0B0C14] border-[#23263A] text-green-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                <i class="fa-brands fa-whatsapp text-sm"></i> ${o.contacted ? 'Contatado' : 'WhatsApp'}
-              </button>
-              <button onclick="toggleDone('${o.id}')" class="${isDone ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-[#0B0C14] border-[#23263A] text-emerald-400'} border font-semibold py-2 rounded-xl text-[11px] flex items-center justify-center gap-1">
-                <i class="fa-solid fa-check"></i> ${isDone ? 'Feito' : 'Concluir'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openGoogleMapsRoute() {
-      const pending = getSortedFilteredOrders().filter(o => o.status !== 'DONE').slice(0, 9);
-      if (pending.length === 0) {
-        alert("Não há paradas pendentes para gerar a rota.");
-        return;
-      }
-
-      const originParam = `${originLat},${originLng}`;
-      const destination = encodeURIComponent(`${pending[pending.length - 1].address}, ${pending[pending.length - 1].bairro}, Taboão da Serra - SP`);
-      const waypointsList = pending.slice(0, -1).map(o => encodeURIComponent(`${o.address}, ${o.bairro}, Taboão da Serra - SP`));
-
-      let url = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destination}&travelmode=driving`;
-      if (waypointsList.length > 0) {
-        url += `&waypoints=${waypointsList.join('|')}`;
-      }
-      window.open(url, '_blank');
-    }
-
-    function showProgressAlert() {
-      const total = orders.length;
-      const done = orders.filter(o => o.status === 'DONE').length;
-      const contacted = orders.filter(o => o.contacted && o.status !== 'DONE').length;
-      const pending = total - done;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-      alert(`📊 RESUMO DO DIA - ROTA THIAGO\n\n✅ Concluídas: ${done} (${pct}%)\n📞 Contatadas (aguardando): ${contacted}\n⏳ Restantes: ${pending}\n📋 Total na lista: ${total}`);
-    }
-
-    function openNewOsModal() {
-      document.getElementById('new-os-modal').classList.remove('hidden');
-    }
-
-    function closeNewOsModal() {
-      document.getElementById('new-os-modal').classList.add('hidden');
-    }
-
-    function extractPhoneFromText(str) {
-      const matches = str.match(/(?:\+?55\s?)?(?:\(?\d{2}\)?\s?)?(?:9\d{4}|\d{4})[-.\s]?\d{4}/g);
-      if (!matches) return "";
-      for (const m of matches) {
-        const digits = m.replace(/\D/g, '');
-        if (digits.length >= 10 && digits.length <= 13) {
-          return digits;
+        .header-inner {
+            padding: 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
-      }
-      return "";
-    }
 
-    function importPastedOrders() {
-      const text = document.getElementById('bulk-paste-input').value.trim();
-      if (!text) return;
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
 
-      const lines = text.split('\n').map(l => l.trim()).filter(l => l.includes('|') || /\b\d{7,9}\b/.test(l));
-      if (lines.length === 0) {
-        alert("Formato não reconhecido. Cole as mensagens das OSs.");
-        return;
-      }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
 
-      let added = 0;
-      let updated = 0;
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: #0a0f1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+        }
 
-      lines.forEach(line => {
-        const extractedPhone = extractPhoneFromText(line);
+        .brand-title {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #fff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
 
-        if (line.includes('|')) {
-          const parts = line.split('|').map(p => p.trim());
-          if (parts.length >= 5) {
-            const idMatch = parts[0].match(/^(\d+)\s*-\s*(.+?)(?:\s*\((\d+)\))?$/);
-            const id = idMatch ? idMatch[1] : String(Date.now()).slice(-8);
-            const type = idMatch ? idMatch[2].trim() : parts[0];
-            const protocol = (idMatch && idMatch[3]) ? idMatch[3] : "0000000";
-            const period = parts[2] || "Manhã";
-            const client = parts[3] || "CLIENTE";
-            const fullAddr = parts[4].split('-').map(s => s.trim());
-            const address = fullAddr[0] || parts[4];
-            const bairro = fullAddr[fullAddr.length - 1] || "CENTRO";
-            const category = type.toUpperCase().includes('INSTALACAO') ? 'INSTALL' : 'MAINT';
+        .tag-alares {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
 
-            let phone = extractedPhone;
-            if (!phone && parts.length >= 6) {
-              phone = extractPhoneFromText(parts.slice(5).join(' '));
+        .route-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .progress-pill {
+            font-size: 12px;
+            font-weight: 900;
+            padding: 5px 10px;
+            border-radius: 10px;
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Action Buttons Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .action-grid {
+                grid-template-columns: repeat(5, auto);
+                justify-content: flex-start;
             }
-
-            const existing = orders.find(o => o.id === id);
-            if (existing) {
-              if (phone && existing.phone !== phone) {
-                existing.phone = phone;
-                updated++;
-              }
-            } else {
-              orders.unshift({
-                id, protocol, type, category, period, client, phone, address, bairro,
-                status: 'PENDING', contacted: false, exactGeo: false
-              });
-              added++;
-            }
-          }
-        } else if (extractedPhone) {
-          const osMatch = line.match(/\b(\d{7,9})\b/);
-          if (osMatch) {
-            const existing = orders.find(o => o.id === osMatch[1]);
-            if (existing) {
-              existing.phone = extractedPhone;
-              updated++;
-            }
-          }
         }
-      });
 
-      orders = assignCoordinates(orders);
-      saveOrders();
-      renderOrders();
-      updateGeoSyncButton();
-      document.getElementById('bulk-paste-input').value = '';
-      closeNewOsModal();
-      alert(`✅ Concluído!\n• Novas OSs adicionadas: ${added}\n• Telefones atualizados: ${updated}\n\nToque em "Corrigir GPS" para localizar as ruas exatas.`);
-    }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.1s ease, opacity 0.15s ease;
+            min-height: 40px;
+            user-select: none;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    window.addEventListener('DOMContentLoaded', initApp);
-  </script>
-</body>
-</html>
+        .btn-emerald { background: linear-gradient(135deg, #22c55e, #10b981); color: #051b11; }
+        .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0a0f1c; }
+        .btn-blue { background: #2563eb; color: #ffffff; }
+        .btn-sky { background: #38bdf8; color: #0a0f1c; }
+        .btn-dark { background: var(--bg-card); border-color: var(--border-color); color: var(--accent-cyan); }
+        .btn-apk { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.5); color: #d8b4fe; }
+
+        /* Origin Control Bar */
+        .origin-bar {
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .origin-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        select, input[type="text"], textarea {
+            background: var(--bg-inner);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .origin-select {
+            flex: 1 1 180px;
+            min-height: 38px;
+            font-weight: 600;
+        }
+
+        .cep-group {
+            display: flex;
+            flex: 2 1 220px;
+            gap: 6px;
+        }
+
+        .cep-group input {
+            flex: 1;
+            min-width: 0;
+            min-height: 38px;
+        }
+
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .coords-badge {
+            font-family: monospace;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cyan);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+            transition: width 0.35s ease;
+        }
+
+        /* Filter Box */
+        .filter-panel {
+            margin-top: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 36px 10px 12px;
+            font-size: 14px;
+            border-radius: 12px;
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 16px;
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            padding: 7px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            background: var(--bg-inner);
+            color: var(--text-secondary);
+            cursor: pointer;
+            min-height: 34px;
+        }
+        .chip.active-cyan { background: var(--accent-cyan); color: #0a0f1c; border-color: var(--accent-cyan); }
+        .chip.active-amber { background: var(--accent-amber); color: #0a0f1c; border-color: var(--accent-amber); }
+        .chip.active-green { background: var(--accent-green); color: #0a0f1c; border-color: var(--accent-green); }
+        .chip.active-indigo { background: var(--accent-indigo); color: #0a0f1c; border-color: var(--accent-indigo); }
+        .chip.active-rose { background: var(--accent-rose); color: #ffffff; border-color: var(--accent-rose); }
+        .chip.active-teal { background: #2dd4bf; color: #0a0f1c; border-color: #2dd4bf; }
+
+        .summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .link-action {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .link-action:hover { color: var(--accent-amber); }
+
+        /* Service Cards */
+        #cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .os-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px 14px 14px 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .os-card.contacted {
+            border-color: rgba(34, 197, 94, 0.55);
+        }
+
+        .os-card.completed {
+            opacity: 0.62;
+            background: rgba(19, 28, 49, 0.55);
+        }
+
+        .card-stripe {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--accent-rose);
+        }
+        .card-stripe.inst { background: var(--accent-indigo); }
+        .card-stripe.mud { background: #c084fc; }
+        .card-stripe.done { background: #475569; }
+
+        .card-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .route-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #0a0f1c;
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+        }
+        .route-num.done { background: #334155; color: #94a3b8; box-shadow: none; }
+
+        .os-num {
+            font-family: monospace;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+        }
+
+        .service-type {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(244, 63, 94, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.38);
+        }
+        .service-type.inst {
+            background: rgba(129, 140, 248, 0.16);
+            color: #c7d2fe;
+            border-color: rgba(129, 140, 248, 0.38);
+        }
+        .service-type.mud {
+            background: rgba(192, 132, 252, 0.16);
+            color: #e9d5ff;
+            border-color: rgba(192, 132, 252, 0.38);
+        }
+
+        .card-status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: var(--bg-inner);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            min-height: 36px;
+        }
+        .status-btn.is-contacted {
+            background: rgba(34, 197, 94, 0.18);
+            border-color: rgba(34, 197, 94, 0.55);
+            color: #4ade80;
+        }
+        .status-btn.is-done {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #38bdf8;
+        }
+
+        .dist-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .dist-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .dist-prev { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .dist-user { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .dist-wa { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+
+        .client-block {
+            margin-top: 10px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .client-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            letter-spacing: -0.01em;
+            word-break: break-word;
+        }
+        .client-name.done {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .address-box {
+            margin-top: 10px;
+            background: var(--bg-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .address-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .bairro-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #1e293b;
+            color: var(--accent-cyan);
+        }
+
+        .everest-link {
+            display: block;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-lime);
+            text-decoration: underline;
+            text-decoration-color: rgba(163, 230, 53, 0.45);
+            text-underline-offset: 3px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .wa-
