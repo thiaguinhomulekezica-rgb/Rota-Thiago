@@ -228,11 +228,11 @@
 
       <div class="bg-[#0B0C14] border border-[#23263A] rounded-xl p-2.5 space-y-1.5">
         <div class="flex items-center justify-between">
-          <label class="text-[11px] font-bold text-purple-300">Chave API Gratuita (Google AI Studio):</label>
-          <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[10px] text-cyan-400 underline">Gerar chave grátis</a>
+          <label class="text-[11px] font-bold text-purple-300">Chave API (Google AI Studio):</label>
+          <a href="https://aistudio.google.com/api-keys" target="_blank" class="text-[10px] text-cyan-400 underline">Gerar chave</a>
         </div>
         <div class="flex gap-1.5">
-          <input id="gemini-api-key" type="password" placeholder="Cole sua chave AIzaSy..." class="flex-1 bg-[#141625] border border-[#23263A] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500">
+          <input id="gemini-api-key" type="password" placeholder="Cole sua chave AQ... ou AIzaSy..." class="flex-1 bg-[#141625] border border-[#23263A] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500">
           <button onclick="saveGeminiKey()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs">Salvar</button>
         </div>
       </div>
@@ -1269,7 +1269,7 @@
     }
 
     // ==========================================
-    // MÓDULO GEMINI IA (CHAVE GRATUITA AI STUDIO)
+    // MÓDULO GEMINI IA (CHAVE AQ OU AIzaSy)
     // ==========================================
     function openGeminiModal() {
       document.getElementById('gemini-modal').classList.remove('hidden');
@@ -1286,18 +1286,22 @@
     }
 
     async function callGeminiAPI(promptText) {
-      const apiKey = document.getElementById('gemini-api-key').value.trim() || localStorage.getItem('rota_thiago_gemini_key');
+      const apiKey = (document.getElementById('gemini-api-key').value.trim() || localStorage.getItem('rota_thiago_gemini_key') || '').trim();
       if (!apiKey) {
-        alert("Cole primeiro sua chave gratuita do Google AI Studio no campo acima.");
+        alert("Cole primeiro sua chave do Google AI Studio no campo acima.");
         return null;
       }
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const isNewAqKey = apiKey.startsWith('AQ.');
+      const url = isNewAqKey
+        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`
+        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }]
+          contents: [{ role: 'user', parts: [{ text: promptText }] }]
         })
       });
 
