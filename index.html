@@ -61,8 +61,8 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openGeminiModal()" class="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition" title="Assistente Gemini IA">
-          <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> IA
+        <button onclick="openGeminiModal()" class="bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-300 px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition" title="Configurar IA e Trânsito Ao Vivo">
+          <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> IA / API
         </button>
         <div class="bg-[#141625] border border-[#23263A] px-3 py-1.5 rounded-xl text-right">
           <span id="progress-badge" class="text-xs font-bold text-emerald-400">0 / 0</span>
@@ -97,8 +97,13 @@
     </div>
 
     <div class="bg-[#141625] border border-[#23263A] rounded-2xl p-3.5 space-y-3">
-      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-300 uppercase tracking-wider">
-        <i class="fa-solid fa-location-dot text-amber-400"></i> Ponto de Partida:
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-300 uppercase tracking-wider">
+          <i class="fa-solid fa-location-dot text-amber-400"></i> Ponto de Partida:
+        </div>
+        <button id="btn-recalc-routes" onclick="recalculateStreetRoutes()" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+          <i class="fa-solid fa-route"></i> <span id="route-status-label">Recalcular Rotas Reais</span>
+        </button>
       </div>
 
       <select id="preset-origin" onchange="selectPresetOrigin()" class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500">
@@ -232,25 +237,33 @@
     </div>
   </div>
 
-  <!-- Modal Assistente Gemini IA -->
+  <!-- Modal Assistente Gemini IA + Google Routes API -->
   <div id="gemini-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#141625] border border-purple-500/40 rounded-2xl w-full max-w-md p-4 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-[#23263A] pb-2.5">
         <h2 class="font-bold text-sm text-white flex items-center gap-1.5">
-          <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> Assistente Gemini IA
+          <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> Assistente IA & Trânsito Ao Vivo
         </h2>
         <button onclick="closeGeminiModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
-      <div class="bg-[#0B0C14] border border-[#23263A] rounded-xl p-2.5 space-y-1.5">
+      <div class="bg-[#0B0C14] border border-[#23263A] rounded-xl p-2.5 space-y-2">
         <div class="flex items-center justify-between">
-          <label class="text-[11px] font-bold text-purple-300">Chave API (Google AI Studio):</label>
+          <label class="text-[11px] font-bold text-purple-300">Chave API (Google AI Studio / Cloud):</label>
           <a href="https://aistudio.google.com/api-keys" target="_blank" class="text-[10px] text-cyan-400 underline">Gerar chave</a>
         </div>
         <div class="flex gap-1.5">
           <input id="gemini-api-key" type="password" placeholder="Cole sua chave AQ... ou AIzaSy..." class="flex-1 bg-[#141625] border border-[#23263A] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500">
           <button onclick="saveGeminiKey()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs">Salvar</button>
         </div>
+
+        <label class="flex items-start gap-2 pt-1 border-t border-[#23263A]/80 cursor-pointer">
+          <input id="google-traffic-toggle" type="checkbox" onchange="toggleGoogleTrafficSetting()" class="mt-0.5 accent-cyan-500 w-3.5 h-3.5 rounded">
+          <div class="text-[10px] leading-snug text-slate-300">
+            <span class="font-bold text-cyan-300">Usar Trânsito Ao Vivo do Google (Routes API)</span>
+            <span class="block text-slate-400">Se desmarcado, o app usa automaticamente a rota real pelas ruas (OSRM) 100% grátis sem gastar cota.</span>
+          </div>
+        </label>
       </div>
 
       <div class="space-y-1.5">
@@ -346,8 +359,12 @@
     let originLng = -46.7665;
     let originName = "Centro / Parque Pinheiros";
     let isSyncingGeo = false;
+    let isCalculatingRoutes = false;
     let recognition = null;
     let isListening = false;
+
+    // Cache de rotas reais por origem (chave: "originLat,originLng|id" -> { km, mins, mode })
+    let realRouteCache = {};
 
     function onlyDigits(str) {
       return String(str || '').replace(/[^0-9]/g, '');
@@ -409,7 +426,7 @@
 
     function initApp() {
       let loaded = null;
-      const keys = ['rota_thiago_orders_v10', 'rota_thiago_orders_v9', 'rota_thiago_orders_v8', 'rota_thiago_orders_v7'];
+      const keys = ['rota_thiago_orders_v11', 'rota_thiago_orders_v10', 'rota_thiago_orders_v9', 'rota_thiago_orders_v8'];
       for (const k of keys) {
         const saved = localStorage.getItem(k);
         if (saved) {
@@ -423,20 +440,28 @@
         }
       }
       orders = loaded ? loaded.map(normalizeOrderItem) : assignCoordinates(INITIAL_ORDERS);
-      // Corrige registros que foram marcados como exactGeo mas ficaram com coordenada genérica de bairro
       orders.forEach(o => {
         if (o.exactGeo && !o.streetMatched) {
           o.exactGeo = false;
         }
       });
+
       const savedKey = localStorage.getItem('rota_thiago_gemini_key');
       if (savedKey) document.getElementById('gemini-api-key').value = savedKey;
+
+      const useTraffic = localStorage.getItem('rota_thiago_use_google_traffic') === 'true';
+      document.getElementById('google-traffic-toggle').checked = useTraffic;
+
       saveOrders();
       renderOrders();
       updateGeoSyncButton();
-      // Inicia automaticamente a localização das ruas pendentes em segundo plano
+
+      // Calcula rotas reais pelas ruas logo ao abrir
+      setTimeout(() => recalculateStreetRoutes(), 400);
+
+      // Localiza ruas pendentes em segundo plano
       if (orders.some(o => !o.exactGeo)) {
-        setTimeout(() => syncAllExactAddresses(true), 800);
+        setTimeout(() => syncAllExactAddresses(true), 1200);
       }
     }
 
@@ -459,7 +484,7 @@
     }
 
     function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v10', JSON.stringify(orders));
+      localStorage.setItem('rota_thiago_orders_v11', JSON.stringify(orders));
     }
 
     function updateGeoSyncButton() {
@@ -485,7 +510,6 @@
       const streetOnly = expandStreetPrefix(parts[0].trim());
       const numPart = parts[1] ? parts[1].replace(/[^0-9]/g, '').trim() : '';
 
-      // Retângulo geográfico (viewbox) cobrindo Taboão da Serra e entorno imediato
       const viewbox = '-46.8350,-23.5850,-46.7350,-23.6550';
 
       const queries = [];
@@ -552,19 +576,21 @@
 
       isSyncingGeo = false;
       updateGeoSyncButton();
-      renderOrders();
+      await recalculateStreetRoutes();
       if (!silent) {
         const stillMissing = orders.filter(o => !o.exactGeo).length;
         if (stillMissing === 0) {
-          alert("✅ Localização exata de todas as ruas concluída!");
+          alert("✅ Localização exata e rota real pelas ruas atualizadas!");
         } else {
-          alert(`✅ Busca concluída! ${stillMissing} endereço(s) não constam no mapa aberto e continuam marcados como aproximação de bairro.`);
+          alert(`✅ Busca concluída! ${stillMissing} endereço(s) não constam no mapa aberto e continuam como aproximação de bairro.`);
         }
       }
     }
 
-    // Calcula distância estimada de condução urbana (linha reta × fator viário 1.35)
-    function calcDrivingDistanceKm(lat1, lon1, lat2, lon2) {
+    // ========================================================
+    // MOTOR DE ROTA REAL PELAS RUAS (OSRM + GOOGLE TRAFFIC)
+    // ========================================================
+    function calcStraightFallbackKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
       const dLon = (lon2 - lon1) * Math.PI / 180;
@@ -572,8 +598,110 @@
                 Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
                 Math.sin(dLon / 2) * Math.sin(dLon / 2);
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      const straightKm = R * c;
-      return straightKm * 1.35;
+      return R * c * 1.45;
+    }
+
+    function getRouteMetrics(order) {
+      const cacheKey = `${originLat.toFixed(4)},${originLng.toFixed(4)}|${order.id}|${order.lat},${order.lng}`;
+      if (realRouteCache[cacheKey]) {
+        return realRouteCache[cacheKey];
+      }
+      const km = calcStraightFallbackKm(originLat, originLng, order.lat, order.lng);
+      const mins = Math.max(3, Math.round((km / 19) * 60));
+      return { km, mins, mode: 'ESTIMATED' };
+    }
+
+    async function recalculateStreetRoutes() {
+      if (isCalculatingRoutes) return;
+      const activeOrders = orders.filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH');
+      if (activeOrders.length === 0) return;
+
+      // Pega as 25 candidatas mais próximas por linha reta para calcular a rota viária real
+      const candidates = [...activeOrders]
+        .map(o => ({ o, straight: calcStraightFallbackKm(originLat, originLng, o.lat, o.lng) }))
+        .sort((a, b) => a.straight - b.straight)
+        .slice(0, 25)
+        .map(x => x.o);
+
+      const statusLabel = document.getElementById('route-status-label');
+      isCalculatingRoutes = true;
+      statusLabel.textContent = 'Calculando ruas reais...';
+
+      const apiKey = (document.getElementById('gemini-api-key').value.trim() || localStorage.getItem('rota_thiago_gemini_key') || '').trim();
+      const useGoogleTraffic = document.getElementById('google-traffic-toggle').checked && apiKey.startsWith('AIza');
+
+      try {
+        // 1) Consulta OSRM (trajeto real de condução pelas ruas de Taboão da Serra)
+        const coordsList = [`${originLng},${originLat}`, ...candidates.map(c => `${c.lng},${c.lat}`)].join(';');
+        const destIndices = candidates.map((_, idx) => idx + 1).join(';');
+        const osrmUrl = `https://router.project-osrm.org/table/v1/driving/${coordsList}?sources=0&destinations=${destIndices}&annotations=distance,duration`;
+
+        const osrmRes = await fetch(osrmUrl);
+        if (osrmRes.ok) {
+          const osrmData = await osrmRes.json();
+          if (osrmData.code === 'Ok' && osrmData.distances && osrmData.distances[0]) {
+            const dists = osrmData.distances[0];
+            const durs = osrmData.durations[0];
+            candidates.forEach((c, idx) => {
+              if (typeof dists[idx] === 'number' && typeof durs[idx] === 'number') {
+                const km = dists[idx] / 1000;
+                // Fator urbano realista para Taboão da Serra (semáforos/lombadas sobre o tempo livre OSRM)
+                const mins = Math.max(2, Math.round((durs[idx] / 60) * 1.25));
+                const cacheKey = `${originLat.toFixed(4)},${originLng.toFixed(4)}|${c.id}|${c.lat},${c.lng}`;
+                realRouteCache[cacheKey] = { km, mins, mode: 'STREET' };
+              }
+            });
+          }
+        }
+
+        // 2) Se o usuário ativou o Google Routes API (trânsito ao vivo) para os 10 mais próximos
+        if (useGoogleTraffic) {
+          statusLabel.textContent = 'Puxando trânsito ao vivo...';
+          const top10 = [...candidates]
+            .sort((a, b) => getRouteMetrics(a).km - getRouteMetrics(b).km)
+            .slice(0, 10);
+
+          const matrixBody = {
+            origins: [{ waypoint: { location: { latLng: { latitude: originLat, longitude: originLng } } } }],
+            destinations: top10.map(c => ({
+              waypoint: { location: { latLng: { latitude: c.lat, longitude: c.lng } } }
+            })),
+            travelMode: "DRIVE",
+            routingPreference: "TRAFFIC_AWARE"
+          };
+
+          const gRes = await fetch(`https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-FieldMask': 'originIndex,destinationIndex,duration,distanceMeters,condition'
+            },
+            body: JSON.stringify(matrixBody)
+          });
+
+          if (gRes.ok) {
+            const matrixData = await gRes.json();
+            if (Array.isArray(matrixData)) {
+              matrixData.forEach(entry => {
+                const target = top10[entry.destinationIndex];
+                if (target && entry.distanceMeters && entry.duration) {
+                  const km = entry.distanceMeters / 1000;
+                  const secs = parseInt(String(entry.duration).replace('s', ''), 10) || 0;
+                  const mins = Math.max(1, Math.round(secs / 60));
+                  const cacheKey = `${originLat.toFixed(4)},${originLng.toFixed(4)}|${target.id}|${target.lat},${target.lng}`;
+                  realRouteCache[cacheKey] = { km, mins, mode: 'TRAFFIC' };
+                }
+              });
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Falha parcial ao calcular rota real:", e);
+      } finally {
+        isCalculatingRoutes = false;
+        statusLabel.textContent = useGoogleTraffic ? '🚦 Trânsito Ao Vivo Ativo' : '🛣️ Rotas Reais Ativas';
+        renderOrders();
+      }
     }
 
     function selectPresetOrigin() {
@@ -584,6 +712,7 @@
       originName = sel.options[sel.selectedIndex].text.replace(' (Padrão)', '');
       updateOriginUI();
       renderOrders();
+      recalculateStreetRoutes();
     }
 
     function useRealTimeGPS() {
@@ -604,6 +733,7 @@
           originName = "GPS Atual em Tempo Real";
           updateOriginUI();
           renderOrders();
+          recalculateStreetRoutes();
           btn.innerHTML = '<i class="fa-solid fa-check"></i> GPS Atualizado';
           setTimeout(() => { btn.innerHTML = oldHtml; }, 2000);
         },
@@ -629,6 +759,7 @@
           originName = input;
           updateOriginUI();
           renderOrders();
+          recalculateStreetRoutes();
         } else {
           alert("Endereço ou CEP não encontrado.");
         }
@@ -821,11 +952,16 @@
       const todayISO = getTodayISO();
 
       return orders
-        .map(o => ({
-          ...o,
-          category: detectCategory(o.type),
-          distance: calcDrivingDistanceKm(originLat, originLng, o.lat, o.lng)
-        }))
+        .map(o => {
+          const metrics = getRouteMetrics(o);
+          return {
+            ...o,
+            category: detectCategory(o.type),
+            distance: metrics.km,
+            driveMins: metrics.mins,
+            routeMode: metrics.mode
+          };
+        })
         .filter(o => {
           if (selectedBairro !== 'ALL' && normalizeText(o.bairro) !== selectedBairro) return false;
 
@@ -856,7 +992,7 @@
           const bInactive = b.status === 'DONE' || b.replyStatus === 'OTHER_TECH';
           if (aInactive && !bInactive) return 1;
           if (!aInactive && bInactive) return -1;
-          return a.distance - b.distance;
+          return a.driveMins - b.driveMins || a.distance - b.distance;
         });
     }
 
@@ -905,14 +1041,10 @@
       return d || 'Sem telefone';
     }
 
-    function formatDistance(km) {
-      if (km < 1) return `~${Math.round(km * 1000)} m`;
-      return `~${km.toFixed(1)} km`;
-    }
-
-    function estimateDriveMinutes(km) {
-      const mins = Math.max(2, Math.round((km / 22) * 60));
-      return `${mins} min`;
+    function formatDistance(km, mode) {
+      const prefix = mode === 'ESTIMATED' ? '~' : '';
+      if (km < 1) return `${prefix}${Math.round(km * 1000)} m`;
+      return `${prefix}${km.toFixed(1)} km`;
     }
 
     function renderOrders() {
@@ -924,7 +1056,7 @@
       const pendingCount = filtered.filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').length;
       const stopsCount = Math.min(9, pendingCount);
       document.getElementById('maps-btn-text').textContent = `Maps (${stopsCount} Paradas)`;
-      document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos${selectedBairro !== 'ALL' ? ' em ' + selectedBairro : ''} (do mais próximo ao mais distante)`;
+      document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos${selectedBairro !== 'ALL' ? ' em ' + selectedBairro : ''} (ordenado por menor tempo de deslocamento)`;
 
       if (filtered.length === 0) {
         container.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">Nenhuma ordem de serviço encontrada neste filtro.</div>`;
@@ -979,6 +1111,15 @@
           ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">⚠️ Saiu da fila da mesa</span>`
           : '';
 
+        let routeQualityBadge = '';
+        if (o.routeMode === 'TRAFFIC') {
+          routeQualityBadge = `<span class="text-[9px] text-emerald-400 font-bold block">🚦 Trânsito ao vivo</span>`;
+        } else if (o.routeMode === 'STREET') {
+          routeQualityBadge = `<span class="text-[9px] text-cyan-300 block">🛣️ Rota pelas ruas</span>`;
+        } else {
+          routeQualityBadge = `<span class="text-[9px] text-amber-400 block">⚠️ Dist. estimada</span>`;
+        }
+
         return `
           <div class="bg-[#141625] border ${cardBorder} rounded-2xl p-3.5 space-y-2.5 transition">
             <div class="flex items-start justify-between gap-2">
@@ -995,8 +1136,9 @@
               </div>
               <div class="text-right shrink-0">
                 <span class="text-xs font-bold text-cyan-400 block">
-                  ${formatDistance(o.distance)} <span class="text-[10px] font-normal text-slate-400">(${estimateDriveMinutes(o.distance)})</span>
+                  ${formatDistance(o.distance, o.routeMode)} <span class="text-[11px] font-bold text-white">• ${o.driveMins} min</span>
                 </span>
+                ${routeQualityBadge}
                 <span class="text-[9px] ${o.exactGeo ? 'text-emerald-400' : 'text-amber-400'}">
                   ${o.exactGeo ? '📍 Rua exata' : '⚠️ Aprox. bairro'}
                 </span>
@@ -1286,10 +1428,9 @@
       if (syncMode && seenInThisBatch.size > 0) {
         summaryMsg += `\n• OSs antigas que saíram da fila: ${droppedNow}`;
       }
-      summaryMsg += `\n\n📍 O app já está buscando o GPS exato das ruas novas automaticamente!`;
+      summaryMsg += `\n\n📍 O app já está buscando o GPS exato das ruas e calculando as rotas reais!`;
       alert(summaryMsg);
 
-      // Dispara automaticamente a busca de GPS exato das novas ruas
       syncAllExactAddresses(true);
     }
 
@@ -1436,7 +1577,7 @@
         toggleDone(nextOrder.id);
         const afterNext = getSortedFilteredOrders().filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH')[0];
         if (afterNext) {
-          const msg = `Ordem de ${nextOrder.client.split(' ')[0]} concluída. O próximo cliente é ${afterNext.client.split(' ')[0]}, no bairro ${afterNext.bairro}, a ${formatDistance(afterNext.distance)}.`;
+          const msg = `Ordem de ${nextOrder.client.split(' ')[0]} concluída. O próximo cliente é ${afterNext.client.split(' ')[0]}, no bairro ${afterNext.bairro}, a ${afterNext.driveMins} minutos de você.`;
           showVoiceToast('✅ Ordem Concluída', msg);
           speakText(msg);
         } else {
@@ -1446,7 +1587,7 @@
       }
 
       if (cmd.includes('PROXIMO') || cmd.includes('QUAL') || cmd.includes('CLIENTE') || cmd.includes('ENDERECO')) {
-        const msg = `Próximo atendimento: ${nextOrder.client}, serviço ${nextOrder.type}, na ${nextOrder.address}, bairro ${nextOrder.bairro}, a ${formatDistance(nextOrder.distance)} de você.`;
+        const msg = `Próximo atendimento: ${nextOrder.client}, serviço ${nextOrder.type}, na ${nextOrder.address}, bairro ${nextOrder.bairro}, a ${nextOrder.driveMins} minutos de você.`;
         showVoiceToast('📍 Próximo Atendimento', msg);
         speakText(msg);
         return;
@@ -1458,7 +1599,7 @@
     }
 
     // ==========================================
-    // MÓDULO GEMINI IA (CHAVE AQ OU AIzaSy)
+    // MÓDULO GEMINI IA + GOOGLE ROUTES API
     // ==========================================
     function openGeminiModal() {
       document.getElementById('gemini-modal').classList.remove('hidden');
@@ -1471,7 +1612,15 @@
     function saveGeminiKey() {
       const key = document.getElementById('gemini-api-key').value.trim();
       localStorage.setItem('rota_thiago_gemini_key', key);
-      alert("✅ Chave API do Gemini salva com segurança no seu navegador!");
+      alert("✅ Chave API salva com segurança no seu navegador!");
+      recalculateStreetRoutes();
+    }
+
+    function toggleGoogleTrafficSetting() {
+      const checked = document.getElementById('google-traffic-toggle').checked;
+      localStorage.setItem('rota_thiago_use_google_traffic', checked ? 'true' : 'false');
+      realRouteCache = {};
+      recalculateStreetRoutes();
     }
 
     async function callGeminiAPI(promptText) {
@@ -1561,17 +1710,17 @@ ${rawText}`;
 
       try {
         const summaryList = pending.map((o, i) =>
-          `${i + 1}. OS #${o.id} | ${o.type} | Cliente: ${o.client} | Bairro: ${o.bairro} | Distância: ${formatDistance(o.distance)} | Status contato: ${o.replyStatus} | Na fila atual: ${o.inLatestBatch ? 'Sim' : 'Saiu da fila'} | Período: ${o.period}`
+          `${i + 1}. OS #${o.id} | ${o.type} | Cliente: ${o.client} | Bairro: ${o.bairro} | Deslocamento: ${formatDistance(o.distance, o.routeMode)} (${o.driveMins} min) | Status contato: ${o.replyStatus} | Na fila atual: ${o.inLatestBatch ? 'Sim' : 'Saiu da fila'} | Período: ${o.period}`
         ).join('\n');
 
         const prompt = `Você é o copiloto de rota do Thiago, técnico de fibra óptica da Alares em Taboão da Serra.
 Ponto de partida atual: ${originName} (${originLat}, ${originLng}).
 Pedido do Thiago: "${userQuestion}"
 
-Lista das próximas ordens ordenadas por distância:
+Lista das próximas ordens ordenadas por tempo de deslocamento real:
 ${summaryList}
 
-Responda de forma curta, direta e prática (em tópicos) sugerindo a ordem ideal de atendimento considerando proximidade, clientes já confirmados (CONFIRMED), ordens que continuam na fila atual e tipo de serviço.`;
+Responda de forma curta, direta e prática (em tópicos) sugerindo a ordem ideal de atendimento considerando tempo de deslocamento, clientes já confirmados (CONFIRMED), ordens que continuam na fila atual e tipo de serviço.`;
 
         const answer = await callGeminiAPI(prompt);
         if (answer) {
