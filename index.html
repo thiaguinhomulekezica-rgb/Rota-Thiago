@@ -65,7 +65,7 @@
           <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i> IA
         </button>
         <div class="bg-[#141625] border border-[#23263A] px-3 py-1.5 rounded-xl text-right">
-          <span id="progress-badge" class="text-xs font-bold text-emerald-400">0 / 45</span>
+          <span id="progress-badge" class="text-xs font-bold text-emerald-400">0 / 0</span>
         </div>
       </div>
     </div>
@@ -133,11 +133,15 @@
       </div>
 
       <div class="flex flex-wrap gap-1.5" id="filter-buttons">
-        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">TODOS (45)</button>
+        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn bg-blue-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">TODOS (0)</button>
+        <button onclick="setFilter('TODAY')" data-filter="TODAY" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📅 SÓ DE HOJE (0)</button>
+        <button onclick="setFilter('PREVIOUS')" data-filter="PREVIOUS" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📦 ANTERIORES (0)</button>
+        <button onclick="setFilter('DROPPED')" data-filter="DROPPED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">⚠️ FORA DA FILA (0)</button>
         <button onclick="setFilter('CONFIRMED')" data-filter="CONFIRMED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">👍 CONFIRMADOS (0)</button>
-        <button onclick="setFilter('PENDING')" data-filter="PENDING" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🕒 NÃO CONTATADOS (45)</button>
+        <button onclick="setFilter('PENDING')" data-filter="PENDING" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🕒 NÃO CONTATADOS (0)</button>
         <button onclick="setFilter('CONTACTED')" data-filter="CONTACTED" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">📞 AGUARDANDO (0)</button>
         <button onclick="setFilter('ABSENT')" data-filter="ABSENT" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">❌ AUSENTE/REAG. (0)</button>
+        <button onclick="setFilter('OTHER_TECH')" data-filter="OTHER_TECH" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">👷 OUTRO TÉCNICO (0)</button>
         <button onclick="setFilter('INSTALL')" data-filter="INSTALL" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🔌 INSTALAÇÃO (0)</button>
         <button onclick="setFilter('MAINT')" data-filter="MAINT" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🛠️ V.T. / MANUT. (0)</button>
         <button onclick="setFilter('WARRANTY')" data-filter="WARRANTY" class="filter-btn bg-[#0B0C14] border border-[#23263A] text-slate-300 font-semibold px-3 py-1.5 rounded-lg text-[11px]">🔁 GARANTIA 30D (0)</button>
@@ -149,7 +153,7 @@
       <div class="pt-2 border-t border-[#23263A]/80 space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            <i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Filtrar por Bairro (Pendentes):
+            <i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Filtrar por Bairro (Ativos):
           </span>
           <button id="clear-bairro-btn" onclick="setBairroFilter('ALL')" class="hidden text-[10px] font-bold text-rose-400 hover:underline">
             Limpar bairro
@@ -160,10 +164,13 @@
     </div>
 
     <div class="space-y-1.5 px-1">
-      <p id="list-summary" class="text-xs text-slate-400">Exibindo 45 atendimentos (do mais próximo ao mais distante)</p>
-      <div class="flex items-center gap-4 text-xs">
+      <p id="list-summary" class="text-xs text-slate-400">Exibindo atendimentos (do mais próximo ao mais distante)</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+        <button onclick="removeDroppedAndOtherTech()" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1">
+          <i class="fa-solid fa-broom"></i> Limpar fora da fila / outro técnico
+        </button>
         <button onclick="removeCompleted()" class="text-slate-400 hover:text-rose-400 flex items-center gap-1">
-          <i class="fa-solid fa-trash-can"></i> Remover concluídos da lista
+          <i class="fa-solid fa-trash-can"></i> Remover concluídos
         </button>
         <button onclick="unmarkCompleted()" class="text-slate-400 hover:text-amber-400 flex items-center gap-1">
           <i class="fa-solid fa-rotate-left"></i> Desmarcar concluídos
@@ -204,11 +211,20 @@
   <div id="new-os-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#141625] border border-[#23263A] rounded-2xl w-full max-w-md p-4 space-y-3">
       <div class="flex items-center justify-between border-b border-[#23263A] pb-2.5">
-        <h2 class="font-bold text-sm text-white"><i class="fa-solid fa-file-import text-emerald-400 mr-1.5"></i>Adicionar / Colar OS</h2>
+        <h2 class="font-bold text-sm text-white"><i class="fa-solid fa-file-import text-emerald-400 mr-1.5"></i>Importar / Sincronizar Lista</h2>
         <button onclick="closeNewOsModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <p class="text-xs text-slate-400">Cole abaixo diretamente da planilha/sistema (com TAB) ou no formato com barra <code class="text-emerald-400">|</code>. Todos os telefones e tipos de serviço serão separados automaticamente!</p>
+      <p class="text-xs text-slate-400">Cole abaixo a lista atualizada da mesária (planilha com TAB ou formato com barra <code class="text-emerald-400">|</code>).</p>
       <textarea id="bulk-paste-input" rows="5" placeholder="Cole aqui a lista da planilha ou mensagem do WhatsApp..." class="w-full bg-[#0B0C14] border border-[#23263A] rounded-xl p-3 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"></textarea>
+
+      <label class="flex items-start gap-2.5 bg-[#0B0C14] border border-cyan-500/30 rounded-xl p-2.5 cursor-pointer">
+        <input id="sync-queue-checkbox" type="checkbox" checked class="mt-0.5 accent-cyan-500 w-4 h-4 rounded">
+        <div class="text-[11px] leading-snug">
+          <span class="font-bold text-cyan-300 block">Sincronizar fila do dia (Recomendado)</span>
+          <span class="text-slate-400">Mantém seus contatos/confirmações nas OSs que continuam na lista e marca com alerta ⚠️ as OSs antigas que saíram da fila da mesa.</span>
+        </div>
+      </label>
+
       <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeNewOsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-[#0B0C14] border border-[#23263A]">Cancelar</button>
         <button onclick="importPastedOrders()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">Importar / Atualizar</button>
@@ -288,12 +304,39 @@
       "DEFAULT": [-23.6150, -46.7750]
     };
 
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getYesterdayISO() {
+      const d = new Date(Date.now() - 86400000);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatDateBadge(isoStr) {
+      if (!isoStr) return "Anterior";
+      const today = getTodayISO();
+      const yesterday = getYesterdayISO();
+      if (isoStr === today) return "Hoje";
+      if (isoStr === yesterday) return "Ontem";
+      const parts = isoStr.split('-');
+      if (parts.length === 3) return `${parts[2]}/${parts[1]}`;
+      return isoStr;
+    }
+
     const INITIAL_ORDERS = [
-      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phones: [], address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false, replyStatus: "NONE" },
-      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phones: [], address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false, replyStatus: "NONE" },
-      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phones: [], address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false, replyStatus: "NONE" },
-      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phones: [], address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE" },
-      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phones: [], address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE" }
+      { id: "44933051", protocol: "4184653", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Manhã", client: "CINTIA DAIANE DOS SANTOS", phones: [], address: "RUA ENEDITE MARIA JATOBA, 144", bairro: "JARDIM LEME", status: "PENDING", contacted: false, replyStatus: "NONE", addedDate: getTodayISO(), inLatestBatch: true },
+      { id: "44925919", protocol: "3630239", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "CARLA MICHELLE PEREIRA DE OLIVEIRA", phones: [], address: "RUA OLIMPIA THOMAZ DE AQUINO, 310", bairro: "JARDIM OLIVEIRAS", status: "PENDING", contacted: false, replyStatus: "NONE", addedDate: getTodayISO(), inLatestBatch: true },
+      { id: "44913820", protocol: "3799194", type: "V.T ONT DOWN LOS", category: "MAINT", period: "Manhã", client: "BARBARA AMERICO", phones: [], address: "RUA IRACEMA SENNA CERQUEIRA DOS SANTOS, 609", bairro: "JARDIM INTERCAP", status: "PENDING", contacted: false, replyStatus: "NONE", addedDate: getTodayISO(), inLatestBatch: true },
+      { id: "44911482", protocol: "3675724", type: "VT MANUTENCAO INTERNET FTTX", category: "MAINT", period: "Tarde", client: "NATASHA APARECIDA DE OLIVEIRA", phones: [], address: "RUA CRICIUMA, 05", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE", addedDate: getTodayISO(), inLatestBatch: true },
+      { id: "44910272", protocol: "4183468", type: "PRIMEIRA INSTALACAO", category: "INSTALL", period: "Tarde", client: "JULIA KAROLINA DA SILVA", phones: [], address: "RUA MARINGA, 212", bairro: "JARDIM RECORD", status: "PENDING", contacted: false, replyStatus: "NONE", addedDate: getTodayISO(), inLatestBatch: true }
     ];
 
     let orders = [];
@@ -355,12 +398,18 @@
       if (!item.replyStatus) {
         item.replyStatus = item.contacted ? 'WAITING' : 'NONE';
       }
+      if (!item.addedDate) {
+        item.addedDate = getYesterdayISO();
+      }
+      if (typeof item.inLatestBatch === 'undefined') {
+        item.inLatestBatch = true;
+      }
       return item;
     }
 
     function initApp() {
       let loaded = null;
-      const keys = ['rota_thiago_orders_v8', 'rota_thiago_orders_v7', 'rota_thiago_orders_v6', 'rota_thiago_orders_v5'];
+      const keys = ['rota_thiago_orders_v9', 'rota_thiago_orders_v8', 'rota_thiago_orders_v7', 'rota_thiago_orders_v6'];
       for (const k of keys) {
         const saved = localStorage.getItem(k);
         if (saved) {
@@ -399,7 +448,7 @@
     }
 
     function saveOrders() {
-      localStorage.setItem('rota_thiago_orders_v8', JSON.stringify(orders));
+      localStorage.setItem('rota_thiago_orders_v9', JSON.stringify(orders));
     }
 
     function updateGeoSyncButton() {
@@ -676,6 +725,20 @@
       }
     }
 
+    function removeDroppedAndOtherTech() {
+      const target = orders.filter(o => o.status !== 'DONE' && (!o.inLatestBatch || o.replyStatus === 'OTHER_TECH'));
+      if (target.length === 0) {
+        alert("Não há nenhuma OS fora da fila atual ou marcada como atendida por outro técnico.");
+        return;
+      }
+      if (confirm(`Remover ${target.length} OS(s) que saíram da fila da mesa ou já foram atendidas por outro técnico?`)) {
+        orders = orders.filter(o => !(o.status !== 'DONE' && (!o.inLatestBatch || o.replyStatus === 'OTHER_TECH')));
+        saveOrders();
+        renderOrders();
+        updateGeoSyncButton();
+      }
+    }
+
     function unmarkCompleted() {
       orders.forEach(o => o.status = 'PENDING');
       saveOrders();
@@ -687,7 +750,7 @@
       const clearBtn = document.getElementById('clear-bairro-btn');
       const counts = {};
 
-      orders.filter(o => o.status !== 'DONE').forEach(o => {
+      orders.filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').forEach(o => {
         const b = normalizeText(o.bairro || 'OUTROS');
         counts[b] = (counts[b] || 0) + 1;
       });
@@ -716,6 +779,7 @@
 
     function getSortedFilteredOrders() {
       const search = document.getElementById('search-input').value.toLowerCase().trim();
+      const todayISO = getTodayISO();
 
       return orders
         .map(o => ({
@@ -726,10 +790,14 @@
         .filter(o => {
           if (selectedBairro !== 'ALL' && normalizeText(o.bairro) !== selectedBairro) return false;
 
+          if (currentFilter === 'TODAY' && (o.addedDate !== todayISO || o.status === 'DONE')) return false;
+          if (currentFilter === 'PREVIOUS' && (o.addedDate === todayISO || o.status === 'DONE')) return false;
+          if (currentFilter === 'DROPPED' && (o.inLatestBatch || o.status === 'DONE')) return false;
           if (currentFilter === 'CONFIRMED' && (o.replyStatus !== 'CONFIRMED' || o.status === 'DONE')) return false;
-          if (currentFilter === 'PENDING' && (o.contacted || o.status === 'DONE')) return false;
+          if (currentFilter === 'PENDING' && (o.contacted || o.status === 'DONE' || o.replyStatus === 'OTHER_TECH')) return false;
           if (currentFilter === 'CONTACTED' && (o.replyStatus !== 'WAITING' || o.status === 'DONE')) return false;
           if (currentFilter === 'ABSENT' && (o.replyStatus !== 'ABSENT' || o.status === 'DONE')) return false;
+          if (currentFilter === 'OTHER_TECH' && o.replyStatus !== 'OTHER_TECH') return false;
           if (currentFilter === 'INSTALL' && o.category !== 'INSTALL') return false;
           if (currentFilter === 'MAINT' && o.category !== 'MAINT') return false;
           if (currentFilter === 'WARRANTY' && o.category !== 'WARRANTY') return false;
@@ -745,19 +813,26 @@
           return true;
         })
         .sort((a, b) => {
-          if (a.status === 'DONE' && b.status !== 'DONE') return 1;
-          if (a.status !== 'DONE' && b.status === 'DONE') return -1;
+          const aInactive = a.status === 'DONE' || a.replyStatus === 'OTHER_TECH';
+          const bInactive = b.status === 'DONE' || b.replyStatus === 'OTHER_TECH';
+          if (aInactive && !bInactive) return 1;
+          if (!aInactive && bInactive) return -1;
           return a.distance - b.distance;
         });
     }
 
     function updateCounters() {
+      const todayISO = getTodayISO();
       const total = orders.length;
+      const todayCount = orders.filter(o => o.addedDate === todayISO && o.status !== 'DONE').length;
+      const prevCount = orders.filter(o => o.addedDate !== todayISO && o.status !== 'DONE').length;
+      const droppedCount = orders.filter(o => !o.inLatestBatch && o.status !== 'DONE').length;
       const done = orders.filter(o => o.status === 'DONE').length;
       const confirmed = orders.filter(o => o.replyStatus === 'CONFIRMED' && o.status !== 'DONE').length;
-      const notContacted = orders.filter(o => !o.contacted && o.status !== 'DONE').length;
+      const notContacted = orders.filter(o => !o.contacted && o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').length;
       const waiting = orders.filter(o => o.replyStatus === 'WAITING' && o.status !== 'DONE').length;
       const absent = orders.filter(o => o.replyStatus === 'ABSENT' && o.status !== 'DONE').length;
+      const otherTech = orders.filter(o => o.replyStatus === 'OTHER_TECH').length;
       const install = orders.filter(o => detectCategory(o.type) === 'INSTALL').length;
       const maint = orders.filter(o => detectCategory(o.type) === 'MAINT').length;
       const warranty = orders.filter(o => detectCategory(o.type) === 'WARRANTY').length;
@@ -768,16 +843,20 @@
 
       const btns = document.querySelectorAll('.filter-btn');
       btns[0].textContent = `TODOS (${total})`;
-      btns[1].textContent = `👍 CONFIRMADOS (${confirmed})`;
-      btns[2].textContent = `🕒 NÃO CONTATADOS (${notContacted})`;
-      btns[3].textContent = `📞 AGUARDANDO (${waiting})`;
-      btns[4].textContent = `❌ AUSENTE/REAG. (${absent})`;
-      btns[5].textContent = `🔌 INSTALAÇÃO (${install})`;
-      btns[6].textContent = `🛠️ V.T. / MANUT. (${maint})`;
-      btns[7].textContent = `🔁 GARANTIA 30D (${warranty})`;
-      btns[8].textContent = `🏠 MUDANÇA END. (${move})`;
-      btns[9].textContent = `📶 WI-FI / UPGRADE (${upgrade})`;
-      btns[10].textContent = `✅ CONCLUÍDOS (${done})`;
+      btns[1].textContent = `📅 SÓ DE HOJE (${todayCount})`;
+      btns[2].textContent = `📦 ANTERIORES (${prevCount})`;
+      btns[3].textContent = `⚠️ FORA DA FILA (${droppedCount})`;
+      btns[4].textContent = `👍 CONFIRMADOS (${confirmed})`;
+      btns[5].textContent = `🕒 NÃO CONTATADOS (${notContacted})`;
+      btns[6].textContent = `📞 AGUARDANDO (${waiting})`;
+      btns[7].textContent = `❌ AUSENTE/REAG. (${absent})`;
+      btns[8].textContent = `👷 OUTRO TÉCNICO (${otherTech})`;
+      btns[9].textContent = `🔌 INSTALAÇÃO (${install})`;
+      btns[10].textContent = `🛠️ V.T. / MANUT. (${maint})`;
+      btns[11].textContent = `🔁 GARANTIA 30D (${warranty})`;
+      btns[12].textContent = `🏠 MUDANÇA END. (${move})`;
+      btns[13].textContent = `📶 WI-FI / UPGRADE (${upgrade})`;
+      btns[14].textContent = `✅ CONCLUÍDOS (${done})`;
     }
 
     function formatPhoneDisplay(p) {
@@ -798,7 +877,7 @@
       const filtered = getSortedFilteredOrders();
       const container = document.getElementById('orders-container');
 
-      const pendingCount = filtered.filter(o => o.status !== 'DONE').length;
+      const pendingCount = filtered.filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').length;
       const stopsCount = Math.min(9, pendingCount);
       document.getElementById('maps-btn-text').textContent = `Maps (${stopsCount} Paradas)`;
       document.getElementById('list-summary').textContent = `Exibindo ${filtered.length} atendimentos${selectedBairro !== 'ALL' ? ' em ' + selectedBairro : ''} (do mais próximo ao mais distante)`;
@@ -811,10 +890,14 @@
       container.innerHTML = filtered.map((o, index) => {
         normalizeOrderItem(o);
         const isDone = o.status === 'DONE';
+        const isOtherTech = o.replyStatus === 'OTHER_TECH';
         const badgeColor = getBadgeStyle(o.category);
+        const isToday = o.addedDate === getTodayISO();
 
         let cardBorder = 'border-[#23263A]';
         if (isDone) cardBorder = 'border-emerald-500/40 opacity-60';
+        else if (isOtherTech) cardBorder = 'border-slate-600/50 opacity-55';
+        else if (!o.inLatestBatch) cardBorder = 'border-amber-500/60 bg-amber-950/10';
         else if (o.replyStatus === 'CONFIRMED') cardBorder = 'border-emerald-500/70 shadow-md shadow-emerald-950/30';
         else if (o.replyStatus === 'ABSENT') cardBorder = 'border-rose-500/50';
 
@@ -844,10 +927,18 @@
              </button>`
           : '';
 
+        const dateBadgeHtml = isToday
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">📅 Hoje</span>`
+          : `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">📦 ${formatDateBadge(o.addedDate)}</span>`;
+
+        const queueBadgeHtml = !o.inLatestBatch && !isDone && !isOtherTech
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">⚠️ Saiu da fila da mesa</span>`
+          : '';
+
         return `
           <div class="bg-[#141625] border ${cardBorder} rounded-2xl p-3.5 space-y-2.5 transition">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="w-6 h-6 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center justify-center">
                   ${index + 1}
                 </span>
@@ -855,6 +946,8 @@
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${badgeColor}">
                   ${o.type}
                 </span>
+                ${dateBadgeHtml}
+                ${queueBadgeHtml}
               </div>
               <div class="text-right shrink-0">
                 <span class="text-xs font-bold text-cyan-400 block">
@@ -867,7 +960,7 @@
             </div>
 
             <div>
-              <h3 class="font-bold text-sm text-white leading-snug ${isDone ? 'line-through text-slate-400' : ''}">${o.client}</h3>
+              <h3 class="font-bold text-sm text-white leading-snug ${(isDone || isOtherTech) ? 'line-through text-slate-400' : ''}">${o.client}</h3>
               <div class="flex items-center gap-2 mt-1 flex-wrap">
                 <button onclick="editPhone('${o.id}')" class="text-xs font-mono ${hasPhones ? 'text-emerald-400' : 'text-amber-400'} hover:underline flex items-center gap-1.5 text-left">
                   <i class="fa-brands fa-whatsapp"></i>
@@ -885,15 +978,18 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-1.5 bg-[#0B0C14]/80 p-1.5 rounded-xl border border-[#23263A]/80">
-              <button onclick="setReplyStatus('${o.id}', 'CONFIRMED')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'CONFIRMED' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-emerald-400'}">
-                <i class="fa-solid fa-thumbs-up"></i> Confirmado
+            <div class="grid grid-cols-4 gap-1 bg-[#0B0C14]/80 p-1.5 rounded-xl border border-[#23263A]/80">
+              <button onclick="setReplyStatus('${o.id}', 'CONFIRMED')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'CONFIRMED' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-emerald-400'}">
+                <i class="fa-solid fa-thumbs-up"></i> Confirm.
               </button>
-              <button onclick="setReplyStatus('${o.id}', 'WAITING')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'WAITING' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-amber-400'}">
-                <i class="fa-solid fa-clock"></i> Aguardando
+              <button onclick="setReplyStatus('${o.id}', 'WAITING')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'WAITING' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-amber-400'}">
+                <i class="fa-solid fa-clock"></i> Aguard.
               </button>
-              <button onclick="setReplyStatus('${o.id}', 'ABSENT')" class="py-1.5 px-2 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'ABSENT' ? 'bg-rose-600 text-white shadow' : 'text-slate-400 hover:text-rose-400'}">
+              <button onclick="setReplyStatus('${o.id}', 'ABSENT')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'ABSENT' ? 'bg-rose-600 text-white shadow' : 'text-slate-400 hover:text-rose-400'}">
                 <i class="fa-solid fa-user-xmark"></i> Ausente
+              </button>
+              <button onclick="setReplyStatus('${o.id}', 'OTHER_TECH')" class="py-1.5 px-1 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 transition ${o.replyStatus === 'OTHER_TECH' ? 'bg-slate-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}" title="Cliente informou que outro técnico já atendeu">
+                <i class="fa-solid fa-helmet-safety"></i> Outro Téc.
               </button>
             </div>
 
@@ -916,7 +1012,7 @@
     }
 
     function openGoogleMapsRoute() {
-      const pending = getSortedFilteredOrders().filter(o => o.status !== 'DONE').slice(0, 9);
+      const pending = getSortedFilteredOrders().filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').slice(0, 9);
       if (pending.length === 0) {
         alert("Não há paradas pendentes para gerar a rota.");
         return;
@@ -939,10 +1035,12 @@
       const confirmed = orders.filter(o => o.replyStatus === 'CONFIRMED' && o.status !== 'DONE').length;
       const waiting = orders.filter(o => o.replyStatus === 'WAITING' && o.status !== 'DONE').length;
       const absent = orders.filter(o => o.replyStatus === 'ABSENT' && o.status !== 'DONE').length;
-      const pending = total - done;
+      const otherTech = orders.filter(o => o.replyStatus === 'OTHER_TECH').length;
+      const dropped = orders.filter(o => !o.inLatestBatch && o.status !== 'DONE').length;
+      const pending = total - done - otherTech;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-      alert(`📊 RESUMO DO DIA - ROTA THIAGO\n\n✅ Concluídas: ${done} (${pct}%)\n👍 Confirmadas (em casa): ${confirmed}\n📞 Aguardando resposta: ${waiting}\n❌ Ausentes / Reagendar: ${absent}\n⏳ Total restantes: ${pending} de ${total}`);
+      alert(`📊 RESUMO DO DIA - ROTA THIAGO\n\n✅ Concluídas por mim: ${done} (${pct}%)\n👍 Confirmadas (em casa): ${confirmed}\n📞 Aguardando resposta: ${waiting}\n❌ Ausentes / Reagendar: ${absent}\n👷 Atendidas por outro técnico: ${otherTech}\n⚠️ Saíram da fila da mesa: ${dropped}\n⏳ Restantes na minha fila: ${pending}`);
     }
 
     function openNewOsModal() {
@@ -996,6 +1094,10 @@
         return;
       }
 
+      const syncMode = customText === null ? document.getElementById('sync-queue-checkbox').checked : false;
+      const seenInThisBatch = new Set();
+      const todayISO = getTodayISO();
+
       let added = 0;
       let updated = 0;
 
@@ -1005,6 +1107,7 @@
 
         if (tabCols.length >= 4 && /^[0-9]{7,9}$/.test(tabCols[0])) {
           const id = tabCols[0];
+          seenInThisBatch.add(id);
           const typeRaw = tabCols[1] || "SERVICO";
           const protMatch = typeRaw.match(/\(([0-9]+)\)/);
           const protocol = protMatch ? protMatch[1] : "0000000";
@@ -1018,6 +1121,7 @@
           const existing = orders.find(o => o.id === id);
           if (existing) {
             normalizeOrderItem(existing);
+            existing.inLatestBatch = true;
             const merged = Array.from(new Set([...existing.phones, ...phonesList]));
             if (merged.length > existing.phones.length || (merged[0] && existing.phone !== merged[0])) {
               existing.phones = merged;
@@ -1030,7 +1134,8 @@
               phones: phonesList,
               phone: phonesList[0] || "",
               address, bairro,
-              status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false
+              status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false,
+              addedDate: todayISO, inLatestBatch: true
             });
             added++;
           }
@@ -1042,6 +1147,7 @@
           if (parts.length >= 5) {
             const idMatch = parts[0].match(/^([0-9]+)\s*-\s*(.+?)(?:\s*\(([0-9]+)\))?$/);
             const id = idMatch ? idMatch[1] : String(Date.now()).slice(-8);
+            seenInThisBatch.add(id);
             const type = idMatch ? idMatch[2].trim() : parts[0];
             const protocol = (idMatch && idMatch[3]) ? idMatch[3] : "0000000";
             const period = parts[2] || "Manhã";
@@ -1056,6 +1162,7 @@
             const existing = orders.find(o => o.id === id);
             if (existing) {
               normalizeOrderItem(existing);
+              existing.inLatestBatch = true;
               const merged = Array.from(new Set([...existing.phones, ...phonesList]));
               if (merged.length > existing.phones.length || (merged[0] && existing.phone !== merged[0])) {
                 existing.phones = merged;
@@ -1068,7 +1175,8 @@
                 phones: phonesList,
                 phone: phonesList[0] || "",
                 address, bairro,
-                status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false
+                status: 'PENDING', contacted: false, replyStatus: 'NONE', exactGeo: false,
+                addedDate: todayISO, inLatestBatch: true
               });
               added++;
             }
@@ -1079,9 +1187,11 @@
         if (extractedPhones.length > 0) {
           const osMatch = line.match(/([0-9]{7,9})/);
           if (osMatch) {
+            seenInThisBatch.add(osMatch[1]);
             const existing = orders.find(o => o.id === osMatch[1]);
             if (existing) {
               normalizeOrderItem(existing);
+              existing.inLatestBatch = true;
               const merged = Array.from(new Set([...existing.phones, ...extractedPhones]));
               if (merged.length > existing.phones.length || (merged[0] && existing.phone !== merged[0])) {
                 existing.phones = merged;
@@ -1093,6 +1203,20 @@
         }
       });
 
+      let droppedNow = 0;
+      if (syncMode && seenInThisBatch.size > 0) {
+        orders.forEach(o => {
+          if (o.status !== 'DONE') {
+            if (seenInThisBatch.has(o.id)) {
+              o.inLatestBatch = true;
+            } else {
+              o.inLatestBatch = false;
+              droppedNow++;
+            }
+          }
+        });
+      }
+
       orders = assignCoordinates(orders);
       saveOrders();
       renderOrders();
@@ -1101,7 +1225,13 @@
         document.getElementById('bulk-paste-input').value = '';
         closeNewOsModal();
       }
-      alert(`✅ Concluído!\n• Novas OSs adicionadas: ${added}\n• Telefones atualizados: ${updated}\n\nToque em "Corrigir GPS" para localizar as ruas exatas.`);
+
+      let summaryMsg = `✅ Lista atualizada com sucesso!\n• Novas OSs de hoje: ${added}\n• Telefones atualizados: ${updated}`;
+      if (syncMode && seenInThisBatch.size > 0) {
+        summaryMsg += `\n• OSs antigas que saíram da fila: ${droppedNow}`;
+      }
+      summaryMsg += `\n\nToque em "Corrigir GPS" para localizar as ruas novas.`;
+      alert(summaryMsg);
     }
 
     // ==========================================
@@ -1173,7 +1303,7 @@
         processVoiceCommand(spoken);
       };
 
-      recognition.onerror = (event) => {
+      recognition.onerror = () => {
         showVoiceToast('⚠️ Não entendi', 'Toque no botão Voz e fale novamente.');
         speakText('Não entendi o comando. Tente novamente.');
       };
@@ -1190,7 +1320,7 @@
 
     function processVoiceCommand(rawText) {
       const cmd = normalizeText(rawText);
-      const pendingList = getSortedFilteredOrders().filter(o => o.status !== 'DONE');
+      const pendingList = getSortedFilteredOrders().filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH');
       const nextOrder = pendingList[0];
 
       if (cmd.includes('RESUMO') || cmd.includes('PROGRESSO') || cmd.includes('QUANTAS')) {
@@ -1245,7 +1375,7 @@
 
       if (cmd.includes('CONCLUIR') || cmd.includes('FINALIZAR') || cmd.includes('FEITO')) {
         toggleDone(nextOrder.id);
-        const afterNext = getSortedFilteredOrders().filter(o => o.status !== 'DONE')[0];
+        const afterNext = getSortedFilteredOrders().filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH')[0];
         if (afterNext) {
           const msg = `Ordem de ${nextOrder.client.split(' ')[0]} concluída. O próximo cliente é ${afterNext.client.split(' ')[0]}, no bairro ${afterNext.bairro}, a ${formatDistance(afterNext.distance)}.`;
           showVoiceToast('✅ Ordem Concluída', msg);
@@ -1357,7 +1487,7 @@ ${rawText}`;
 
     async function askGeminiRouteAdvice() {
       const userQuestion = document.getElementById('gemini-prompt-input').value.trim() || "Monte a melhor estratégia de atendimento para as minhas ordens pendentes de hoje.";
-      const pending = getSortedFilteredOrders().filter(o => o.status !== 'DONE').slice(0, 15);
+      const pending = getSortedFilteredOrders().filter(o => o.status !== 'DONE' && o.replyStatus !== 'OTHER_TECH').slice(0, 15);
 
       if (pending.length === 0) {
         alert("Não há ordens pendentes para analisar.");
@@ -1372,7 +1502,7 @@ ${rawText}`;
 
       try {
         const summaryList = pending.map((o, i) =>
-          `${i + 1}. OS #${o.id} | ${o.type} | Cliente: ${o.client} | Bairro: ${o.bairro} | Distância: ${formatDistance(o.distance)} | Status contato: ${o.replyStatus} | Período: ${o.period}`
+          `${i + 1}. OS #${o.id} | ${o.type} | Cliente: ${o.client} | Bairro: ${o.bairro} | Distância: ${formatDistance(o.distance)} | Status contato: ${o.replyStatus} | Na fila atual: ${o.inLatestBatch ? 'Sim' : 'Saiu da fila'} | Período: ${o.period}`
         ).join('\n');
 
         const prompt = `Você é o copiloto de rota do Thiago, técnico de fibra óptica da Alares em Taboão da Serra.
@@ -1382,7 +1512,7 @@ Pedido do Thiago: "${userQuestion}"
 Lista das próximas ordens ordenadas por distância:
 ${summaryList}
 
-Responda de forma curta, direta e prática (em tópicos) sugerindo a ordem ideal de atendimento considerando proximidade, clientes já confirmados (CONFIRMED) e tipo de serviço.`;
+Responda de forma curta, direta e prática (em tópicos) sugerindo a ordem ideal de atendimento considerando proximidade, clientes já confirmados (CONFIRMED), ordens que continuam na fila atual e tipo de serviço.`;
 
         const answer = await callGeminiAPI(prompt);
         if (answer) {
